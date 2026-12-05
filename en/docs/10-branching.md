@@ -162,8 +162,74 @@ git branch -m new-name
 git branch -m old-name new-name
 
 # Rename remote branch
-git push origin :old-name
-git push origin new-name
+git push origin -u new-name
+git push origin --delete old-name
+```
+
+### View Merge Status
+
+```bash
+# Branches already merged into the current one (safe to delete)
+git branch --merged
+
+# Branches not yet merged
+git branch --no-merged
+```
+
+### Detached HEAD
+
+Checking out a commit directly (instead of a branch) puts you in detached HEAD state:
+
+```bash
+git checkout abc1234
+```
+
+New commits here aren't referenced by any branch. Fine for browsing; for edits, create a branch first:
+
+```bash
+git checkout -b fix-branch
+```
+
+## Remote Branch Management
+
+### Push and Set Upstream
+
+```bash
+# Push a new branch and track it (-u = --set-upstream)
+git push -u origin feature-login
+
+# Afterwards just git push / git pull
+```
+
+### View Remote Branches
+
+```bash
+git branch -r        # remote only
+git branch -a        # local + remote
+git branch -vv       # tracking relationships
+```
+
+```
+* main          abc1234 [origin/main] Latest commit
+  feature-login def5678 [origin/feature-login] Add login
+```
+
+### Pull a Remote Branch
+
+```bash
+# Check out and auto-track a remote branch
+git checkout feature-login
+
+# Or fetch first, then create a tracking branch
+git fetch origin
+git checkout -b feature-login origin/feature-login
+```
+
+### Prune Deleted Remote Branches
+
+```bash
+git fetch --prune
+git remote prune origin
 ```
 
 ---
@@ -248,6 +314,8 @@ All developers work on `main`:
 ---
 
 ## Branch Protection
+
+> 🆕 **Note**: GitHub has largely replaced legacy branch protection rules with more powerful **Rulesets**. New repos should prefer Rulesets — see [GitHub Rulesets](W5-github-rulesets.md). The legacy setup below follows the same idea.
 
 ### Configure Branch Protection on GitHub
 

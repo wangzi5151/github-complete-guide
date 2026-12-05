@@ -5,7 +5,7 @@
 ║                                                              ║
 ║     Git Beginner → GitHub Basics → Actions Automation → Open Source  ║
 ║                                                              ║
-║     107 Tutorials · 35 Hands-on Exercises · 262,834 Chinese Characters · Free     ║
+║     109 Tutorials · 38 Hands-on Exercises · 269,390 Chinese Characters · Free     ║
 ║                                                              ║
 ╚══════════════════════════════════════════════════════════════╝
 ```
@@ -14,7 +14,7 @@
 
 🌐 **Read online:** [GitHub Complete Guide](https://wangzi5151.github.io/github-complete-guide/)
 
-> A comprehensive GitHub guide for developers: from Git/GitHub basics, to Actions, AI, DevOps, and Open Source collaboration. Includes 107 tutorials and 35 hands-on exercises (262,834 Chinese characters).
+> A comprehensive GitHub guide for developers: from Git/GitHub basics, to Actions, AI, DevOps, and Open Source collaboration. Includes 109 tutorials and 38 hands-on exercises (269,390 Chinese characters).
 
 ⭐ **If this project helps you, please [Star](https://github.com/wangzi5151/github-complete-guide) to support!**
 
@@ -155,6 +155,8 @@
 - [Git Internals Deep Dive](docs/X11-git-internals-deep-dive.md)
 - [Git Performance Optimization Guide](docs/X12-git-performance-optimization.md)
 - [GitHub Copilot Workspace and AI Agent](docs/X14-github-copilot-workspace-agents.md)
+- [GitHub MCP: Let AI Operate Your Repositories](docs/X15-mcp-github.md)
+- [GitHub Copilot Code Review Guide](docs/X16-copilot-code-review.md)
 - [Open Source Project Management Guide](docs/Y1-open-source-project-management.md)
 
 ### Part 10: Hands-on Exercises
@@ -216,7 +218,7 @@
 
 | 📚 Tutorials | 🧪 Exercises | 📝 Word Count | 📁 Total Files |
 |:-------:|:-------:|:-----------:|:---------:|
-| 107 | 38 | 262,834 | 309 |
+| 109 | 38 | 269,390 | 313 |
 
 ---
 

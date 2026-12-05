@@ -9,7 +9,7 @@
  ║                                                              ║
  ║     Git 小白 → GitHub 入门 → Actions 自动化 → 开源贡献        ║
  ║                                                              ║
- ║     107 篇教程 · 38 个实战练习 · 262,834 汉字 · 完全免费           ║
+ ║     109 篇教程 · 38 个实战练习 · 269,390 汉字 · 完全免费           ║
  ║                                                              ║
  ╚══════════════════════════════════════════════════════════════╝
 ```
@@ -18,7 +18,7 @@
 
 # 🇨🇳 GitHub 中文完全指南
 
-> 面向中文开发者的 GitHub 完全指南：从 Git/GitHub 入门，到 Actions、AI、DevOps、开源协作，包含 107 篇教程与 38 个实战练习，共 262,834 个汉字。
+> 面向中文开发者的 GitHub 完全指南：从 Git/GitHub 入门，到 Actions、AI、DevOps、开源协作，包含 109 篇教程与 38 个实战练习，共 269,390 个汉字。
 
 ⭐ **如果这个项目帮助了你，欢迎 [Star](https://github.com/wangzi5151/github-complete-guide) 支持！**
 
@@ -167,6 +167,8 @@
 - [Git 内部机制深度解析](docs/X11-git-internals-deep-dive.md)
 - [Git 性能优化完全指南](docs/X12-git-performance-optimization.md)
 - [GitHub Copilot Workspace 与 AI Agent](docs/X14-github-copilot-workspace-agents.md)
+- [GitHub MCP：让 AI 直接操作你的仓库](docs/X15-mcp-github.md)
+- [GitHub Copilot 代码审查指南](docs/X16-copilot-code-review.md)
 - [GitHub 开源项目管理完全指南](docs/Y1-open-source-project-management.md)
 
 ### 第十一部分：实战练习
@@ -228,7 +230,7 @@
 
 | 📚 教程 | 🧪 练习 | 📝 中文字数 | 📁 总文件 |
 |:-------:|:-------:|:-----------:|:---------:|
-| 107 篇 | 38 个 | 262,834 | 309 个 |
+| 109 篇 | 38 个 | 269,390 | 313 个 |
 
 ---
 
@@ -280,7 +282,7 @@ git clone https://ghproxy.com/https://github.com/wangzi5151/github-complete-guid
 ║                                                              ║
 ║     Git Beginner → GitHub Basics → Actions Automation → Open Source  ║
 ║                                                              ║
-║     107 Tutorials · 35 Hands-on Exercises · 262,834 Chinese Characters · Free     ║
+║     109 Tutorials · 38 Hands-on Exercises · 269,390 Chinese Characters · Free     ║
 ║                                                              ║
 ╚══════════════════════════════════════════════════════════════╝
 ```
@@ -487,7 +489,7 @@ git clone https://ghproxy.com/https://github.com/wangzi5151/github-complete-guid
 
 | 📚 Tutorials | 🧪 Exercises | 📝 Word Count | 📁 Total Files |
 |:-------:|:-------:|:-----------:|:---------:|
-| 107 | 38 | 262,834 | 309 |
+| 109 | 38 | 269,390 | 313 |
 
 ---
 
