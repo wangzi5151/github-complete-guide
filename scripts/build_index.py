@@ -32,6 +32,21 @@ def natural_key(path: Path) -> tuple[object, ...]:
     )
 
 
+def document_key(path: Path) -> tuple[object, ...]:
+    """Put the preface first, then numbered lessons, then supplemental guides."""
+    name = path.name.lower()
+    if name == "00-preface.md":
+        return (0, 0, name)
+    match = re.match(r"^(\d+)-", name)
+    if match:
+        number = int(match.group(1))
+        # 00-* files other than the preface are overview/collection guides;
+        # keep the numbered 01-29 learning sequence together first.
+        if number > 0:
+            return (1, number, natural_key(path))
+    return (2, 0, natural_key(path))
+
+
 def title_of(path: Path) -> str:
     text = path.read_text(encoding="utf-8")
     match = HEADING.search(text)
@@ -51,7 +66,8 @@ def collect() -> list[dict[str, str]]:
     ]
     items: list[dict[str, str]] = []
     for label, folder, pattern in groups:
-        paths = sorted(ROOT.glob(pattern), key=natural_key)
+        sort_key = document_key if folder in {"docs", "en/docs"} else natural_key
+        paths = sorted(ROOT.glob(pattern), key=sort_key)
         for path in paths:
             items.append(
                 {
