@@ -7,7 +7,7 @@
  ║                                                              ║
  ║     Git 小白 → GitHub 入门 → Actions 自动化 → 开源贡献        ║
  ║                                                              ║
- ║     107 篇教程 · 35 个实战练习 · 262,834 汉字 · 完全免费           ║
+ ║     107 篇教程 · 36 个实战练习 · 262,834 汉字 · 完全免费           ║
  ║                                                              ║
  ╚══════════════════════════════════════════════════════════════╝
 ```
@@ -16,7 +16,7 @@
 
 # 🇨🇳 GitHub 中文完全指南
 
-> 面向中文开发者的 GitHub 完全指南：从 Git/GitHub 入门，到 Actions、AI、DevOps、开源协作，包含 107 篇教程与 35 个实战练习，共 262,834 个汉字。
+> 面向中文开发者的 GitHub 完全指南：从 Git/GitHub 入门，到 Actions、AI、DevOps、开源协作，包含 107 篇教程与 36 个实战练习，共 262,834 个汉字。
 
 ⭐ **如果这个项目帮助了你，欢迎 [Star](https://github.com/wangzi5151/github-complete-guide) 支持！**
 
@@ -199,6 +199,7 @@
 - [练习 33：GitHub API 集成](exercises/exercise-33-github-api-integration.md)
 - [练习 34：GitHub 安全最佳实践](exercises/exercise-34-github-security-best-practices.md)
 - [练习 35：GitHub 团队协作](exercises/exercise-35-github-team-collaboration.md)
+- [练习 36：GitHub Pages 静态详情页公网验收](exercises/exercise-36-pages-public-acceptance.md)
 
 ### 附录
 - [常用命令速查表](docs/A-common-commands.md)
@@ -219,7 +220,7 @@
 
 | 📚 教程 | 🧪 练习 | 📝 中文字数 | 📁 总文件 |
 |:-------:|:-------:|:-----------:|:---------:|
-| 107 篇 | 35 个 | 262,834 | 303 个 |
+| 107 篇 | 36 个 | 262,834 | 305 个 |
 
 ---
 
@@ -453,6 +454,7 @@ git clone https://ghproxy.com/https://github.com/wangzi5151/github-complete-guid
 - [Exercise 33: GitHub API Integration](en/exercises/exercise-33-github-api-integration.md)
 - [Exercise 34: GitHub Security Best Practices](en/exercises/exercise-34-github-security-best-practices.md)
 - [Exercise 35: GitHub Team Collaboration](en/exercises/exercise-35-github-team-collaboration.md)
+- [Exercise 36: Public Acceptance Testing for a GitHub Pages Detail Page](en/exercises/exercise-36-pages-public-acceptance.md)
 
 ### Appendix
 - [Common Commands Cheat Sheet](en/docs/A-common-commands.md)
@@ -473,7 +475,7 @@ git clone https://ghproxy.com/https://github.com/wangzi5151/github-complete-guid
 
 | 📚 Tutorials | 🧪 Exercises | 📝 Word Count | 📁 Total Files |
 |:-------:|:-------:|:-----------:|:---------:|
-| 107 | 35 | 262,834 | 303 |
+| 107 | 36 | 262,834 | 305 |
 
 ---
 

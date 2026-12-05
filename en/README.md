@@ -187,6 +187,7 @@
 - [Exercise 33: GitHub API Integration](exercises/exercise-33-github-api-integration.md)
 - [Exercise 34: GitHub Security Best Practices](exercises/exercise-34-github-security-best-practices.md)
 - [Exercise 35: GitHub Team Collaboration](exercises/exercise-35-github-team-collaboration.md)
+- [Exercise 36: Public Acceptance Testing for a GitHub Pages Detail Page](exercises/exercise-36-pages-public-acceptance.md)
 
 ### Appendix
 - [Common Commands Cheat Sheet](docs/A-common-commands.md)
@@ -207,7 +208,7 @@
 
 | 📚 Tutorials | 🧪 Exercises | 📝 Word Count | 📁 Total Files |
 |:-------:|:-------:|:-----------:|:---------:|
-| 107 | 35 | 262,834 | 303 |
+| 107 | 36 | 262,834 | 305 |
 
 ---
 
