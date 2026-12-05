@@ -13,8 +13,8 @@
 
 **特点**：
 - GitHub 官方客户端
-- 简单易用
-- 跨平台（Windows/macOS）
+- 简单易用，适合新手
+- 支持 Windows / macOS（**暂无 Linux 原生版**，Linux 用户建议用命令行或 lazygit）
 - 与 GitHub 深度集成
 
 **安装**：

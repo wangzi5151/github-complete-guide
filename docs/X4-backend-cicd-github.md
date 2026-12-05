@@ -1381,7 +1381,7 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Cargo 审计
-        uses: actions-rs/audit-check@v1
+        uses: rustsec/audit-check@v2
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
 

@@ -205,17 +205,16 @@ git push origin v1.0.0
 4. **设置适当的权限**：最小权限原则
 5. **定期更新依赖**：保持包的安全性
 
-## 限制
+## 限额（含在各套餐内，超额需额外购买）
 
-- **存储限制**：
-  - GitHub Free: 500 MB
-  - GitHub Pro: 2 GB
-  - GitHub Team: 2 GB
-  - GitHub Enterprise: 50 GB
+| 套餐 | 存储 | 数据传输 / 月 |
+|------|------|--------------|
+| GitHub Free | 500 MB | 1 GB |
+| GitHub Pro | 2 GB | 10 GB |
+| GitHub Team | 2 GB | 10 GB |
+| GitHub Enterprise | 50 GB | 100 GB |
 
-- **带宽限制**：
-  - GitHub Free: 1 GB/月
-  - GitHub Pro: 2 GB/月
+> 公共仓库的包不计入私有存储额度。以上数字会随 GitHub 政策调整，最新以 [官方计费文档](https://docs.github.com/zh/billing/managing-billing-for-github-packages/about-billing-for-github-packages) 为准。
 
 ## 相关资源
 

@@ -10,8 +10,8 @@ GitHub Marketplace 是一个平台，让你可以发现和使用各种工具来�
 |------|------|------|
 | **Actions** | 自动化工作流 | CI/CD、部署、代码质量检查 |
 | **Apps** | GitHub 应用 | 项目管理、代码审查、安全扫描 |
-| **bots** | 自动化机器人 | PR 审查、Issue 管理、通知 |
-| **Skills** | 交互式学习 | Git 教程、GitHub 使用指南 |
+
+> GitHub Skills（交互式学习）已从 Marketplace 迁出，现在在 [skills.github.com](https://skills.github.com)。
 
 ## 发现工具
 

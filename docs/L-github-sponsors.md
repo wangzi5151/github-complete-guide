@@ -39,9 +39,11 @@ GitHub Sponsors 是一个让开发者通过 GitHub 直接获得经济支持的�
 ### 设置 GitHub Sponsors
 
 1. 访问 [github.com/sponsors](https://github.com/sponsors)
-2. 点击 **Join the waitlist**
-3. 填写申请表格
-4. 等待审核
+2. 点击 **Get sponsored**（或在你个人资料/组织页找到 Sponsors 入口）
+3. 填写受赞助账户信息、收款方式（需绑定 Stripe）
+4. 提交审核，通过后即可接受赞助
+
+> 现在 GitHub Sponsors 已向符合条件的个人和组织开放申请（不再是邀请制/等待名单），但仍需满足地区、账户信誉等要求。
 
 ### 配置赞助层级
 
