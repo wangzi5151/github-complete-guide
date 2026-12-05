@@ -84,9 +84,9 @@
       <p>按左侧目录浏览教程与练习，或使用上方搜索框。所有内容均来自本仓库 Markdown 文件，由内置渲染器直接展示。</p>
       <div class="grid">
         <div class="card"><b>107</b><br>篇中文教程</div>
-        <div class="card"><b>36</b><br>个实战练习</div>
+        <div class="card"><b>38</b><br>个实战练习</div>
         <div class="card"><b>262,834</b><br>汉字</div>
-        <div class="card"><b>305</b><br>个内容文件</div>
+        <div class="card"><b>309</b><br>个内容文件</div>
       </div>
     </div>
     <div id="view" hidden>
@@ -919,6 +919,18 @@ const DOCS = [
   {
     "path": "exercises/exercise-36-pages-public-acceptance.md",
     "title": "练习 36：GitHub Pages 静态详情页公网验收",
+    "group": "练习",
+    "folder": "exercises"
+  },
+  {
+    "path": "exercises/exercise-37-dependabot-automerge.md",
+    "title": "练习 37：配置 Dependabot 并安全合并补丁更新",
+    "group": "练习",
+    "folder": "exercises"
+  },
+  {
+    "path": "exercises/exercise-38-release-automation.md",
+    "title": "练习 38：用 GitHub Actions 自动生成版本发布",
     "group": "练习",
     "folder": "exercises"
   },
@@ -1781,6 +1793,18 @@ const DOCS = [
     "folder": "en/exercises"
   },
   {
+    "path": "en/exercises/exercise-37-dependabot-automerge.md",
+    "title": "Exercise 37: Dependabot Updates with Safe Auto-Merge",
+    "group": "English Exercises",
+    "folder": "en/exercises"
+  },
+  {
+    "path": "en/exercises/exercise-38-release-automation.md",
+    "title": "Exercise 38: Automate GitHub Releases with Actions",
+    "group": "English Exercises",
+    "folder": "en/exercises"
+  },
+  {
     "path": "en/exercises/exercise-4-fix-conflict.md",
     "title": "Exercise 4: Fix Merge Conflict",
     "group": "English Exercises",
@@ -2009,7 +2033,7 @@ $("#content").addEventListener("click", (event) => {
 $("#search").addEventListener("input", buildNav);
 window.addEventListener("hashchange", () => loadDoc(currentHash()));
 
-const counts = {"docs": 107, "exercises": 36, "cjk": 262834, "files": 305};
+const counts = {"docs": 107, "exercises": 38, "cjk": 262834, "files": 309};
 $("#stats").textContent = counts.docs + " 篇教程 · " + counts.exercises + " 个练习 · " +
   counts.cjk.toLocaleString() + " 汉字";
 buildNav();

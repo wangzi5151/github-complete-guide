@@ -23,6 +23,8 @@ jobs:
 
     - name: Setup Pages
       uses: actions/configure-pages@v4
+      with:
+        enablement: true
 
     - name: Generate searchable index
       run: python3 scripts/build_index.py

@@ -188,6 +188,8 @@
 - [Exercise 34: GitHub Security Best Practices](exercises/exercise-34-github-security-best-practices.md)
 - [Exercise 35: GitHub Team Collaboration](exercises/exercise-35-github-team-collaboration.md)
 - [Exercise 36: Public Acceptance Testing for a GitHub Pages Detail Page](exercises/exercise-36-pages-public-acceptance.md)
+- [Exercise 37: Dependabot Updates with Safe Auto-Merge](exercises/exercise-37-dependabot-automerge.md)
+- [Exercise 38: Automate GitHub Releases with Actions](exercises/exercise-38-release-automation.md)
 
 ### Appendix
 - [Common Commands Cheat Sheet](docs/A-common-commands.md)
@@ -208,7 +210,7 @@
 
 | 📚 Tutorials | 🧪 Exercises | 📝 Word Count | 📁 Total Files |
 |:-------:|:-------:|:-----------:|:---------:|
-| 107 | 36 | 262,834 | 305 |
+| 107 | 38 | 262,834 | 309 |
 
 ---
 
