@@ -1,5 +1,7 @@
 > 🌐 [中文](#chinese) | [English](#english)
 
+🌐 **在线阅读：** [GitHub Complete Guide](https://wangzi5151.github.io/github-complete-guide/)
+
 ```
  ╔══════════════════════════════════════════════════════════════╗
  ║                                                              ║
@@ -55,6 +57,8 @@
 ---
 
 ## 📚 完整教程目录
+
+🌐 网页版：[GitHub Complete Guide](https://wangzi5151.github.io/github-complete-guide/)
 
 > **网页目录顺序说明：** Pages 首页按文件名中的数字自然排序，编号 2 会排在编号 10 前面；教程章节和实战练习按编号顺序浏览。README 下方的目录也按学习路线分部分排列。
 
@@ -282,6 +286,8 @@ git clone https://ghproxy.com/https://github.com/wangzi5151/github-complete-guid
 ```
 
 # 🇺🇸 GitHub Complete Guide (English)
+
+🌐 **Read online:** [GitHub Complete Guide](https://wangzi5151.github.io/github-complete-guide/)
 
 > A comprehensive GitHub guide for developers: from Git/GitHub basics, to Actions, AI, DevOps, and Open Source collaboration. Includes 100+ tutorials and 30 hands-on exercises.
 

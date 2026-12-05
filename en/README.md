@@ -12,6 +12,8 @@
 
 # 🇺🇸 GitHub Complete Guide (English)
 
+🌐 **Read online:** [GitHub Complete Guide](https://wangzi5151.github.io/github-complete-guide/)
+
 > A comprehensive GitHub guide for developers: from Git/GitHub basics, to Actions, AI, DevOps, and Open Source collaboration. Includes 107 tutorials and 35 hands-on exercises (262,834 Chinese characters).
 
 ⭐ **If this project helps you, please [Star](https://github.com/wangzi5151/github-complete-guide) to support!**
@@ -50,6 +52,8 @@
 ---
 
 ## 📚 Complete Tutorial Directory
+
+🌐 Online version: [GitHub Complete Guide](https://wangzi5151.github.io/github-complete-guide/)
 
 > **Web navigation order:** The Pages sidebar uses natural numeric filename sorting, so item 2 appears before item 10. Numbered tutorials and exercises are listed in sequence; the README directory is grouped by learning path.
 
