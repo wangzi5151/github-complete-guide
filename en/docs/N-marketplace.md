@@ -45,7 +45,7 @@ Search keywords:
 
 ```yaml
 # Use in workflow
-- uses: actions/checkout@v4
+- uses: actions/checkout@v7
 - uses: some-action@version
   with:
     parameter: value

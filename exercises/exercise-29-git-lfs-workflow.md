@@ -407,7 +407,7 @@ jobs:
     
     steps:
       - name: 检出代码（包含 LFS）
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           lfs: true
       
@@ -454,12 +454,12 @@ jobs:
     
     steps:
       - name: 检出代码
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           lfs: true
       
       - name: 缓存 LFS 文件
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .git/lfs
           key: ${{ runner.os }}-lfs-${{ hashFiles('.lfs-assets-id') }}
@@ -490,7 +490,7 @@ jobs:
     
     steps:
       - name: 检出代码
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           lfs: true
       
@@ -507,7 +507,7 @@ jobs:
     
     steps:
       - name: 检出代码
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           lfs: true
       

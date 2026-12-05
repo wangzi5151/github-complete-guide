@@ -32,7 +32,7 @@ jobs:
       hashes: ${{ steps.hash.outputs.hashes }}
     
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     
     - name: Build
       run: |
@@ -46,7 +46,7 @@ jobs:
         echo "hashes=$(cat hashes.txt)" >> $GITHUB_OUTPUT
     
     - name: Upload artifacts
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: release-artifacts
         path: dist/
@@ -81,7 +81,7 @@ jobs:
   sbom:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     
     - name: Generate SBOM (SPDX)
       uses: anchore/sbom-action@v0
@@ -96,7 +96,7 @@ jobs:
         output: sbom.cdx.json
     
     - name: Upload SBOM
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: sbom
         path: |
@@ -139,7 +139,7 @@ jobs:
       hashes: ${{ steps.hash.outputs.hashes }}
     
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     
     - name: Build
       run: npm run build
@@ -153,7 +153,7 @@ jobs:
         echo "EOF" >> $GITHUB_OUTPUT
     
     - name: Upload artifacts
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: release
         path: dist/
@@ -231,7 +231,7 @@ jobs:
     steps:
     - name: Fetch Dependabot metadata
       id: metadata
-      uses: dependabot/fetch-metadata@v1
+      uses: dependabot/fetch-metadata@v3
       with:
         github-token: "${{ secrets.GITHUB_TOKEN }}"
     
@@ -259,7 +259,7 @@ jobs:
   scan:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     
     - name: Build image
       run: docker build -t my-app:${{ github.sha }} .

@@ -218,8 +218,8 @@ jobs:
 **Solution**:
 ```yaml
 # Use latest Action versions
-- uses: actions/checkout@v4
-- uses: actions/setup-node@v4
+- uses: actions/checkout@v7
+- uses: actions/setup-node@v7
 ```
 
 ## Common Troubleshooting Steps

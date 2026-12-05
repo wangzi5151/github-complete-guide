@@ -218,8 +218,8 @@ jobs:
 **解决方法**：
 ```yaml
 # 使用最新版本的 Action
-- uses: actions/checkout@v4
-- uses: actions/setup-node@v4
+- uses: actions/checkout@v7
+- uses: actions/setup-node@v7
 ```
 
 ## 常见问题排查步骤

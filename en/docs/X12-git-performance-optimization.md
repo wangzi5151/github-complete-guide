@@ -329,7 +329,7 @@ git sparse-checkout set src/ docs/ tests/
 # Typical optimization configuration in CI/CD
 # GitHub Actions
 - name: Checkout
-  uses: actions/checkout@v4
+  uses: actions/checkout@v7
   with:
     fetch-depth: 1              # Shallow clone
     sparse-checkout: |
@@ -1170,7 +1170,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 1                    # Shallow clone
           sparse-checkout: |                # Sparse checkout
@@ -1180,7 +1180,7 @@ jobs:
           sparse-checkout-cone-mode: true
 
       - name: Cache dependencies
-        uses: actions/cache@v3
+        uses: actions/cache@v6
         with:
           path: |
             node_modules
@@ -1212,7 +1212,7 @@ build:
 ```yaml
 # Multi-layer caching strategy
 - name: Cache Git LFS
-  uses: actions/cache@v3
+  uses: actions/cache@v6
   with:
     path: .git/lfs
     key: ${{ runner.os }}-lfs-${{ hashFiles('.lfs-assets-id') }}
@@ -1220,7 +1220,7 @@ build:
       ${{ runner.os }}-lfs-
 
 - name: Cache node modules
-  uses: actions/cache@v3
+  uses: actions/cache@v6
   with:
     path: node_modules
     key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
@@ -1228,7 +1228,7 @@ build:
       ${{ runner.os }}-node-
 
 - name: Cache build artifacts
-  uses: actions/cache@v3
+  uses: actions/cache@v6
   with:
     path: dist
     key: ${{ runner.os }}-build-${{ github.sha }}
@@ -1288,7 +1288,7 @@ jobs:
         shard: [1, 2, 3, 4]
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 1
 
@@ -2448,7 +2448,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -2465,7 +2465,7 @@ jobs:
         run: ./git-benchmark.sh
 
       - name: Upload Results
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v7
         with:
           name: performance-report
           path: performance-report.txt

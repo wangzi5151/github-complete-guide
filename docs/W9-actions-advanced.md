@@ -33,10 +33,10 @@ jobs:
     outputs:
       version: ${{ steps.version.outputs.value }}
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     
     - name: Setup Node.js
-      uses: actions/setup-node@v4
+      uses: actions/setup-node@v7
       with:
         node-version: ${{ inputs.node-version }}
     
@@ -88,9 +88,9 @@ jobs:
         node-version: [18, 20, 22]
     
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - name: Setup Node.js
-      uses: actions/setup-node@v4
+      uses: actions/setup-node@v7
       with:
         node-version: ${{ matrix.node-version }}
     - run: npm ci
@@ -118,7 +118,7 @@ jobs:
             node-version: 18
     
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - run: npm ci
     - run: npm test
 ```
@@ -145,7 +145,7 @@ jobs:
       cancel-in-progress: false  # 部署不允许取消
     
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - run: npm run deploy:staging
 
   deploy-production:
@@ -157,7 +157,7 @@ jobs:
       cancel-in-progress: false
     
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - run: npm run deploy:production
 ```
 
@@ -188,7 +188,7 @@ jobs:
     runs-on: self-hosted  # 使用自托管 Runner
     
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - run: npm ci
     - run: npm run build
 ```
@@ -230,7 +230,7 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     
     - name: Deploy
       run: |
@@ -260,10 +260,10 @@ jobs:
 
 ```yaml
 steps:
-- uses: actions/checkout@v4
+- uses: actions/checkout@v7
 
 - name: Cache Node.js
-  uses: actions/cache@v4
+  uses: actions/cache@v6
   with:
     path: ~/.npm
     key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
@@ -277,7 +277,7 @@ steps:
 
 ```yaml
 steps:
-- uses: actions/checkout@v4
+- uses: actions/checkout@v7
 
 - name: Build
   run: npm run build

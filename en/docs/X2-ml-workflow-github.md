@@ -711,10 +711,10 @@ jobs:
   prepare-data:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.11'
           
@@ -737,7 +737,7 @@ jobs:
         run: python scripts/preprocess.py --config configs/data_config.yaml
         
       - name: Upload processed data
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: processed-data
           path: data/processed/
@@ -746,16 +746,16 @@ jobs:
     needs: prepare-data
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       
       - name: Download processed data
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: processed-data
           path: data/processed/
           
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.11'
           
@@ -770,7 +770,7 @@ jobs:
             --learning-rate ${{ github.event.inputs.learning_rate || '0.0001' }}
             
       - name: Upload model
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: trained-model
           path: models/checkpoints/best_model.pt
@@ -779,22 +779,22 @@ jobs:
     needs: train-model
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       
       - name: Download model
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: trained-model
           path: models/checkpoints/
           
       - name: Download processed data
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: processed-data
           path: data/processed/
           
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.11'
           
@@ -805,7 +805,7 @@ jobs:
         run: python scripts/evaluate.py --config configs/eval_config.yaml
         
       - name: Upload evaluation results
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: evaluation-results
           path: eval_metrics.json
@@ -815,16 +815,16 @@ jobs:
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/main'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       
       - name: Download model
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: trained-model
           path: models/checkpoints/
           
       - name: Download evaluation results
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: evaluation-results
           
@@ -858,10 +858,10 @@ jobs:
         dataset: ['test', 'validation', 'holdout']
         
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.11'
           
@@ -887,7 +887,7 @@ jobs:
             
       - name: Comment on PR
         if: github.event_name == 'pull_request'
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const fs = require('fs');
@@ -1041,10 +1041,10 @@ jobs:
       packages: write
       
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       
       - name: Log in to GitHub Container Registry
-        uses: docker/login-action@v3
+        uses: docker/login-action@v4
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
@@ -1217,10 +1217,10 @@ jobs:
           --health-retries 5
           
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.11'
           
@@ -1247,7 +1247,7 @@ jobs:
             --mlflow-tracking-uri http://localhost:5000
             
       - name: Upload MLflow artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: mlflow-runs
           path: mlruns/
@@ -1330,10 +1330,10 @@ jobs:
     runs-on: ubuntu-latest
     
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.11'
           
@@ -1372,10 +1372,10 @@ jobs:
     runs-on: ubuntu-latest
     
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.11'
           
@@ -1408,10 +1408,10 @@ jobs:
     runs-on: ubuntu-latest-gpu  # GPU Runner provided by GitHub
     
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.11'
           
@@ -1443,7 +1443,7 @@ jobs:
     runs-on: [self-hosted, gpu, linux]
     
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       
       - name: Setup environment
         run: |
@@ -1463,7 +1463,7 @@ jobs:
             --num-gpus 2
             
       - name: Upload results
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: training-results
           path: |
@@ -1544,10 +1544,10 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.11'
           
@@ -1565,7 +1565,7 @@ jobs:
         run: pytest tests/ -v --cov=src --cov-report=xml
         
       - name: Upload coverage
-        uses: codecov/codecov-action@v3
+        uses: codecov/codecov-action@v7
         with:
           file: ./coverage.xml
 ```
@@ -1586,10 +1586,10 @@ jobs:
   validate-data:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.11'
           
@@ -1611,7 +1611,7 @@ jobs:
             --output data_report.html
             
       - name: Upload data report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: data-report
           path: data_report.html
@@ -1714,7 +1714,7 @@ jobs:
   code-quality:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Lint and test
         run: |
           pip install ruff pytest
@@ -1726,7 +1726,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: code-quality
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Validate data
         run: python scripts/validate_data.py
 
@@ -1736,11 +1736,11 @@ jobs:
     needs: data-validation
     if: github.ref == 'refs/heads/main'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Train model
         run: python scripts/train.py --config configs/train_config.yaml
       - name: Upload model
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: trained-model
           path: models/checkpoints/
@@ -1750,9 +1750,9 @@ jobs:
     runs-on: ubuntu-latest
     needs: training
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Download model
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: trained-model
       - name: Evaluate model
@@ -1766,7 +1766,7 @@ jobs:
     needs: evaluation
     if: github.ref == 'refs/heads/main'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Deploy model
         run: python scripts/deploy.py
 ```
@@ -1949,7 +1949,7 @@ jobs:
     runs-on: [self-hosted, gpu, a100]
     
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       
       - name: Setup environment
         run: |
@@ -2204,10 +2204,10 @@ jobs:
     runs-on: ubuntu-latest
     
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.11'
           
@@ -2229,7 +2229,7 @@ jobs:
         run: pytest tests/safety/ -v
         
       - name: Upload security report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: security-report
           path: security_report.json

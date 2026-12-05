@@ -45,7 +45,7 @@ GitHub Marketplace 是一个平台，让你可以发现和使用各种工具来�
 
 ```yaml
 # 在工作流中使用
-- uses: actions/checkout@v4
+- uses: actions/checkout@v7
 - uses: 某个action@版本
   with:
     参数: 值

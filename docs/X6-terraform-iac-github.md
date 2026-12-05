@@ -360,10 +360,10 @@ jobs:
     if: github.event_name == 'pull_request'
     
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     
     - name: Setup Terraform
-      uses: hashicorp/setup-terraform@v3
+      uses: hashicorp/setup-terraform@v4
       with:
         terraform_version: ${{ env.TF_VERSION }}
     
@@ -402,7 +402,7 @@ jobs:
         ALICLOUD_REGION: cn-hangzhou
     
     - name: Comment PR with Plan
-      uses: actions/github-script@v7
+      uses: actions/github-script@v9
       with:
         script: |
           const fs = require('fs');
@@ -428,10 +428,10 @@ jobs:
     environment: production
     
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     
     - name: Setup Terraform
-      uses: hashicorp/setup-terraform@v3
+      uses: hashicorp/setup-terraform@v4
       with:
         terraform_version: ${{ env.TF_VERSION }}
     
@@ -473,10 +473,10 @@ jobs:
     runs-on: ubuntu-latest
     
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     
     - name: Setup Terraform
-      uses: hashicorp/setup-terraform@v3
+      uses: hashicorp/setup-terraform@v4
     
     - name: Configure Alibaba Cloud OIDC
       run: |
@@ -520,10 +520,10 @@ jobs:
   quality:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     
     - name: Terraform Format Check
-      uses: hashicorp/setup-terraform@v3
+      uses: hashicorp/setup-terraform@v4
     
     - name: Check formatting
       run: terraform fmt -check -recursive
@@ -555,10 +555,10 @@ jobs:
       has_changes: ${{ steps.plan.outputs.has_changes }}
     
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     
     - name: Setup Terraform
-      uses: hashicorp/setup-terraform@v3
+      uses: hashicorp/setup-terraform@v4
     
     - name: Terraform Init
       run: terraform init
@@ -577,7 +577,7 @@ jobs:
     
     - name: Upload Plan Artifact
       if: steps.plan.outputs.has_changes == 'true'
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: tfplan
         path: terraform/tfplan
@@ -591,16 +591,16 @@ jobs:
     environment: production
     
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     
     - name: Download Plan Artifact
-      uses: actions/download-artifact@v4
+      uses: actions/download-artifact@v8
       with:
         name: tfplan
         path: terraform
     
     - name: Setup Terraform
-      uses: hashicorp/setup-terraform@v3
+      uses: hashicorp/setup-terraform@v4
     
     - name: Terraform Init
       run: terraform init
@@ -737,10 +737,10 @@ jobs:
     environment: production
     
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     
     - name: Setup Terraform
-      uses: hashicorp/setup-terraform@v3
+      uses: hashicorp/setup-terraform@v4
     
     - name: Terraform Init
       run: terraform init
@@ -1525,10 +1525,10 @@ jobs:
     environment: ${{ matrix.environment }}
     
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     
     - name: Setup Terraform
-      uses: hashicorp/setup-terraform@v3
+      uses: hashicorp/setup-terraform@v4
     
     - name: Terraform Init
       run: terraform init
@@ -1666,7 +1666,7 @@ jobs:
     runs-on: ubuntu-latest
     
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     
     - name: Run tfsec
       uses: aquasecurity/tfsec-action@v1.0.3
@@ -1833,15 +1833,15 @@ jobs:
     runs-on: ubuntu-latest
     
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     
     - name: Setup Go
-      uses: actions/setup-go@v5
+      uses: actions/setup-go@v7
       with:
         go-version: '1.22'
     
     - name: Setup Terraform
-      uses: hashicorp/setup-terraform@v3
+      uses: hashicorp/setup-terraform@v4
     
     - name: Run Tests
       run: |
@@ -1911,7 +1911,7 @@ jobs:
     runs-on: ubuntu-latest
     
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     
     - name: Setup OpenTofu
       uses: opentofu/setup-opentofu@v1
@@ -2260,7 +2260,7 @@ jobs:
     
     # 评论 PR
     - name: Comment Plan
-      uses: actions/github-script@v7
+      uses: actions/github-script@v9
 ```
 
 ### 13.7 文档最佳实践

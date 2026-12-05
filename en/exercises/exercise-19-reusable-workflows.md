@@ -39,9 +39,9 @@ jobs:
     outputs:
       version: ${{ steps.version.outputs.value }}
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     
-    - uses: actions/setup-node@v4
+    - uses: actions/setup-node@v7
       with:
         node-version: ${{ inputs.node-version }}
         cache: 'npm'
@@ -100,9 +100,9 @@ jobs:
       fail-fast: false
     
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     
-    - uses: actions/setup-node@v4
+    - uses: actions/setup-node@v7
       with:
         node-version: ${{ matrix.node-version }}
     

@@ -206,10 +206,10 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     
     - name: Set up Go
-      uses: actions/setup-go@v5
+      uses: actions/setup-go@v7
       with:
         go-version: '1.22'
     
@@ -217,7 +217,7 @@ jobs:
       run: go test -v -race -coverprofile=coverage.out ./...
     
     - name: Upload coverage
-      uses: codecov/codecov-action@v4
+      uses: codecov/codecov-action@v7
       with:
         file: ./coverage.out
 
@@ -228,13 +228,13 @@ jobs:
     if: github.event_name == 'push'
     
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     
     - name: Set up Docker Buildx
-      uses: docker/setup-buildx-action@v3
+      uses: docker/setup-buildx-action@v4
     
     - name: Login to Alibaba Cloud ACR
-      uses: docker/login-action@v3
+      uses: docker/login-action@v4
       with:
         registry: ${{ env.REGISTRY }}
         username: ${{ secrets.ACR_USERNAME }}
@@ -242,7 +242,7 @@ jobs:
     
     - name: Extract metadata
       id: meta
-      uses: docker/metadata-action@v5
+      uses: docker/metadata-action@v6
       with:
         images: ${{ env.REGISTRY }}/${{ env.NAMESPACE }}/${{ env.IMAGE_NAME }}
         tags: |
@@ -251,7 +251,7 @@ jobs:
           type=semver,pattern={{version}}
     
     - name: Build and push
-      uses: docker/build-push-action@v5
+      uses: docker/build-push-action@v7
       with:
         context: .
         push: true
@@ -266,10 +266,10 @@ jobs:
     if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
     
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     
     - name: Set up kubectl
-      uses: azure/setup-kubectl@v3
+      uses: azure/setup-kubectl@v5
       with:
         version: 'v1.29.0'
     
@@ -432,7 +432,7 @@ jobs:
     
     steps:
     - name: Configure AWS credentials
-      uses: aws-actions/configure-aws-credentials@v4
+      uses: aws-actions/configure-aws-credentials@v6
       with:
         role-to-assume: arn:aws:iam::123456789012:role/github-actions-role
         aws-region: cn-northwest-1
@@ -591,7 +591,7 @@ jobs:
     runs-on: ubuntu-latest
     
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     
     - name: Set up Helm
       uses: azure/setup-helm@v3
@@ -845,10 +845,10 @@ jobs:
     runs-on: ubuntu-latest
     
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     
     - name: Set up kubectl
-      uses: azure/setup-kubectl@v3
+      uses: azure/setup-kubectl@v5
     
     - name: Configure kubeconfig
       run: |
@@ -984,7 +984,7 @@ jobs:
     runs-on: ubuntu-latest
     
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     
     - name: Build and push image
       run: |
@@ -1139,7 +1139,7 @@ jobs:
     runs-on: ubuntu-latest
     
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     
     - name: Setup Flux CLI
       uses: fluxcd/flux2/action@main
@@ -1216,7 +1216,7 @@ jobs:
     if: github.ref == 'refs/heads/develop'
     environment: development
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - name: Deploy to Dev
       run: |
         kubectl config use-context dev-cluster
@@ -1230,7 +1230,7 @@ jobs:
     if: github.ref == 'refs/heads/main'
     environment: staging
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - name: Deploy to Staging
       run: |
         kubectl config use-context staging-cluster
@@ -1249,7 +1249,7 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/v')
     environment: production  # Requires manual approval
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - name: Deploy to Production
       run: |
         kubectl config use-context prod-cluster
@@ -1283,7 +1283,7 @@ jobs:
     environment: ${{ matrix.environment }}
     
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - name: Deploy to ${{ matrix.environment }}
       run: |
         kustomize build k8s/overlays/${{ matrix.environment }} | kubectl apply -f -
@@ -1590,7 +1590,7 @@ jobs:
   deploy-monitoring:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     
     - name: Configure kubectl
       run: |
@@ -1873,7 +1873,7 @@ jobs:
           registry: swr.cn-north-4.myhuaweicloud.com
     
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     
     - name: Deploy to ${{ matrix.cloud }}
       run: |
@@ -1981,7 +1981,7 @@ spec:
 ```yaml
 # Use cache to reduce build time
 - name: Cache Docker layers
-  uses: actions/cache@v4
+  uses: actions/cache@v6
   with:
     path: /tmp/.buildx-cache
     key: ${{ runner.os }}-buildx-${{ github.sha }}
@@ -1993,7 +1993,7 @@ jobs:
   build:
     runs-on: self-hosted  # Use self-hosted Runner
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 ```
 
 ---

@@ -242,7 +242,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - name: Add to project
-      uses: actions/add-to-project@v0.5.0
+      uses: actions/add-to-project@v2
       with:
         project-url: https://github.com/orgs/your-org/projects/1
         github-token: ${{ secrets.GITHUB_TOKEN }}

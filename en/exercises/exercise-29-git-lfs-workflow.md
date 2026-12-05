@@ -407,7 +407,7 @@ jobs:
     
     steps:
       - name: Checkout code (with LFS)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           lfs: true
       
@@ -454,12 +454,12 @@ jobs:
     
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           lfs: true
       
       - name: Cache LFS files
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .git/lfs
           key: ${{ runner.os }}-lfs-${{ hashFiles('.lfs-assets-id') }}
@@ -490,7 +490,7 @@ jobs:
     
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           lfs: true
       
@@ -507,7 +507,7 @@ jobs:
     
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           lfs: true
       

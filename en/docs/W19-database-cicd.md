@@ -26,10 +26,10 @@ jobs:
           - 5432:5432
     
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     
     - name: Setup Node.js
-      uses: actions/setup-node@v4
+      uses: actions/setup-node@v7
       with:
         node-version: '20'
     
@@ -68,7 +68,7 @@ jobs:
     runs-on: ubuntu-latest
     
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     
     - name: Flyway migrate
       uses: flyway/flyway-actions@v4
@@ -94,7 +94,7 @@ jobs:
     runs-on: ubuntu-latest
     
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     
     - name: Liquibase update
       uses: liquibase/liquibase-github-action@v4
@@ -136,10 +136,10 @@ jobs:
           --health-retries 5
     
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     
     - name: Setup Node.js
-      uses: actions/setup-node@v4
+      uses: actions/setup-node@v7
       with:
         node-version: '20'
     
@@ -187,7 +187,7 @@ jobs:
                 -f backup-$(date +%Y%m%d).dump
     
     - name: Upload backup
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: backup-${{ github.run_id }}
         path: backup-*.dump
@@ -222,7 +222,7 @@ jobs:
     runs-on: ubuntu-latest
     
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     
     - name: Check schema changes
       run: |

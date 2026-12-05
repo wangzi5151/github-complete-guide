@@ -817,10 +817,10 @@ jobs:
     permissions:
       issues: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Assign labels based on title
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const title = context.payload.issue.title.toLowerCase();
@@ -849,7 +849,7 @@ jobs:
             }
 
       - name: Assign labels based on content
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const body = context.payload.issue.body || '';
@@ -894,7 +894,7 @@ jobs:
       contents: read
       pull-requests: write
     steps:
-      - uses: actions/labeler@v5
+      - uses: actions/labeler@v7
         with:
           repo-token: "${{ secrets.GITHUB_TOKEN }}"
 ```
@@ -944,7 +944,7 @@ jobs:
       issues: write
     steps:
       - name: Check Issue quality
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const issue = context.payload.issue;
@@ -1004,7 +1004,7 @@ jobs:
       pull-requests: write
     steps:
       - name: Check checklist completion
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const pr = context.payload.pull_request;
@@ -1047,7 +1047,7 @@ jobs:
       pull-requests: write
     steps:
       - name: Assign reviewers based on changed files
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const pr = context.payload.pull_request;
@@ -1100,7 +1100,7 @@ jobs:
       issues: write
     steps:
       - name: Check Issue completeness
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const issue = context.payload.issue;
@@ -1821,7 +1821,7 @@ jobs:
       issues: write
     steps:
       - name: Auto-assign labels
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const title = context.payload.issue.title.toLowerCase();

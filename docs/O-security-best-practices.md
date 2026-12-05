@@ -465,7 +465,7 @@ jobs:
       pages: write
       id-token: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Deploy
         run: ./deploy.sh
 ```
@@ -490,7 +490,7 @@ jobs:
 - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11
 
 # 使用标签（较安全，但可能被篡改）
-- uses: actions/checkout@v4
+- uses: actions/checkout@v7
 
 # 使用分支（不推荐）
 - uses: actions/checkout@main
@@ -574,7 +574,7 @@ zizmor .github/workflows/*.yml
 **依赖扫描**：
 ```yaml
 - name: Run Dependency Review
-  uses: actions/dependency-review-action@v4
+  uses: actions/dependency-review-action@v5
   with:
     fail-on-severity: high
     deny-licenses: GPL-3.0, AGPL-3.0
@@ -779,7 +779,7 @@ another-package>=2.0.0,<3.0.0
 ```yaml
 # GitHub Actions中审查依赖
 - name: Review dependency changes
-  uses: actions/dependency-review-action@v4
+  uses: actions/dependency-review-action@v5
   with:
     fail-on-severity: high
     deny-licenses: GPL-3.0, AGPL-3.0
@@ -982,7 +982,7 @@ sonar-scanner -Dsonar.projectKey=my-project
 
 # 依赖扫描
 - name: Run Dependency Review
-  uses: actions/dependency-review-action@v4
+  uses: actions/dependency-review-action@v5
 
 # 密钥扫描
 - name: Scan for secrets

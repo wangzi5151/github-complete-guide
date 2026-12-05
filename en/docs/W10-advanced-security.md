@@ -32,7 +32,7 @@ jobs:
   scan:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
       with:
         fetch-depth: 0
     
@@ -89,7 +89,7 @@ jobs:
         language: ['javascript', 'python']
     
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     
     - name: Initialize CodeQL
       uses: github/codeql-action/init@v3
@@ -123,7 +123,7 @@ jobs:
       image: semgrep/semgrep
     
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     
     - name: Run Semgrep
       run: semgrep scan --config=auto --sarif -o results.sarif
@@ -153,10 +153,10 @@ jobs:
   dependency-review:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     
     - name: Dependency Review
-      uses: actions/dependency-review-action@v4
+      uses: actions/dependency-review-action@v5
       with:
         fail-on-severity: high
         deny-licenses: GPL-3.0, AGPL-3.0
@@ -271,7 +271,7 @@ jobs:
       hashes: ${{ steps.hash.outputs.hashes }}
     
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     
     - name: Build
       run: npm run build
@@ -296,7 +296,7 @@ jobs:
   sbom:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     
     - name: Generate SBOM
       uses: anchore/sbom-action@v0

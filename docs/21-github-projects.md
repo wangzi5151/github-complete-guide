@@ -610,7 +610,7 @@ jobs:
     steps:
       - name: Add issue to project
         if: github.event_name == 'issues' && github.event.action == 'opened'
-        uses: actions/add-to-project@v0.5.0
+        uses: actions/add-to-project@v2
         with:
           project-url: https://github.com/users/my-org/projects/1
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -1641,7 +1641,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Sync issues from multiple repos
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const repos = ['repo-frontend', 'repo-backend', 'repo-mobile'];
@@ -1718,7 +1718,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Add issue to project
-        uses: actions/add-to-project@v0.5.0
+        uses: actions/add-to-project@v2
         with:
           project-url: https://github.com/users/my-org/projects/1
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -1743,7 +1743,7 @@ jobs:
     steps:
       - name: Get project item ID
         id: get-item
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             // 获取项目条目 ID
@@ -1780,7 +1780,7 @@ jobs:
 
       - name: Update status to Done
         if: steps.get-item.outputs.result
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const projectId = 'PVT_xxxxx';
@@ -1823,7 +1823,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Assign to current sprint
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             // 获取当前迭代
@@ -1889,7 +1889,7 @@ jobs:
     steps:
       - name: Get linked issues
         id: get-issues
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const pr = context.payload.pull_request;
@@ -1913,7 +1913,7 @@ jobs:
 
       - name: Update project items
         if: steps.get-issues.outputs.result != '[]'
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const issueNumbers = JSON.parse('${{ steps.get-issues.outputs.result }}');
@@ -1942,7 +1942,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Generate report
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const projectId = 'PVT_xxxxx';
@@ -2101,7 +2101,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Add to project
-        uses: actions/add-to-project@v0.5.0
+        uses: actions/add-to-project@v2
         with:
           project-url: https://github.com/orgs/my-org/projects/1
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -2111,7 +2111,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Update status to Accepted
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             // 更新项目条目状态

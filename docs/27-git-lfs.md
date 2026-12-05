@@ -565,7 +565,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code with LFS
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           lfs: true
 
@@ -588,7 +588,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           lfs: true
 
@@ -608,7 +608,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Cache LFS files
-        uses: actions/cache@v3
+        uses: actions/cache@v6
         with:
           path: .git/lfs
           key: ${{ runner.os }}-lfs-${{ hashFiles('.lfs-files') }}
@@ -616,7 +616,7 @@ jobs:
             ${{ runner.os }}-lfs-
 
       - name: Checkout with LFS
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           lfs: true
 ```

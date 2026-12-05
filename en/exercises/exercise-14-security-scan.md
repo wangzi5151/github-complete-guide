@@ -29,7 +29,7 @@ jobs:
       security-events: write
     
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     
     - name: Initialize CodeQL
       uses: github/codeql-action/init@v3
@@ -73,7 +73,7 @@ jobs:
   scan:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     
     - name: Build image
       run: docker build -t my-app:scan .

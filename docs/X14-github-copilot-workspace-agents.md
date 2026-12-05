@@ -1095,10 +1095,10 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '20'
           
@@ -1141,7 +1141,7 @@ jobs:
   ai-code-review:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       
       - name: AI Code Review
         uses: github/copilot-code-review-action@v1
@@ -1152,7 +1152,7 @@ jobs:
     runs-on: ubuntu-latest
     if: github.event.action == 'opened'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       
       - name: Generate Tests with AI
         uses: your-org/ai-test-generator@v1
@@ -1164,7 +1164,7 @@ jobs:
     runs-on: ubuntu-latest
     if: github.event.action == 'opened'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       
       - name: Update Documentation
         uses: your-org/ai-doc-updater@v1
@@ -1274,7 +1274,7 @@ jobs:
   process-issue:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       
       - name: Analyze Issue
         id: analyze
@@ -1285,7 +1285,7 @@ jobs:
           
       - name: Auto-label
         if: steps.analyze.outputs.labels != ''
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const labels = '${{ steps.analyze.outputs.labels }}'.split(',');
@@ -1298,7 +1298,7 @@ jobs:
             
       - name: Add Comment
         if: steps.analyze.outputs.comment != ''
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             await github.rest.issues.createComment({
@@ -1324,7 +1324,7 @@ jobs:
   create-release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
           
@@ -1337,7 +1337,7 @@ jobs:
           to-tag: ${{ github.ref }}
           
       - name: Create Release
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v3
         with:
           body: ${{ steps.release-notes.outputs.notes }}
           draft: false
@@ -1886,7 +1886,7 @@ jobs:
   generate-readme:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       
       - name: Generate README
         uses: your-org/ai-readme-generator@v1
@@ -2086,10 +2086,10 @@ jobs:
   generate-tests:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '20'
           
@@ -2113,7 +2113,7 @@ jobs:
         run: npm run test:coverage
         
       - name: Comment PR
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const coverage = require('./coverage/coverage-summary.json');

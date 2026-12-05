@@ -362,10 +362,10 @@ jobs:
     
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node-version }}
       
@@ -389,43 +389,43 @@ jobs:
 
 ```yaml
 # Checkout code
-- uses: actions/checkout@v4
+- uses: actions/checkout@v7
 
 # Setup Node.js
-- uses: actions/setup-node@v4
+- uses: actions/setup-node@v7
   with:
     node-version: '18'
 
 # Setup Python
-- uses: actions/setup-python@v4
+- uses: actions/setup-python@v7
   with:
     python-version: '3.9'
 
 # Cache dependencies
-- uses: actions/cache@v3
+- uses: actions/cache@v6
   with:
     path: ~/.npm
     key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
 
 # Upload artifacts
-- uses: actions/upload-artifact@v3
+- uses: actions/upload-artifact@v7
   with:
     name: my-artifact
     path: path/to/artifact
 
 # Download artifacts
-- uses: actions/download-artifact@v3
+- uses: actions/download-artifact@v8
   with:
     name: my-artifact
 
 # Create Release
-- uses: actions/create-release@v1
+- uses: softprops/action-gh-release@v3
   with:
     tag_name: ${{ github.ref }}
     release_name: Release ${{ github.ref }}
 
 # Deploy to GitHub Pages
-- uses: peaceiris/actions-gh-pages@v3
+- uses: peaceiris/actions-gh-pages@v4
   with:
     github_token: ${{ secrets.GITHUB_TOKEN }}
     publish_dir: ./public
@@ -655,8 +655,8 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '18'
       - run: npm ci

@@ -219,7 +219,7 @@ jobs:
   ai-review:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     
     - name: Get PR diff
       id: diff
@@ -280,10 +280,10 @@ jobs:
   dependency-review:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     
     - name: Dependency Review
-      uses: actions/dependency-review-action@v4
+      uses: actions/dependency-review-action@v5
       with:
         fail-on-severity: high
 ```
@@ -448,7 +448,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - name: Add to project
-      uses: actions/add-to-project@v0.5.0
+      uses: actions/add-to-project@v2
       with:
         project-url: https://github.com/orgs/your-org/projects/1
         github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -501,9 +501,9 @@ jobs:
       packages: write
     
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     
-    - uses: actions/setup-node@v4
+    - uses: actions/setup-node@v7
       with:
         node-version: '20'
         registry-url: 'https://npm.pkg.github.com'

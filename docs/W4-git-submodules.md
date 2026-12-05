@@ -1207,13 +1207,13 @@ git diff --submodule libs/core
 **GitHub Actions：**
 
 ```yaml
-- uses: actions/checkout@v4
+- uses: actions/checkout@v7
   with:
     submodules: recursive
     token: ${{ secrets.GITHUB_TOKEN }}
 
 # 或者使用 SSH
-- uses: actions/checkout@v4
+- uses: actions/checkout@v7
   with:
     submodules: recursive
     ssh-key: ${{ secrets.SSH_PRIVATE_KEY }}

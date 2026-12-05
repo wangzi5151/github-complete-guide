@@ -440,7 +440,7 @@ jobs:
       pages: write
       id-token: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Deploy
         run: ./deploy.sh
 ```
@@ -465,7 +465,7 @@ When using third-party Actions, must verify their source and integrity.
 - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11
 
 # Use tag (more secure, but may be tampered)
-- uses: actions/checkout@v4
+- uses: actions/checkout@v7
 
 # Use branch (not recommended)
 - uses: actions/checkout@main
@@ -549,7 +549,7 @@ Integrate security scanning into CI/CD pipeline.
 **Dependency Scanning**:
 ```yaml
 - name: Run Dependency Review
-  uses: actions/dependency-review-action@v4
+  uses: actions/dependency-review-action@v5
   with:
     fail-on-severity: high
     deny-licenses: GPL-3.0, AGPL-3.0
@@ -756,7 +756,7 @@ another-package>=2.0.0,<3.0.0
 ```yaml
 # Review dependencies in GitHub Actions
 - name: Review dependency changes
-  uses: actions/dependency-review-action@v4
+  uses: actions/dependency-review-action@v5
   with:
     fail-on-severity: high
     deny-licenses: GPL-3.0, AGPL-3.0
@@ -961,7 +961,7 @@ Integrate security tools into development process.
 
 # Dependency scanning
 - name: Run Dependency Review
-  uses: actions/dependency-review-action@v4
+  uses: actions/dependency-review-action@v5
 
 # Secret scanning
 - name: Scan for secrets

@@ -30,7 +30,7 @@ jobs:
   update-flags:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     
     - name: Update feature flags
       run: |
@@ -103,7 +103,7 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     
     - name: Deploy with feature flag
       run: |
@@ -133,7 +133,7 @@ jobs:
   canary:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     
     - name: Deploy canary
       run: |

@@ -251,7 +251,7 @@ jobs:
   label:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/labeler@v4
+    - uses: actions/labeler@v7
       with:
         repo-token: ${{ secrets.GITHUB_TOKEN }}
 ```
