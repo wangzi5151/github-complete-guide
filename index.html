@@ -83,10 +83,10 @@
       <h2>从零开始学习 GitHub</h2>
       <p>按左侧目录浏览教程与练习，或使用上方搜索框。所有内容均来自本仓库 Markdown 文件，由内置渲染器直接展示。</p>
       <div class="grid">
-        <div class="card"><b>107</b><br>篇中文教程</div>
+        <div class="card"><b>109</b><br>篇中文教程</div>
         <div class="card"><b>38</b><br>个实战练习</div>
-        <div class="card"><b>262,834</b><br>汉字</div>
-        <div class="card"><b>309</b><br>个内容文件</div>
+        <div class="card"><b>269,390</b><br>汉字</div>
+        <div class="card"><b>313</b><br>个内容文件</div>
       </div>
     </div>
     <div id="view" hidden>
@@ -727,6 +727,18 @@ const DOCS = [
   {
     "path": "docs/X14-github-copilot-workspace-agents.md",
     "title": "GitHub Copilot Workspace 与 AI Agent 开发",
+    "group": "教程",
+    "folder": "docs"
+  },
+  {
+    "path": "docs/X15-mcp-github.md",
+    "title": "GitHub MCP：让 AI 直接操作你的仓库",
+    "group": "教程",
+    "folder": "docs"
+  },
+  {
+    "path": "docs/X16-copilot-code-review.md",
+    "title": "GitHub Copilot 代码审查指南",
     "group": "教程",
     "folder": "docs"
   },
@@ -1601,6 +1613,18 @@ const DOCS = [
     "folder": "en/docs"
   },
   {
+    "path": "en/docs/X15-mcp-github.md",
+    "title": "GitHub MCP: Let AI Operate Your Repositories",
+    "group": "English Tutorials",
+    "folder": "en/docs"
+  },
+  {
+    "path": "en/docs/X16-copilot-code-review.md",
+    "title": "GitHub Copilot Code Review Guide",
+    "group": "English Tutorials",
+    "folder": "en/docs"
+  },
+  {
     "path": "en/docs/Y1-open-source-project-management.md",
     "title": "Complete Guide to Managing Open Source Projects on GitHub",
     "group": "English Tutorials",
@@ -2033,7 +2057,7 @@ $("#content").addEventListener("click", (event) => {
 $("#search").addEventListener("input", buildNav);
 window.addEventListener("hashchange", () => loadDoc(currentHash()));
 
-const counts = {"docs": 107, "exercises": 38, "cjk": 262834, "files": 309};
+const counts = {"docs": 109, "exercises": 38, "cjk": 269390, "files": 313};
 $("#stats").textContent = counts.docs + " 篇教程 · " + counts.exercises + " 个练习 · " +
   counts.cjk.toLocaleString() + " 汉字";
 buildNav();
