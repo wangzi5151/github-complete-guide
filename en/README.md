@@ -51,6 +51,8 @@
 
 ## 📚 Complete Tutorial Directory
 
+> **Web navigation order:** The Pages sidebar uses natural numeric filename sorting, so item 2 appears before item 10. Numbered tutorials and exercises are listed in sequence; the README directory is grouped by learning path.
+
 ### Part 1: Getting Started
 - [What is GitHub?](docs/01-what-is-github.md)
 - [Install and Configure Git](docs/02-install-git.md)

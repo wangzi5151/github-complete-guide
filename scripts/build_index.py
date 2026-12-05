@@ -21,6 +21,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CJK = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff]")
 HEADING = re.compile(r"^#\s+(.+?)\s*$", re.MULTILINE)
+NATURAL_PART = re.compile(r"(\d+)")
+
+
+def natural_key(path: Path) -> tuple[object, ...]:
+    """Sort numeric filename segments by value (exercise-2 before exercise-10)."""
+    return tuple(
+        int(part) if part.isdigit() else part.lower()
+        for part in NATURAL_PART.split(path.name)
+    )
 
 
 def title_of(path: Path) -> str:
@@ -42,7 +51,7 @@ def collect() -> list[dict[str, str]]:
     ]
     items: list[dict[str, str]] = []
     for label, folder, pattern in groups:
-        paths = sorted(ROOT.glob(pattern), key=lambda p: p.name.lower())
+        paths = sorted(ROOT.glob(pattern), key=natural_key)
         for path in paths:
             items.append(
                 {
