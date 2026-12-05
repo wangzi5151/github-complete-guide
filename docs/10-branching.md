@@ -150,6 +150,88 @@ git branch -D feature-login
 git push origin --delete feature-login
 ```
 
+### 重命名分支
+
+```bash
+# 重命名当前分支
+git branch -m new-name
+
+# 重命名指定分支
+git branch -m old-name new-name
+
+# 重命名后同步远程
+git push origin -u new-name
+git push origin --delete old-name
+```
+
+### 查看分支合并状态
+
+```bash
+# 哪些分支已合并到当前分支（可安全删除）
+git branch --merged
+
+# 哪些分支还没合并
+git branch --no-merged
+```
+
+### 认识 detached HEAD（分离头指针）
+
+直接 checkout 一个提交（而不是分支）时，会进入 detached HEAD 状态：
+
+```bash
+git checkout abc1234
+```
+
+此时你在一个"没有名字"的提交上，新提交不会被任何分支引用。**只是看看代码没关系；要修改代码，先建分支：**
+
+```bash
+git checkout -b fix-branch     # 基于当前提交新建分支，脱离分离状态
+```
+
+## 远程分支管理
+
+### 推送分支并建立跟踪
+
+```bash
+# 推送新分支到远程，并建立跟踪关系（-u = --set-upstream）
+git push -u origin feature-login
+
+# 之后直接 git push / git pull 即可
+git push
+git pull
+```
+
+### 查看远程分支
+
+```bash
+git branch -r                    # 只看远程分支
+git branch -a                    # 本地 + 远程
+git branch -vv                   # 查看每个分支的跟踪关系
+```
+
+```
+* main          abc1234 [origin/main] 最新提交
+  feature-login def5678 [origin/feature-login] 添加登录
+```
+
+### 拉取远程分支到本地
+
+```bash
+# 拉取远程分支并切换过去（自动跟踪）
+git checkout feature-login        # 本地没有时会自动从 origin 找
+
+# 或先 fetch 再切
+git fetch origin
+git checkout -b feature-login origin/feature-login
+```
+
+### 清理本地已删除的远程分支引用
+
+```bash
+git fetch --prune                # 同步删除本地对远程分支的记录
+git remote prune origin          # 同上，另一种写法
+```
+
 ## 分支工作流
 
 ### 完整工作流示例
@@ -181,6 +263,8 @@ git push origin --delete feature-login
 ```
 
 ## 分支保护（网页操作）
+
+> 🆕 **提示**：GitHub 已用更强大的 **Rulesets（规则集）** 逐步取代旧版 Branch protection rules。新仓库建议直接用 Rulesets，见 [GitHub Rulesets 介绍](W5-github-rulesets.md)。下方是旧版分支保护的设置方式，两者思路一致。
 
 在 GitHub 上可以设置分支保护规则，防止直接推送到主分支。
 
