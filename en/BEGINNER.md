@@ -24,9 +24,9 @@ Not sure where to begin? Take one minute for a self-assessment:
 ## 🗺️ Learning Path Overview
 
 ```
-Level 1 ──→ Level 2 ──→ Level 3 ──→ Level 4 ──→ Level 5 ──→ Level 6
- Absolute     Git          GitHub       Team          CI/CD         Advanced
- Beginner     Operations   Basics       Collaboration Automation    Topics
+Level 1 ──→ Level 2 ──→ Level 3 ──→ Level 4 ──→ Level 5 ──→ Level 6 ──→ Capstone
+ Absolute     Git          GitHub       Team          CI/CD         Advanced     Ship It
+ Beginner     Operations   Basics       Collaboration Automation    Topics       6-10 hours
  1-2 days     3-5 days     1 week       1-2 weeks     1-2 weeks     Ongoing
 ```
 
@@ -387,6 +387,29 @@ Theory matters, but **practice is the key to mastering skills**. Below are 30 ca
 
 ---
 
+## Capstone: Turn What You Learned into a Real Project
+
+After Levels 1 through 6, do not stop at "I read it." Follow a 7-day route to independently release an open source project that can be installed, tested, and maintained, with verifiable evidence at every stage.
+
+**Project**: RepoPulse, a Python command-line tool that checks the health of an open source repository.
+
+| Stage | What you complete | Evidence you leave behind |
+|-------|-------------------|---------------------------|
+| Scope and repository | Define target users, success criteria, and non-goals | Scope note, public repository, five issues |
+| Implementation | Build the CLI, scoring rules, and JSON output | Installable package, at least three feature PRs |
+| Quality | Write tests and multi-version CI | Eight tests, green CI, one genuinely blocked PR |
+| Security | Least privilege, CodeQL, Dependabot | No high-severity alerts on the Security page |
+| Documentation | README, contribution, security, and conduct files | A stranger can complete the first run alone |
+| Release | Tag-triggered release | v1.0.0, wheel/sdist, SHA256SUMS |
+| Retrospective | Record trade-offs, problems, and next steps | Public retrospective and maintenance plan |
+
+- Tutorial: [Open Source Capstone](docs/Y2-open-source-capstone.md)
+- Exercise: [Exercise 39: Complete the RepoPulse Open Source Capstone](exercises/exercise-39-open-source-capstone.md)
+
+The bar is not "the code is written." The bar is "others can install it, verify it, and contribute to it."
+
+---
+
 ## 📖 Quick Reference
 
 When you run into problems, these resources will help:
@@ -415,9 +438,10 @@ Congratulations on completing the entire learning path! 🎉 But the journey has
 
 ### 🌟 Take Action Now
 
-1. **⭐ Star this repository** — If this learning path has helped you, please give it a Star for support
-2. **🍴 Fork this repository** — Add your own study notes and insights
-3. **📢 Share it with friends** — Help more developers learn GitHub
+1. **Complete the capstone** — Follow the [capstone guide](docs/Y2-open-source-capstone.md) and publish your own v1.0.0
+2. **⭐ Star this repository** — If this learning path has helped you, please give it a Star for support
+3. **🍴 Fork this repository** — Add your own study notes and insights
+4. **📢 Share it with friends** — Help more developers learn GitHub
 
 ### 🚀 Directions for Growth
 

@@ -31,6 +31,9 @@ jobs:
       - name: Check relative links
         run: python3 scripts/check_links.py
 
+      - name: Check bilingual parity
+        run: python3 scripts/check_parity.py
+
       - name: Check README statistics
         run: python3 scripts/check_stats.py
 

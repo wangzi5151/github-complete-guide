@@ -9,7 +9,7 @@
  ║                                                              ║
  ║     Git 小白 → GitHub 入门 → Actions 自动化 → 开源贡献        ║
  ║                                                              ║
- ║     109 篇教程 · 38 个实战练习 · 269,390 汉字 · 完全免费           ║
+ ║     110 篇教程 · 39 个实战练习 · 273,423 汉字 · 完全免费           ║
  ║                                                              ║
  ╚══════════════════════════════════════════════════════════════╝
 ```
@@ -18,7 +18,7 @@
 
 # 🇨🇳 GitHub 中文完全指南
 
-> 面向中文开发者的 GitHub 完全指南：从 Git/GitHub 入门，到 Actions、AI、DevOps、开源协作，包含 109 篇教程与 38 个实战练习，共 269,390 个汉字。
+> 面向中文开发者的 GitHub 完全指南：从 Git/GitHub 入门，到 Actions、AI、DevOps、开源协作，包含 110 篇教程与 39 个实战练习，共 273,423 个汉字。
 
 ⭐ **如果这个项目帮助了你，欢迎 [Star](https://github.com/wangzi5151/github-complete-guide) 支持！**
 
@@ -56,9 +56,20 @@
 
 ---
 
+## 毕业项目：把知识变成作品
+
+学完基础和进阶内容后，用一条 7 天路线独立交付一个真正可安装、可测试、可发布、可维护的开源项目。项目以 RepoPulse 仓库健康检查器为例，完整串起 Issue、PR、Actions、安全、文档、Release 与维护流程。
+
+- [开源项目毕业设计：从零发布一个可维护的 RepoPulse](docs/Y2-open-source-capstone.md)
+- [练习 39：完成 RepoPulse 开源毕业项目](exercises/exercise-39-open-source-capstone.md)
+
+---
+
 ## 📚 完整教程目录
 
 🌐 网页版：[GitHub Complete Guide](https://wangzi5151.github.io/github-complete-guide/)
+
+> 网页版支持搜索、阅读进度、继续上次阅读和未读筛选；进度只保存在当前浏览器，不会上传任何数据。
 
 > **网页目录顺序说明：** Pages 首页按文件名中的数字自然排序，编号 2 会排在编号 10 前面；教程章节和实战练习按编号顺序浏览。README 下方的目录也按学习路线分部分排列。
 
@@ -170,6 +181,7 @@
 - [GitHub MCP：让 AI 直接操作你的仓库](docs/X15-mcp-github.md)
 - [GitHub Copilot 代码审查指南](docs/X16-copilot-code-review.md)
 - [GitHub 开源项目管理完全指南](docs/Y1-open-source-project-management.md)
+- [开源项目毕业设计：从零发布一个可维护的 RepoPulse](docs/Y2-open-source-capstone.md)
 
 ### 第十一部分：实战练习
 - [练习 1：创建你的第一个仓库](exercises/exercise-1-create-repo.md)
@@ -210,6 +222,7 @@
 - [练习 36：GitHub Pages 静态详情页公网验收](exercises/exercise-36-pages-public-acceptance.md)
 - [练习 37：配置 Dependabot 并安全合并补丁更新](exercises/exercise-37-dependabot-automerge.md)
 - [练习 38：用 GitHub Actions 自动生成版本发布](exercises/exercise-38-release-automation.md)
+- [练习 39：完成 RepoPulse 开源毕业项目](exercises/exercise-39-open-source-capstone.md)
 
 ### 附录
 - [常用命令速查表](docs/A-common-commands.md)
@@ -230,7 +243,7 @@
 
 | 📚 教程 | 🧪 练习 | 📝 中文字数 | 📁 总文件 |
 |:-------:|:-------:|:-----------:|:---------:|
-| 109 篇 | 38 个 | 269,390 | 313 个 |
+| 110 篇 | 39 个 | 273,423 | 317 个 |
 
 ---
 
@@ -245,10 +258,9 @@ git clone git@github.com:wangzi5151/github-complete-guide.git
 
 # 使用 GitHub CLI
 gh repo clone wangzi5151/github-complete-guide
-
-# 国内加速克隆（如果上述方式较慢）
-git clone https://ghproxy.com/https://github.com/wangzi5151/github-complete-guide.git
 ```
+
+若国内网络访问较慢，请先阅读 [国内网络加速方案](docs/Q-china-acceleration.md)，选择当前可用的镜像或代理；不要长期把第三方加速地址写进全局 Git 配置。
 
 - [国内网络加速方案](docs/Q-china-acceleration.md)
 - [国内直连完全指南](docs/Q2-china-direct-access.md)
@@ -282,7 +294,7 @@ git clone https://ghproxy.com/https://github.com/wangzi5151/github-complete-guid
 ║                                                              ║
 ║     Git Beginner → GitHub Basics → Actions Automation → Open Source  ║
 ║                                                              ║
-║     109 Tutorials · 38 Hands-on Exercises · 269,390 Chinese Characters · Free     ║
+║     110 Tutorials · 39 Hands-on Exercises · 273,423 Chinese Characters · Free     ║
 ║                                                              ║
 ╚══════════════════════════════════════════════════════════════╝
 ```
@@ -291,7 +303,7 @@ git clone https://ghproxy.com/https://github.com/wangzi5151/github-complete-guid
 
 🌐 **Read online:** [GitHub Complete Guide](https://wangzi5151.github.io/github-complete-guide/)
 
-> A comprehensive GitHub guide for developers: from Git/GitHub basics, to Actions, AI, DevOps, and Open Source collaboration. Includes 100+ tutorials and 30 hands-on exercises.
+> A comprehensive GitHub guide for developers: from Git/GitHub basics, to Actions, AI, DevOps, and Open Source collaboration. Includes 110 tutorials and 39 hands-on exercises.
 
 ⭐ **If this project helps you, please [Star](https://github.com/wangzi5151/github-complete-guide) to support!**
 
@@ -325,6 +337,15 @@ git clone https://ghproxy.com/https://github.com/wangzi5151/github-complete-guid
 | 6 | Learn Pull Request collaboration | [Start Learning](en/exercises/exercise-3-pull-request.md) |
 
 📘 **Need a more complete learning path?** → See [🎯 Beginner Learning Roadmap](en/BEGINNER.md)
+
+---
+
+## Capstone: Turn Knowledge into a Shippable Project
+
+After the core and advanced lessons, follow a 7-day capstone and independently deliver an open source project that can be installed, tested, released, and maintained. The RepoPulse repository health checker ties together issues, pull requests, Actions, security, documentation, releases, and maintenance.
+
+- [Open Source Capstone: Ship a Maintainable RepoPulse](en/docs/Y2-open-source-capstone.md)
+- [Exercise 39: Complete the RepoPulse Open Source Capstone](en/exercises/exercise-39-open-source-capstone.md)
 
 ---
 
@@ -428,7 +449,10 @@ git clone https://ghproxy.com/https://github.com/wangzi5151/github-complete-guid
 - [Git Internals Deep Dive](en/docs/X11-git-internals-deep-dive.md)
 - [Git Performance Optimization Guide](en/docs/X12-git-performance-optimization.md)
 - [GitHub Copilot Workspace and AI Agent](en/docs/X14-github-copilot-workspace-agents.md)
+- [GitHub MCP: Let AI Operate Your Repositories](en/docs/X15-mcp-github.md)
+- [GitHub Copilot Code Review Guide](en/docs/X16-copilot-code-review.md)
 - [Open Source Project Management Guide](en/docs/Y1-open-source-project-management.md)
+- [Open Source Capstone: Ship a Maintainable RepoPulse](en/docs/Y2-open-source-capstone.md)
 
 ### Part 10: Hands-on Exercises
 - [Exercise 1: Create Your First Repository](en/exercises/exercise-1-create-repo.md)
@@ -469,6 +493,7 @@ git clone https://ghproxy.com/https://github.com/wangzi5151/github-complete-guid
 - [Exercise 36: Public Acceptance Testing for a GitHub Pages Detail Page](en/exercises/exercise-36-pages-public-acceptance.md)
 - [Exercise 37: Dependabot Updates with Safe Auto-Merge](en/exercises/exercise-37-dependabot-automerge.md)
 - [Exercise 38: Automate GitHub Releases with Actions](en/exercises/exercise-38-release-automation.md)
+- [Exercise 39: Complete the RepoPulse Open Source Capstone](en/exercises/exercise-39-open-source-capstone.md)
 
 ### Appendix
 - [Common Commands Cheat Sheet](en/docs/A-common-commands.md)
@@ -489,7 +514,7 @@ git clone https://ghproxy.com/https://github.com/wangzi5151/github-complete-guid
 
 | 📚 Tutorials | 🧪 Exercises | 📝 Word Count | 📁 Total Files |
 |:-------:|:-------:|:-----------:|:---------:|
-| 109 | 38 | 269,390 | 313 |
+| 110 | 39 | 273,423 | 317 |
 
 ---
 

@@ -61,6 +61,7 @@
 
 ```bash
 python3 scripts/check_links.py      # 相对链接检查
+python3 scripts/check_parity.py     # 中英文教程/练习一一对应检查
 python3 scripts/check_stats.py      # README 统计与仓库实际数据一致性
 python3 scripts/build_index.py      # 重新生成 index.html
 python3 scripts/build_index.py --check

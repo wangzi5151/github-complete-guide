@@ -61,6 +61,7 @@ Before opening a Pull Request, run the zero-dependency checks from the repositor
 
 ```bash
 python3 scripts/check_links.py      # relative link check
+python3 scripts/check_parity.py     # Chinese/English tutorial and exercise parity
 python3 scripts/check_stats.py      # README statistics vs. repository data
 python3 scripts/build_index.py      # regenerate index.html
 python3 scripts/build_index.py --check

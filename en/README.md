@@ -5,7 +5,7 @@
 ║                                                              ║
 ║     Git Beginner → GitHub Basics → Actions Automation → Open Source  ║
 ║                                                              ║
-║     109 Tutorials · 38 Hands-on Exercises · 269,390 Chinese Characters · Free     ║
+║     110 Tutorials · 39 Hands-on Exercises · 273,423 Chinese Characters · Free     ║
 ║                                                              ║
 ╚══════════════════════════════════════════════════════════════╝
 ```
@@ -14,7 +14,7 @@
 
 🌐 **Read online:** [GitHub Complete Guide](https://wangzi5151.github.io/github-complete-guide/)
 
-> A comprehensive GitHub guide for developers: from Git/GitHub basics, to Actions, AI, DevOps, and Open Source collaboration. Includes 109 tutorials and 38 hands-on exercises (269,390 Chinese characters).
+> A comprehensive GitHub guide for developers: from Git/GitHub basics, to Actions, AI, DevOps, and Open Source collaboration. Includes 110 tutorials and 39 hands-on exercises (273,423 Chinese characters).
 
 ⭐ **If this project helps you, please [Star](https://github.com/wangzi5151/github-complete-guide) to support!**
 
@@ -51,9 +51,20 @@
 
 ---
 
+## Capstone: Turn Knowledge into a Shippable Project
+
+After the core and advanced lessons, follow a 7-day capstone and independently deliver an open source project that can be installed, tested, released, and maintained. The RepoPulse repository health checker ties together issues, pull requests, Actions, security, documentation, releases, and maintenance.
+
+- [Open Source Capstone: Ship a Maintainable RepoPulse](docs/Y2-open-source-capstone.md)
+- [Exercise 39: Complete the RepoPulse Open Source Capstone](exercises/exercise-39-open-source-capstone.md)
+
+---
+
 ## 📚 Complete Tutorial Directory
 
 🌐 Online version: [GitHub Complete Guide](https://wangzi5151.github.io/github-complete-guide/)
+
+> The web version supports search, reading progress, resume-last-read, and an unread filter. Progress stays in your browser and is never uploaded.
 
 > **Web navigation order:** The Pages sidebar uses natural numeric filename sorting, so item 2 appears before item 10. Numbered tutorials and exercises are listed in sequence; the README directory is grouped by learning path.
 
@@ -158,6 +169,7 @@
 - [GitHub MCP: Let AI Operate Your Repositories](docs/X15-mcp-github.md)
 - [GitHub Copilot Code Review Guide](docs/X16-copilot-code-review.md)
 - [Open Source Project Management Guide](docs/Y1-open-source-project-management.md)
+- [Open Source Capstone: Ship a Maintainable RepoPulse](docs/Y2-open-source-capstone.md)
 
 ### Part 10: Hands-on Exercises
 - [Exercise 1: Create Your First Repository](exercises/exercise-1-create-repo.md)
@@ -198,6 +210,7 @@
 - [Exercise 36: Public Acceptance Testing for a GitHub Pages Detail Page](exercises/exercise-36-pages-public-acceptance.md)
 - [Exercise 37: Dependabot Updates with Safe Auto-Merge](exercises/exercise-37-dependabot-automerge.md)
 - [Exercise 38: Automate GitHub Releases with Actions](exercises/exercise-38-release-automation.md)
+- [Exercise 39: Complete the RepoPulse Open Source Capstone](exercises/exercise-39-open-source-capstone.md)
 
 ### Appendix
 - [Common Commands Cheat Sheet](docs/A-common-commands.md)
@@ -218,7 +231,7 @@
 
 | 📚 Tutorials | 🧪 Exercises | 📝 Word Count | 📁 Total Files |
 |:-------:|:-------:|:-----------:|:---------:|
-| 109 | 38 | 269,390 | 313 |
+| 110 | 39 | 273,423 | 317 |
 
 ---
 
