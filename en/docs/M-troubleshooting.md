@@ -211,17 +211,6 @@ jobs:
     timeout-minutes: 30
 ```
 
-### 4. "Error: The following actions uses node12"
-
-**Cause**: Using outdated Action
-
-**Solution**:
-```yaml
-# Use latest Action versions
-- uses: actions/checkout@v7
-- uses: actions/setup-node@v7
-```
-
 ## Common Troubleshooting Steps
 
 ### 1. Check Git Configuration

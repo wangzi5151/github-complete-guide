@@ -9,7 +9,7 @@
  ║                                                              ║
  ║     Git 小白 → GitHub 入门 → Actions 自动化 → 开源贡献        ║
  ║                                                              ║
- ║     110 篇教程 · 39 个实战练习 · 273,423 汉字 · 完全免费           ║
+ ║     111 篇教程 · 39 个实战练习 · 273,885 汉字 · 完全免费           ║
  ║                                                              ║
  ╚══════════════════════════════════════════════════════════════╝
 ```
@@ -18,7 +18,7 @@
 
 # 🇨🇳 GitHub 中文完全指南
 
-> 面向中文开发者的 GitHub 完全指南：从 Git/GitHub 入门，到 Actions、AI、DevOps、开源协作，包含 110 篇教程与 39 个实战练习，共 273,423 个汉字。
+> 面向中文开发者的 GitHub 完全指南：从 Git/GitHub 入门，到 Actions、AI、DevOps、开源协作，包含 111 篇教程与 39 个实战练习，共 273,885 个汉字。
 
 ⭐ **如果这个项目帮助了你，欢迎 [Star](https://github.com/wangzi5151/github-complete-guide) 支持！**
 
@@ -111,6 +111,7 @@
 - [GitHub API 与 Webhooks](docs/29-api-webhooks.md)
 
 ### 第五部分：GitHub 生态系统
+- [W 系列总览：进阶专题从哪看起](docs/W1-advanced-topics-overview.md)
 - [GitHub Copilot 介绍](docs/H-github-copilot.md)
 - [GitHub Copilot 进阶功能](docs/W7-copilot-advanced.md)
 - [GitHub Copilot Extensions 开发](docs/W8-copilot-extensions-dev.md)
@@ -243,7 +244,7 @@
 
 | 📚 教程 | 🧪 练习 | 📝 中文字数 | 📁 总文件 |
 |:-------:|:-------:|:-----------:|:---------:|
-| 110 篇 | 39 个 | 273,423 | 317 个 |
+| 111 篇 | 39 个 | 273,885 | 319 个 |
 
 ---
 
@@ -294,7 +295,7 @@ gh repo clone wangzi5151/github-complete-guide
 ║                                                              ║
 ║     Git Beginner → GitHub Basics → Actions Automation → Open Source  ║
 ║                                                              ║
-║     110 Tutorials · 39 Hands-on Exercises · 273,423 Chinese Characters · Free     ║
+║     111 Tutorials · 39 Hands-on Exercises · 273,885 Chinese Characters · Free     ║
 ║                                                              ║
 ╚══════════════════════════════════════════════════════════════╝
 ```
@@ -303,7 +304,7 @@ gh repo clone wangzi5151/github-complete-guide
 
 🌐 **Read online:** [GitHub Complete Guide](https://wangzi5151.github.io/github-complete-guide/)
 
-> A comprehensive GitHub guide for developers: from Git/GitHub basics, to Actions, AI, DevOps, and Open Source collaboration. Includes 110 tutorials and 39 hands-on exercises.
+> A comprehensive GitHub guide for developers: from Git/GitHub basics, to Actions, AI, DevOps, and Open Source collaboration. Includes 111 tutorials and 39 hands-on exercises.
 
 ⭐ **If this project helps you, please [Star](https://github.com/wangzi5151/github-complete-guide) to support!**
 
@@ -389,6 +390,7 @@ After the core and advanced lessons, follow a 7-day capstone and independently d
 - [GitHub API and Webhooks](en/docs/29-api-webhooks.md)
 
 ### Part 5: GitHub Ecosystem
+- [W Series Overview: Where to Start with Advanced Topics](en/docs/W1-advanced-topics-overview.md)
 - [GitHub Copilot Introduction](en/docs/H-github-copilot.md)
 - [GitHub Copilot Advanced](en/docs/W7-copilot-advanced.md)
 - [GitHub Copilot Extensions Development](en/docs/W8-copilot-extensions-dev.md)
@@ -514,7 +516,7 @@ After the core and advanced lessons, follow a 7-day capstone and independently d
 
 | 📚 Tutorials | 🧪 Exercises | 📝 Word Count | 📁 Total Files |
 |:-------:|:-------:|:-----------:|:---------:|
-| 110 | 39 | 273,423 | 317 |
+| 111 | 39 | 273,885 | 319 |
 
 ---
 

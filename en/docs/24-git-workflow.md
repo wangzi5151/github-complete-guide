@@ -394,7 +394,7 @@ Git Flow defines five branch types:
 
 | Branch Type | Naming Rule | Lifecycle | Usage |
 |-------------|-------------|-----------|-------|
-| master | master | Permanent | Production environment code |
+| main | main | Permanent | Production environment code |
 | develop | develop | Permanent | Main development branch |
 | feature/* | feature/xxx | Temporary | New feature development |
 | release/* | release/x.x.x | Temporary | Version release preparation |
@@ -403,7 +403,7 @@ Git Flow defines five branch types:
 ### Branch Structure Diagram
 
 ```
-master    ──●───────────────●───────────────●──→
+main    ──●───────────────●───────────────●──→
               \             ↑               ↑
                \           /               /
 hotfix          \         /               /
@@ -435,7 +435,7 @@ sudo apt-get install git-flow
 git flow init
 
 # Set branch names according to prompts:
-# Production branch: master
+# Production branch: main
 # Development branch: develop
 # Feature branches: feature/
 # Release branches: release/
@@ -492,8 +492,8 @@ echo "1.0.0" > VERSION
 git flow release finish 1.0.0
 
 # This will automatically:
-# 1. Merge release/1.0.0 to master
-# 2. Create tag v1.0.0 on master
+# 1. Merge release/1.0.0 to main
+# 2. Create tag v1.0.0 on main
 # 3. Merge release/1.0.0 to develop
 # 4. Delete release/1.0.0 branch
 ```
@@ -504,7 +504,7 @@ git flow release finish 1.0.0
 # Start emergency fix
 git flow hotfix start fix-payment-bug
 
-# This will automatically create hotfix/fix-payment-bug branch from master
+# This will automatically create hotfix/fix-payment-bug branch from main
 
 # Fix bug
 # ... Fix code ...
@@ -515,8 +515,8 @@ git commit -m "fix: Fix payment verification vulnerability"
 git flow hotfix finish fix-payment-bug
 
 # This will automatically:
-# 1. Merge hotfix/fix-payment-bug to master
-# 2. Create tag on master (e.g., v1.0.1)
+# 1. Merge hotfix/fix-payment-bug to main
+# 2. Create tag on main (e.g., v1.0.1)
 # 3. Merge hotfix/fix-payment-bug to develop
 # 4. Delete hotfix/fix-payment-bug branch
 ```
@@ -564,7 +564,7 @@ Week 3: Version release preparation
 
 Week 4: Official release
     │
-    ├─ Merge to master
+    ├─ Merge to main
     ├─ Create tag v2.1.0
     ├─ Deploy to production environment
     └─ Merge back to develop
@@ -589,7 +589,7 @@ git commit -am "chore: Update version number to 3.2.0"
 git flow release finish 3.2.0
 
 # Push to remote
-git push origin master --tags
+git push origin main --tags
 git push origin develop
 ```
 
@@ -3488,7 +3488,7 @@ Alibaba mainly adopts **Aone Flow** workflow, which is an improved version based
 
 #### Core Features
 
-1. **Mainline development**: All development on mainline (master)
+1. **Mainline development**: All development on mainline (main)
 2. **Short lifecycle feature branches**: Feature branches no more than 1-2 days
 3. **Release branches**: Pull release branches from mainline to production
 4. **Environment branches**: Separate test, pre-release, production environments
@@ -3496,7 +3496,7 @@ Alibaba mainly adopts **Aone Flow** workflow, which is an improved version based
 #### Workflow
 
 ```
-master    ──●──●──●──●──●──●──●──●──●──→
+main    ──●──●──●──●──●──●──●──●──●──→
               \         \         \
 release-test   ●───●     │         │
                 \         \         \
@@ -3506,17 +3506,17 @@ release-prod       ●───────●───●──────●�
 ```
 
 ```bash
-# 1. Create feature branch from master
-git checkout master
-git pull origin master
+# 1. Create feature branch from main
+git checkout main
+git pull origin main
 git checkout -b feature/user-login
 
-# 2. Development completed, merge back to master
-git checkout master
+# 2. Development completed, merge back to main
+git checkout main
 git merge feature/user-login
 
-# 3. Create test branch from master
-git checkout -b release-test master
+# 3. Create test branch from main
+git checkout -b release-test main
 
 # 4. After testing passes, create pre-release branch
 git checkout -b release-pre release-test
@@ -3531,7 +3531,7 @@ Tencent internally uses **Gitea (Gitea Git)** platform, mainly adopting **Git Fl
 
 #### Core Features
 
-1. **Main branch protection**: master branch needs code review to merge
+1. **Main branch protection**: main branch needs code review to merge
 2. **Feature branches**: Each feature developed on independent branch
 3. **Integration branch**: Use develop branch for feature integration
 4. **Release branches**: Create release branches from develop
@@ -3539,7 +3539,7 @@ Tencent internally uses **Gitea (Gitea Git)** platform, mainly adopting **Git Fl
 #### Branch Strategy
 
 ```
-master    ──●───────────────●───────────────●──→
+main    ──●───────────────●───────────────●──→
               ↑               ↑               ↑
               │               │               │
 release-1.0   ●───────●───────●               │
@@ -3596,17 +3596,17 @@ Meituan adopts **Git Flow** combined with **GitHub Flow**:
 
 #### Core Features
 
-1. **Main branch protection**: master branch needs CR (Code Review) to merge
+1. **Main branch protection**: main branch needs CR (Code Review) to merge
 2. **Feature branches**: Each feature developed on independent branch
-3. **Release branches**: Create release branches from master
+3. **Release branches**: Create release branches from main
 4. **Hotfix branches**: Emergency fixes from release branches
 
 #### Workflow
 
 ```bash
 # 1. Create feature branch
-git checkout master
-git pull origin master
+git checkout main
+git pull origin main
 git checkout -b feature/new-feature
 
 # 2. Develop and commit
@@ -3617,12 +3617,12 @@ git commit -m "feat: Implement new feature"
 # Create MR on GitLab, request code review
 
 # 4. Merge after CR passes
-git checkout master
+git checkout main
 git merge feature/new-feature
 
 # 5. Deploy to test environment
 git checkout test
-git merge master
+git merge main
 
 # 6. Deploy to production after testing passes
 git checkout production
@@ -3692,7 +3692,7 @@ code_gate:
 ```yaml
 # Common branch protection configuration
 branch_protection:
-  master:
+  main:
     required_reviews: 2
     dismiss_stale_reviews: true
     require_status_checks: true
@@ -3711,7 +3711,7 @@ branch_protection:
 ```bash
 # Common release process
 # 1. Code freeze
-git checkout master
+git checkout main
 git tag -a code-freeze-v1.2.0 -m "Code freeze v1.2.0"
 
 # 2. Create release branch
@@ -3731,7 +3731,7 @@ git merge pre-release
 git tag -a v1.2.0 -m "Release v1.2.0"
 
 # 6. Merge back to main branch
-git checkout master
+git checkout main
 git merge release-v1.2.0
 ```
 
