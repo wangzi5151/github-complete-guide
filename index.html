@@ -121,10 +121,10 @@
       <p class="hint">阅读进度只保存在当前浏览器。按 <code>/</code> 聚焦搜索，按 <code>Esc</code> 清空搜索。</p>
       <a class="resume" id="resume" hidden>继续上次阅读</a>
       <div class="grid">
-        <div class="card"><b>110</b><br>篇中文教程</div>
+        <div class="card"><b>111</b><br>篇中文教程</div>
         <div class="card"><b>39</b><br>个实战练习</div>
-        <div class="card"><b>273,423</b><br>汉字</div>
-        <div class="card"><b>317</b><br>个内容文件</div>
+        <div class="card"><b>273,885</b><br>汉字</div>
+        <div class="card"><b>319</b><br>个内容文件</div>
       </div>
     </div>
     <div id="view" hidden>
@@ -504,6 +504,12 @@ const DOCS = [
   {
     "path": "docs/V-practical-examples.md",
     "title": "GitHub 项目实战案例",
+    "group": "教程",
+    "folder": "docs"
+  },
+  {
+    "path": "docs/W1-advanced-topics-overview.md",
+    "title": "W 系列总览：进阶专题从哪看起",
     "group": "教程",
     "folder": "docs"
   },
@@ -1402,6 +1408,12 @@ const DOCS = [
     "folder": "en/docs"
   },
   {
+    "path": "en/docs/W1-advanced-topics-overview.md",
+    "title": "W Series Overview: Where to Start with Advanced Topics",
+    "group": "English Tutorials",
+    "folder": "en/docs"
+  },
+  {
     "path": "en/docs/W2-github-codespaces.md",
     "title": "GitHub Codespaces Complete Guide",
     "group": "English Tutorials",
@@ -2247,7 +2259,7 @@ window.addEventListener("storage", (event) => {
 
 window.addEventListener("hashchange", () => loadDoc(currentHash()));
 
-const counts = {"docs": 110, "exercises": 39, "cjk": 273423, "files": 317};
+const counts = {"docs": 111, "exercises": 39, "cjk": 273885, "files": 319};
 $("#stats").textContent = counts.docs + " 篇教程 · " + counts.exercises + " 个练习 · " +
   counts.cjk.toLocaleString() + " 汉字";
 updateProgress();

@@ -211,17 +211,6 @@ jobs:
     timeout-minutes: 30
 ```
 
-### 4. "Error: The following actions uses node12"
-
-**原因**：使用了过时的 Action
-
-**解决方法**：
-```yaml
-# 使用最新版本的 Action
-- uses: actions/checkout@v7
-- uses: actions/setup-node@v7
-```
-
 ## 常见问题排查步骤
 
 ### 1. 检查 Git 配置

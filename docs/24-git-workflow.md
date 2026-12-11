@@ -394,7 +394,7 @@ Git Flow 定义了五种分支类型：
 
 | 分支类型 | 命名规则 | 生命周期 | 用途 |
 |----------|----------|----------|------|
-| master | master | 永久 | 生产环境代码 |
+| main | main | 永久 | 生产环境代码 |
 | develop | develop | 永久 | 开发主分支 |
 | feature/* | feature/xxx | 临时 | 新功能开发 |
 | release/* | release/x.x.x | 临时 | 版本发布准备 |
@@ -403,7 +403,7 @@ Git Flow 定义了五种分支类型：
 ### 分支结构图
 
 ```
-master    ──●───────────────●───────────────●──→
+main    ──●───────────────●───────────────●──→
               \             ↑               ↑
                \           /               /
 hotfix          \         /               /
@@ -435,7 +435,7 @@ sudo apt-get install git-flow
 git flow init
 
 # 按提示设置分支名称：
-# Production branch: master
+# Production branch: main
 # Development branch: develop
 # Feature branches: feature/
 # Release branches: release/
@@ -492,8 +492,8 @@ echo "1.0.0" > VERSION
 git flow release finish 1.0.0
 
 # 这会自动：
-# 1. 将 release/1.0.0 合并到 master
-# 2. 在 master 上创建标签 v1.0.0
+# 1. 将 release/1.0.0 合并到 main
+# 2. 在 main 上创建标签 v1.0.0
 # 3. 将 release/1.0.0 合并到 develop
 # 4. 删除 release/1.0.0 分支
 ```
@@ -504,7 +504,7 @@ git flow release finish 1.0.0
 # 开始紧急修复
 git flow hotfix start fix-payment-bug
 
-# 这会自动从 master 创建 hotfix/fix-payment-bug 分支
+# 这会自动从 main 创建 hotfix/fix-payment-bug 分支
 
 # 修复 bug
 # ... 修复代码 ...
@@ -515,8 +515,8 @@ git commit -m "fix: 修复支付验证漏洞"
 git flow hotfix finish fix-payment-bug
 
 # 这会自动：
-# 1. 将 hotfix/fix-payment-bug 合并到 master
-# 2. 在 master 上创建标签（如 v1.0.1）
+# 1. 将 hotfix/fix-payment-bug 合并到 main
+# 2. 在 main 上创建标签（如 v1.0.1）
 # 3. 将 hotfix/fix-payment-bug 合并到 develop
 # 4. 删除 hotfix/fix-payment-bug 分支
 ```
@@ -564,7 +564,7 @@ Week 3: 版本发布准备
 
 Week 4: 正式发布
     │
-    ├─ 合并到 master
+    ├─ 合并到 main
     ├─ 创建标签 v2.1.0
     ├─ 部署到生产环境
     └─ 合并回 develop
@@ -589,7 +589,7 @@ git commit -am "chore: 更新版本号到 3.2.0"
 git flow release finish 3.2.0
 
 # 推送到远程
-git push origin master --tags
+git push origin main --tags
 git push origin develop
 ```
 
@@ -3488,7 +3488,7 @@ git cherry-pick <start-commit>..<end-commit>
 
 #### 核心特点
 
-1. **主干开发**：所有开发在主干（master）上进行
+1. **主干开发**：所有开发在主干（main）上进行
 2. **特性分支短生命周期**：功能分支不超过 1-2 天
 3. **发布分支**：从主干拉取发布分支到生产环境
 4. **环境分支**：测试、预发、生产环境分离
@@ -3496,7 +3496,7 @@ git cherry-pick <start-commit>..<end-commit>
 #### 工作流程
 
 ```
-master    ──●──●──●──●──●──●──●──●──●──→
+main    ──●──●──●──●──●──●──●──●──●──→
               \         \         \
 release-test   ●───●     │         │
                 \         \         \
@@ -3506,17 +3506,17 @@ release-prod       ●───────●───●──────●�
 ```
 
 ```bash
-# 1. 从 master 创建功能分支
-git checkout master
-git pull origin master
+# 1. 从 main 创建功能分支
+git checkout main
+git pull origin main
 git checkout -b feature/user-login
 
-# 2. 开发完成，合并回 master
-git checkout master
+# 2. 开发完成，合并回 main
+git checkout main
 git merge feature/user-login
 
-# 3. 从 master 创建测试分支
-git checkout -b release-test master
+# 3. 从 main 创建测试分支
+git checkout -b release-test main
 
 # 4. 测试通过后，创建预发分支
 git checkout -b release-pre release-test
@@ -3531,7 +3531,7 @@ git checkout -b release-prod release-pre
 
 #### 核心特点
 
-1. **主分支保护**：master 分支需要代码审查才能合并
+1. **主分支保护**：main 分支需要代码审查才能合并
 2. **功能分支**：每个功能在独立分支开发
 3. **集成分支**：使用 develop 分支进行功能集成
 4. **发布分支**：从 develop 创建发布分支
@@ -3539,7 +3539,7 @@ git checkout -b release-prod release-pre
 #### 分支策略
 
 ```
-master    ──●───────────────●───────────────●──→
+main    ──●───────────────●───────────────●──→
               ↑               ↑               ↑
               │               │               │
 release-1.0   ●───────●───────●               │
@@ -3596,17 +3596,17 @@ if (featureFlags.isEnabled('new-search')) {
 
 #### 核心特点
 
-1. **主分支保护**：master 分支需要 CR（Code Review）才能合并
+1. **主分支保护**：main 分支需要 CR（Code Review）才能合并
 2. **功能分支**：每个功能在独立分支开发
-3. **发布分支**：从 master 创建发布分支
+3. **发布分支**：从 main 创建发布分支
 4. **热修复分支**：紧急修复从发布分支创建
 
 #### 工作流程
 
 ```bash
 # 1. 创建功能分支
-git checkout master
-git pull origin master
+git checkout main
+git pull origin main
 git checkout -b feature/new-feature
 
 # 2. 开发并提交
@@ -3617,12 +3617,12 @@ git commit -m "feat: 实现新功能"
 # 在 GitLab 上创建 MR，请求代码审查
 
 # 4. CR 通过后合并
-git checkout master
+git checkout main
 git merge feature/new-feature
 
 # 5. 部署到测试环境
 git checkout test
-git merge master
+git merge main
 
 # 6. 测试通过后部署到生产
 git checkout production
@@ -3692,7 +3692,7 @@ code_gate:
 ```yaml
 # 通用分支保护配置
 branch_protection:
-  master:
+  main:
     required_reviews: 2
     dismiss_stale_reviews: true
     require_status_checks: true
@@ -3711,7 +3711,7 @@ branch_protection:
 ```bash
 # 通用发布流程
 # 1. 代码冻结
-git checkout master
+git checkout main
 git tag -a code-freeze-v1.2.0 -m "代码冻结 v1.2.0"
 
 # 2. 创建发布分支
@@ -3731,7 +3731,7 @@ git merge pre-release
 git tag -a v1.2.0 -m "Release v1.2.0"
 
 # 6. 合并回主分支
-git checkout master
+git checkout main
 git merge release-v1.2.0
 ```
 

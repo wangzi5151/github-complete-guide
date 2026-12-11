@@ -1482,7 +1482,6 @@ cargo license
 - [SPDX License List](https://spdx.org/licenses/)
 - [Choose a License](https://choosealicense.com/)
 - [TLDRLegal](https://tldrlegal.com/)
-- [China Open Source Cloud League](http://www.coscl.org.cn/)
 - [OpenAtom Foundation](https://www.openatom.org/)
 
 ---

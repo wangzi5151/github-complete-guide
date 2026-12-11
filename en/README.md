@@ -5,7 +5,7 @@
 ║                                                              ║
 ║     Git Beginner → GitHub Basics → Actions Automation → Open Source  ║
 ║                                                              ║
-║     110 Tutorials · 39 Hands-on Exercises · 273,423 Chinese Characters · Free     ║
+║     111 Tutorials · 39 Hands-on Exercises · 273,885 Chinese Characters · Free     ║
 ║                                                              ║
 ╚══════════════════════════════════════════════════════════════╝
 ```
@@ -14,7 +14,7 @@
 
 🌐 **Read online:** [GitHub Complete Guide](https://wangzi5151.github.io/github-complete-guide/)
 
-> A comprehensive GitHub guide for developers: from Git/GitHub basics, to Actions, AI, DevOps, and Open Source collaboration. Includes 110 tutorials and 39 hands-on exercises (273,423 Chinese characters).
+> A comprehensive GitHub guide for developers: from Git/GitHub basics, to Actions, AI, DevOps, and Open Source collaboration. Includes 111 tutorials and 39 hands-on exercises (273,885 Chinese characters).
 
 ⭐ **If this project helps you, please [Star](https://github.com/wangzi5151/github-complete-guide) to support!**
 
@@ -106,6 +106,7 @@ After the core and advanced lessons, follow a 7-day capstone and independently d
 - [GitHub API and Webhooks](docs/29-api-webhooks.md)
 
 ### Part 5: GitHub Ecosystem
+- [W Series Overview: Where to Start with Advanced Topics](docs/W1-advanced-topics-overview.md)
 - [GitHub Copilot Introduction](docs/H-github-copilot.md)
 - [GitHub Copilot Advanced](docs/W7-copilot-advanced.md)
 - [GitHub Copilot Extensions Development](docs/W8-copilot-extensions-dev.md)
@@ -231,7 +232,7 @@ After the core and advanced lessons, follow a 7-day capstone and independently d
 
 | 📚 Tutorials | 🧪 Exercises | 📝 Word Count | 📁 Total Files |
 |:-------:|:-------:|:-----------:|:---------:|
-| 110 | 39 | 273,423 | 317 |
+| 111 | 39 | 273,885 | 319 |
 
 ---
 
