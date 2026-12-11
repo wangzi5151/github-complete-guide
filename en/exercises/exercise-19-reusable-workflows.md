@@ -6,6 +6,8 @@
 - Invoke reusable workflows
 - Use matrix strategies
 
+> This exercise is a quick start: build one minimal reusable workflow and call it. For cross-repository reuse, versioning, and advanced usage, see [Exercise 26: Create Reusable GitHub Actions Workflows](exercise-26-reusable-workflows.md).
+
 ## Steps
 
 ### Step 1: Create a Reusable Workflow
