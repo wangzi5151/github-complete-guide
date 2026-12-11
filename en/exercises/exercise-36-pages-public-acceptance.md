@@ -147,6 +147,46 @@ curl -fsS "$PAGES_URL/detail.html?id=2" | grep -q "Product detail"
 
 Both commands should produce no output and exit with code `0`. This confirms that the site is public and the detail page was deployed.
 
+## 5. Advanced acceptance: confirm the response is really this detail page
+
+An HTTP 200 is not enough — some hosts fall back to the home page for paths that do not exist, and still return 200. Check three more things: whether the H1 is this detail page's title, whether the canonical URL equals the URL you requested, and whether this URL is in the sitemap.
+
+Do two bits of preparation first, or the checks below have nothing to check against:
+
+1. Add a canonical link to the `<head>` of `detail.html` (replace `YOUR_USER` and the repository name with your own):
+
+```html
+<link rel="canonical" href="https://YOUR_USER.github.io/pages-public-check/detail.html?id=1">
+```
+
+2. Add a minimal `sitemap.xml` at the project root:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://YOUR_USER.github.io/pages-public-check/detail.html?id=1</loc></url>
+</urlset>
+```
+
+Commit the changes, wait for the deployment to finish, then run this check (again replacing `YOUR_USER` with your username):
+
+```bash
+URL="https://YOUR_USER.github.io/pages-public-check/detail.html?id=1"
+EXPECTED_H1="Product detail"
+html=$(curl -fsS "$URL")
+echo "$html" | grep -q "<h1[^>]*>$EXPECTED_H1</h1>" || { echo "H1 does not match; the response may have fallen back to the home page"; exit 1; }
+echo "$html" | grep -q "rel=\"canonical\" href=\"$URL\"" || { echo "canonical does not match the requested URL"; exit 1; }
+curl -fsS "https://YOUR_USER.github.io/pages-public-check/sitemap.xml" | grep -qF "$URL" || { echo "URL is not in the sitemap"; exit 1; }
+# Negative test: a path that does not exist must not pretend to be the detail page
+code=$(curl -s -o /dev/null -w '%{http_code}' "https://YOUR_USER.github.io/pages-public-check/no-such-page.html")
+[ "$code" = "404" ] || echo "Note: a nonexistent path returned $code; check whether the host falls back to the home page"
+echo "Public acceptance passed"
+```
+
+Note: `curl` receives static HTML and does not run JavaScript, so this checks the static H1 "Product detail" written in `detail.html`, not the "Starter Kit" filled in by JS. The home page's H1 is "Product Catalog", so the check still tells a fallback to the home page apart.
+
+Then swap the acceptance input for a nonexistent sub-path, keeping everything else the same: the task should fail. If it "passes", your acceptance is only looking at the status code.
+
 ## Troubleshooting
 
 - If `gh run watch` fails, run `gh run view --log-failed` to inspect the failed step.
@@ -159,6 +199,8 @@ Both commands should produce no output and exit with code `0`. This confirms tha
 - [ ] The public home page returns HTTP 200
 - [ ] `detail.html?id=2` contains “Product detail”
 - [ ] `gh run list` and `gh api` show the deployment and Pages URL
+- [ ] Advanced acceptance passes: the H1, canonical URL, and sitemap all match
+- [ ] A nonexistent path cannot pretend to be the detail page (returns 404, or the host's fallback behavior is understood)
 
 ## Next step
 
