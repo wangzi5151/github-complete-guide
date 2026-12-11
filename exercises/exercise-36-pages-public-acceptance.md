@@ -147,6 +147,46 @@ curl -fsS "$PAGES_URL/detail.html?id=2" | grep -q "产品详情"
 
 两个命令都没有输出且退出码为 `0`，表示页面可从公网访问，并且详情页内容已发布。
 
+## 5. 进阶验收：确认返回的真是这个详情页
+
+状态码 200 不够——有些托管会把不存在的路径回退到首页，照样返回 200。再查三件事：H1 是不是这个详情页的标题、canonical 是不是等于你请求的地址、这个 URL 在不在站点地图里。
+
+先补两处准备工作，不然下面的检查没法跑：
+
+1. 在 `detail.html` 的 `<head>` 里加 canonical（把 `YOUR_USER` 和仓库名换成你自己的）：
+
+```html
+<link rel="canonical" href="https://YOUR_USER.github.io/pages-public-check/detail.html?id=1">
+```
+
+2. 在项目根目录加一个最小的 `sitemap.xml`：
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://YOUR_USER.github.io/pages-public-check/detail.html?id=1</loc></url>
+</urlset>
+```
+
+改完重新提交、等部署完成，再跑这段检查（同样把 `YOUR_USER` 换成你的用户名）：
+
+```bash
+URL="https://YOUR_USER.github.io/pages-public-check/detail.html?id=1"
+EXPECTED_H1="产品详情"
+html=$(curl -fsS "$URL")
+echo "$html" | grep -q "<h1[^>]*>$EXPECTED_H1</h1>" || { echo "H1 不符，可能是回退到了首页"; exit 1; }
+echo "$html" | grep -q "rel=\"canonical\" href=\"$URL\"" || { echo "canonical 与请求地址不一致"; exit 1; }
+curl -fsS "https://YOUR_USER.github.io/pages-public-check/sitemap.xml" | grep -qF "$URL" || { echo "URL 不在站点地图中"; exit 1; }
+# 负例：不存在的路径不应冒充详情页
+code=$(curl -s -o /dev/null -w '%{http_code}' "https://YOUR_USER.github.io/pages-public-check/no-such-page.html")
+[ "$code" = "404" ] || echo "注意：不存在的路径返回 $code，检查托管是否回退到首页"
+echo "公网验收通过"
+```
+
+注意：`curl` 拿到的是静态 HTML，不会执行 JavaScript，所以这里查的是写在 `detail.html` 里的静态 H1“产品详情”，而不是 JS 填进去的“入门套件”。首页的 H1 是“产品目录”，所以这个检查照样能分辨出回退到首页的情况。
+
+再把验收输入换成一个不存在的子路径、其余预期不变，任务应该失败；如果它“通过”了，说明你的验收只是在看状态码。
+
 ## 排查问题
 
 - `gh run watch` 失败：打开 `gh run view --log-failed` 查看失败步骤。
@@ -159,6 +199,8 @@ curl -fsS "$PAGES_URL/detail.html?id=2" | grep -q "产品详情"
 - [ ] 首页公网返回 HTTP 200
 - [ ] `detail.html?id=2` 包含“产品详情”
 - [ ] 能用 `gh run list` 和 `gh api` 找到部署记录与 Pages URL
+- [ ] 进阶验收通过：H1、canonical、站点地图三项都对得上
+- [ ] 不存在的路径不会冒充详情页（返回 404，或已确认托管的回退行为）
 
 ## 下一步
 
