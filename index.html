@@ -123,7 +123,7 @@
       <div class="grid">
         <div class="card"><b>111</b><br>篇中文教程</div>
         <div class="card"><b>39</b><br>个实战练习</div>
-        <div class="card"><b>273,885</b><br>汉字</div>
+        <div class="card"><b>273,908</b><br>汉字</div>
         <div class="card"><b>319</b><br>个内容文件</div>
       </div>
     </div>
@@ -2259,7 +2259,7 @@ window.addEventListener("storage", (event) => {
 
 window.addEventListener("hashchange", () => loadDoc(currentHash()));
 
-const counts = {"docs": 111, "exercises": 39, "cjk": 273885, "files": 319};
+const counts = {"docs": 111, "exercises": 39, "cjk": 273908, "files": 319};
 $("#stats").textContent = counts.docs + " 篇教程 · " + counts.exercises + " 个练习 · " +
   counts.cjk.toLocaleString() + " 汉字";
 updateProgress();
