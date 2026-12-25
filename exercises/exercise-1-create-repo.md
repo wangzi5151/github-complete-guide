@@ -1,5 +1,7 @@
 # 练习 1：创建你的第一个仓库
 
+> **对应章节**：[把 `my-site` 推到 GitHub：远端仓库第一次握手](../docs/14-create-repo.md) · **建议时机**：读完这一章再做
+
 ## 目标
 
 学习如何在 GitHub 上创建仓库并进行基本操作。
@@ -83,3 +85,8 @@ git push -u origin feature/add-about
 ## 下一步
 
 [练习 2：分支与合并练习 →](exercise-2-branch-merge.md)
+
+---
+
+<!-- ex-nav -->
+**下一个练习**：[练习 2：分支与合并练习](exercise-2-branch-merge.md)

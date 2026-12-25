@@ -1,5 +1,7 @@
 # 练习 12：CI/CD 流水线实战
 
+> **对应章节**：[GitHub Actions：让机器每次替你检查 `my-site`](../docs/19-github-actions.md) · **建议时机**：读完这一章再做
+
 ## 学习目标
 
 - 构建完整的 CI/CD 流水线
@@ -101,3 +103,8 @@ concurrency:
 ## 下一步
 
 继续 [练习 13：Docker 部署实战](exercise-13-docker-deploy.md)
+
+---
+
+<!-- ex-nav -->
+**上一个练习**：[练习 11：GitHub CLI 深入使用](exercise-11-github-cli.md) · **下一个练习**：[练习 13：Docker 部署实战](exercise-13-docker-deploy.md)

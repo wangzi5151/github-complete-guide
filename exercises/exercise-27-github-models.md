@@ -1,8 +1,10 @@
 # 练习 27：使用 GitHub Models 测试 AI 模型
 
+> **对应章节**：[GitHub Models AI/ML 平台](../docs/W11-github-models.md) · **建议时机**：读完这一章再做
+
 ## 学习目标
 
-完成本练习后，你将能够：
+做完这个练习，你应该能：
 
 - 理解 GitHub Models 的概念和用途
 - 使用 GitHub Models API 调用各种 AI 模型
@@ -445,7 +447,6 @@ class CodeReviewer:
         except Exception as e:
             return f"修复建议失败: {str(e)}"
 
-
 # 示例使用
 if __name__ == "__main__":
     reviewer = CodeReviewer()
@@ -591,7 +592,6 @@ class TextSummarizer:
             return [p.strip("- ").strip() for p in points if p.strip()]
         except Exception as e:
             return [f"提取失败: {str(e)}"]
-
 
 # 示例使用
 if __name__ == "__main__":
@@ -959,3 +959,8 @@ def call_model_with_retry(client, model, messages):
 5. ✅ 在 GitHub Actions 中集成 AI 模型
 
 GitHub Models 为开发者提供了一个便捷的 AI 模型测试平台，建议多尝试不同的模型和提示词，找到最适合你用例的解决方案。
+
+---
+
+<!-- ex-nav -->
+**上一个练习**：[练习 26：创建可复用 GitHub Actions 工作流](exercise-26-reusable-workflows.md) · **下一个练习**：[练习 28：配置 GitHub 安全扫描](exercise-28-security-scanning.md)

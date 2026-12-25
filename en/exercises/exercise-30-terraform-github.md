@@ -1,8 +1,10 @@
 # Exercise 30: Terraform + GitHub Actions Infrastructure Automation
 
+> **Related chapter**: [Terraform IaC + GitHub Practical Guide](../docs/X6-terraform-iac-github.md) · **When to do it**: after that chapter
+
 ## Learning Objectives
 
-After completing this exercise, you will be able to:
+After this exercise you should be able to:
 
 - Understand the concepts and advantages of Infrastructure as Code (IaC)
 - Write basic Terraform configuration files
@@ -1713,3 +1715,8 @@ Through this exercise, you have learned:
 6. ✅ Implementing security scanning and cost estimation
 
 The combination of Terraform and GitHub Actions is an important practice in modern DevOps. It is recommended to adopt this approach gradually in real projects, starting from the development environment and expanding to production.
+
+---
+
+<!-- ex-nav -->
+**Previous exercise**: [Exercise 29: Git LFS Large File Management in Practice](exercise-29-git-lfs-workflow.md) · **Next exercise**: [Exercise 31: GitHub Copilot Advanced Usage](exercise-31-github-copilot-advanced.md)

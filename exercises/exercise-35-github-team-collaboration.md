@@ -1,5 +1,7 @@
 # 练习 35：GitHub 团队协作
 
+> **对应章节**：[团队协作：权限、分支保护和 CODEOWNERS 怎么落地](../docs/23-team-collaboration.md) · **建议时机**：读完这一章再做
+
 ## 目标
 
 学习如何使用 GitHub 进行高效的团队协作，包括分支策略、代码审查、项目管理等。
@@ -474,3 +476,8 @@ jobs:
 ---
 
 **上一篇：[练习 34：GitHub 安全最佳实践](exercise-34-github-security-best-practices.md) | 下一篇：[GitHub 高级功能](../docs/00-advanced-features-guide.md)**
+
+---
+
+<!-- ex-nav -->
+**上一个练习**：[练习 34：GitHub 安全最佳实践](exercise-34-github-security-best-practices.md) · **下一个练习**：[练习 36：GitHub Pages 静态详情页公网验收](exercise-36-pages-public-acceptance.md)

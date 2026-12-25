@@ -1,5 +1,7 @@
 # Exercise 39: Complete the RepoPulse Open Source Capstone
 
+> **Related chapter**: [Open Source Capstone: Ship a Maintainable RepoPulse from Scratch](../docs/Y2-open-source-capstone.md) · **When to do it**: after that chapter
+
 > This is the final exercise in the guide. You will independently deliver a small open source project that can be installed, tested, released, and maintained, with issues, pull requests, CI, and a release as evidence. Read [Open Source Capstone: Ship a Maintainable RepoPulse](../docs/Y2-open-source-capstone.md) first, then start building.
 
 ## Goal
@@ -375,3 +377,8 @@ AI can help, but you must be able to explain every line of code, every permissio
 - Review the learning path: [GitHub beginner learning path](../BEGINNER.md)
 - Go deeper on maintenance: [Open source project management guide](../docs/Y1-open-source-project-management.md)
 - Strengthen security: [Supply chain security (SLSA/SBOM)](../docs/W13-supply-chain-security.md)
+
+---
+
+<!-- ex-nav -->
+**Previous exercise**: [Exercise 38: Automate GitHub Releases with Actions](exercise-38-release-automation.md)

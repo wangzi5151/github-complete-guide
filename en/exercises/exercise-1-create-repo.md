@@ -1,5 +1,7 @@
 # Exercise 1: Create Your First Repository
 
+> **Related chapter**: [Push `my-site` to GitHub: The First Handshake with a Remote](../docs/14-create-repo.md) · **When to do it**: after that chapter
+
 ## Goal
 
 Learn how to create a repository on GitHub and perform basic operations.
@@ -83,3 +85,8 @@ After completing the steps above, you should see:
 ## Next Step
 
 [Exercise 2: Branching and Merging Exercise →](exercise-2-branch-merge.md)
+
+---
+
+<!-- ex-nav -->
+**Next exercise**: [Exercise 2: Branch and Merge Practice](exercise-2-branch-merge.md)

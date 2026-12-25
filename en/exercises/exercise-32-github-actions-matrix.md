@@ -1,5 +1,7 @@
 # Exercise 32: GitHub Actions Matrix Strategy
 
+> **Related chapter**: [GitHub Actions: Let a Machine Check `my-site` Every Time](../docs/19-github-actions.md) · **When to do it**: after that chapter
+
 ## Goal
 
 Learn how to use GitHub Actions matrix strategy to test multiple configurations in parallel.
@@ -405,3 +407,8 @@ jobs:
 ---
 
 **Previous: [Exercise 31: GitHub Copilot Advanced Usage](exercise-31-github-copilot-advanced.md) | Next: [Exercise 33: GitHub API Integration](exercise-33-github-api-integration.md)**
+
+---
+
+<!-- ex-nav -->
+**Previous exercise**: [Exercise 31: GitHub Copilot Advanced Usage](exercise-31-github-copilot-advanced.md) · **Next exercise**: [Exercise 33: GitHub API Integration](exercise-33-github-api-integration.md)

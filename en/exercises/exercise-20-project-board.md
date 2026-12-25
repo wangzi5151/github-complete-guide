@@ -1,5 +1,7 @@
 # Exercise 20: GitHub Projects Board Management
 
+> **Related chapter**: [GitHub Projects: Lay Out v1.0 on One Board](../docs/21-github-projects.md) · **When to do it**: after that chapter
+
 ## Learning Objectives
 
 - Create a GitHub Project
@@ -81,3 +83,8 @@ Congratulations on completing all exercises! You have mastered:
 - Enterprise configuration
 - Reusable workflows
 - Project management
+
+---
+
+<!-- ex-nav -->
+**Previous exercise**: [Exercise 19: GitHub Actions Reusable Workflows](exercise-19-reusable-workflows.md) · **Next exercise**: [Exercise 21: GitHub Copilot Basics in Practice](exercise-21-copilot-basics.md)

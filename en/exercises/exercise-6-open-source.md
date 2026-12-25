@@ -1,5 +1,7 @@
 # Exercise 6: Participating in Open Source Projects
 
+> **Related chapter**: [Fork and Contribute: A PR to Someone Else's Project That Gets Accepted](../docs/22-fork-contribute.md) · **When to do it**: after that chapter
+
 ## Objective
 
 Learn how to Fork a project, create PRs, and participate in open source contributions.
@@ -160,3 +162,8 @@ After completing this exercise, you have mastered the basic usage of GitHub. Kee
 - [First Timers Only](https://www.firsttimersonly.com/)
 - [Good First Issues](https://goodfirstissue.dev/)
 - [Up For Grabs](https://up-for-grabs.net/)
+
+---
+
+<!-- ex-nav -->
+**Previous exercise**: [Exercise 5: Deploying Websites with GitHub Pages](exercise-5-github-pages.md) · **Next exercise**: [Exercise 7: Using GitHub Actions](exercise-7-github-actions.md)

@@ -1,5 +1,7 @@
 # Exercise 19: GitHub Actions Reusable Workflows
 
+> **Related chapter**: [GitHub Actions Advanced Usage](../docs/W9-actions-advanced.md) · **When to do it**: after that chapter
+
 ## Learning Objectives
 
 - Create reusable workflows
@@ -128,3 +130,8 @@ jobs:
 ## Next Steps
 
 Continue to [Exercise 20: GitHub Projects Board Management](exercise-20-project-board.md)
+
+---
+
+<!-- ex-nav -->
+**Previous exercise**: [Exercise 18: GitHub Enterprise Setup Practice](exercise-18-enterprise-setup.md) · **Next exercise**: [Exercise 20: GitHub Projects Board Management](exercise-20-project-board.md)

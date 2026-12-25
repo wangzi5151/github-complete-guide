@@ -1,5 +1,7 @@
 # Exercise 36: Public Acceptance Testing for a GitHub Pages Detail Page
 
+> **Related chapter**: [GitHub Pages: Turn `my-site` into a URL You Can Send Friends](../docs/20-github-pages.md) · **When to do it**: after that chapter
+
 ## Goal
 
 Build a static site with a detail page, deploy it to GitHub Pages with GitHub Actions, and verify the public URL from the command line.
@@ -163,3 +165,8 @@ Both commands should produce no output and exit with code `0`. This confirms tha
 ## Next step
 
 Add images and styling to the detail page, add a third product, and add an HTML link check to the workflow.
+
+---
+
+<!-- ex-nav -->
+**Previous exercise**: [Exercise 35: GitHub Team Collaboration](exercise-35-github-team-collaboration.md) · **Next exercise**: [Exercise 37: Dependabot Updates with Safe Auto-Merge](exercise-37-dependabot-automerge.md)

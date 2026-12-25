@@ -1,5 +1,7 @@
 # 练习 5：使用 GitHub Pages 部署网站
 
+> **对应章节**：[GitHub Pages：把 `my-site` 变成一个能发给朋友的网址](../docs/20-github-pages.md) · **建议时机**：读完这一章再做
+
 ## 目标
 
 学习使用 GitHub Pages 部署静态网站。
@@ -199,3 +201,8 @@ jobs:
 ## 下一步
 
 [练习 6：参与开源项目 →](exercise-6-open-source.md)
+
+---
+
+<!-- ex-nav -->
+**上一个练习**：[练习 4：修复 Merge Conflict](exercise-4-fix-conflict.md) · **下一个练习**：[练习 6：参与开源项目](exercise-6-open-source.md)

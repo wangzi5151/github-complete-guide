@@ -1,5 +1,7 @@
 # Exercise 18: GitHub Enterprise Setup Practice
 
+> **Related chapter**: [GitHub Enterprise Features](../docs/W16-github-enterprise.md) · **When to do it**: after that chapter
+
 ## Learning Objectives
 
 - Configure organization-level policies
@@ -84,3 +86,8 @@ gh api repos/{org}/{repo}/vulnerability-alerts \
 ## Next Steps
 
 Continue to [Exercise 19: GitHub Actions Reusable Workflows](exercise-19-reusable-workflows.md)
+
+---
+
+<!-- ex-nav -->
+**Previous exercise**: [Exercise 17: Domestic Environment Configuration Practice](exercise-17-china-setup.md) · **Next exercise**: [Exercise 19: GitHub Actions Reusable Workflows](exercise-19-reusable-workflows.md)

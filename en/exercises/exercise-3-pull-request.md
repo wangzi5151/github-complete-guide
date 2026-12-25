@@ -1,5 +1,7 @@
 # Exercise 3: Pull Request Workflow
 
+> **Related chapter**: [Pull Requests: Fix #1 and Land the Change Safely](../docs/17-pull-requests.md) · **When to do it**: after that chapter
+
 ## Goal
 
 Master the complete workflow of collaborative development using Pull Requests.
@@ -162,3 +164,8 @@ Create `.github/pull_request_template.md`:
 ## Next Steps
 
 [Exercise 4: Fix Merge Conflicts →](exercise-4-fix-conflict.md)
+
+---
+
+<!-- ex-nav -->
+**Previous exercise**: [Exercise 2: Branch and Merge Practice](exercise-2-branch-merge.md) · **Next exercise**: [Exercise 4: Fix Merge Conflict](exercise-4-fix-conflict.md)

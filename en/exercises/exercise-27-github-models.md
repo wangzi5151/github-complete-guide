@@ -1,8 +1,10 @@
 # Exercise 27: Testing AI Models with GitHub Models
 
+> **Related chapter**: [GitHub Models AI/ML Platform](../docs/W11-github-models.md) · **When to do it**: after that chapter
+
 ## Learning Objectives
 
-After completing this exercise, you will be able to:
+After this exercise you should be able to:
 
 - Understand the concept and purpose of GitHub Models
 - Call various AI models using the GitHub Models API
@@ -445,7 +447,6 @@ Please respond in English and output in the following format:
         except Exception as e:
             return f"Fix suggestion failed: {str(e)}"
 
-
 # Example usage
 if __name__ == "__main__":
     reviewer = CodeReviewer()
@@ -591,7 +592,6 @@ class TextSummarizer:
             return [p.strip("- ").strip() for p in points if p.strip()]
         except Exception as e:
             return [f"Extraction failed: {str(e)}"]
-
 
 # Example usage
 if __name__ == "__main__":
@@ -959,3 +959,8 @@ Through this exercise, you have learned to:
 5. ✅ Integrate AI models into GitHub Actions
 
 GitHub Models provides developers with a convenient AI model testing platform. It's recommended to experiment with different models and prompts to find the solution that best fits your use case.
+
+---
+
+<!-- ex-nav -->
+**Previous exercise**: [Exercise 26: Creating Reusable GitHub Actions Workflows](exercise-26-reusable-workflows.md) · **Next exercise**: [Exercise 28: Configuring GitHub Security Scanning](exercise-28-security-scanning.md)

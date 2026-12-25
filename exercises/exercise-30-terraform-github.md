@@ -1,8 +1,10 @@
 # 练习 30：Terraform + GitHub Actions 基础设施自动化
 
+> **对应章节**：[Terraform IaC + GitHub 实践指南](../docs/X6-terraform-iac-github.md) · **建议时机**：读完这一章再做
+
 ## 学习目标
 
-完成本练习后，你将能够：
+做完这个练习，你应该能：
 
 - 理解基础设施即代码（IaC）的概念和优势
 - 编写基础的 Terraform 配置文件
@@ -1713,3 +1715,8 @@ Terraform 的生命周期规则可以控制资源的创建、更新和删除行�
 6. ✅ 实现安全扫描和成本估算
 
 Terraform 与 GitHub Actions 的结合是现代 DevOps 的重要实践，建议在实际项目中逐步采用，从开发环境开始，逐步扩展到生产环境。
+
+---
+
+<!-- ex-nav -->
+**上一个练习**：[练习 29：Git LFS 大文件管理实战](exercise-29-git-lfs-workflow.md) · **下一个练习**：[练习 31：GitHub Copilot 高级使用](exercise-31-github-copilot-advanced.md)

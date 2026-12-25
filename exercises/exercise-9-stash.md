@@ -1,5 +1,7 @@
 # 练习 9：Git Stash 实战
 
+> **对应章节**：[后悔药：改错文件、提交过头、误删分支怎么办](../docs/13-undo.md) · **建议时机**：读完这一章再做
+
 ## 学习目标
 
 - 掌握 git stash 的基本操作
@@ -171,4 +173,9 @@ git stash apply <commit-hash>
 
 ## 下一步
 
-完成本练习后，请继续进行 [练习 10：Interactive Rebase 实战](exercise-10-interactive-rebase.md)
+做完后继续做 [练习 10：Interactive Rebase 实战](exercise-10-interactive-rebase.md)
+
+---
+
+<!-- ex-nav -->
+**上一个练习**：[练习 8：设置 GitHub Discussions](exercise-8-discussions.md) · **下一个练习**：[练习 10：Interactive Rebase 实战](exercise-10-interactive-rebase.md)

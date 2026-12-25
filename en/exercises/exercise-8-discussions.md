@@ -1,5 +1,7 @@
 # Exercise 8: Setting Up GitHub Discussions
 
+> **Related chapter**: [GitHub Discussions Introduction](../docs/I-github-discussions.md) · **When to do it**: after that chapter
+
 ## Goal
 
 Learn how to set up and manage GitHub Discussions.
@@ -209,3 +211,8 @@ If a discussion is resolved:
 
 - [GitHub Discussions Official Documentation](https://docs.github.com/en/discussions)
 - [Using Discussions for Community Management](https://docs.github.com/en/discussions/collaborating-with-your-community-using-discussions)
+
+---
+
+<!-- ex-nav -->
+**Previous exercise**: [Exercise 7: Using GitHub Actions](exercise-7-github-actions.md) · **Next exercise**: [Exercise 9: Git Stash in Practice](exercise-9-stash.md)

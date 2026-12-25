@@ -1,5 +1,7 @@
 # 练习 39：完成 RepoPulse 开源毕业项目
 
+> **对应章节**：[开源项目毕业设计：从零发布一个可维护的 RepoPulse](../docs/Y2-open-source-capstone.md) · **建议时机**：读完这一章再做
+
 > 这是整套教程的收官练习。你要独立完成一个可安装、可测试、可发布、可维护的小型开源项目，并用 Issue、PR、CI 和 Release 留下完整证据。推荐先阅读 [开源项目毕业设计：从零发布一个可维护的 RepoPulse](../docs/Y2-open-source-capstone.md)，再开始动手。
 
 ## 目标
@@ -375,3 +377,8 @@ repo-pulse /path/to/repo-pulse --min-score 80
 - 查看学习路线：[GitHub 新手学习路线](../BEGINNER.md)
 - 深入维护：[GitHub 开源项目管理完全指南](../docs/Y1-open-source-project-management.md)
 - 强化安全：[供应链安全（SLSA/SBOM）](../docs/W13-supply-chain-security.md)
+
+---
+
+<!-- ex-nav -->
+**上一个练习**：[练习 38：用 GitHub Actions 自动生成版本发布](exercise-38-release-automation.md)

@@ -1,5 +1,7 @@
 # 练习 20：GitHub Projects 看板管理
 
+> **对应章节**：[GitHub Projects：把 v1.0 要做的事摊在一张看板上](../docs/21-github-projects.md) · **建议时机**：读完这一章再做
+
 ## 学习目标
 
 - 创建 GitHub Project
@@ -81,3 +83,8 @@ gh project item-list 1 --owner your-org
 - 企业配置
 - 复用工作流
 - 项目管理
+
+---
+
+<!-- ex-nav -->
+**上一个练习**：[练习 19：GitHub Actions 复用工作流](exercise-19-reusable-workflows.md) · **下一个练习**：[练习 21：GitHub Copilot 入门实战](exercise-21-copilot-basics.md)

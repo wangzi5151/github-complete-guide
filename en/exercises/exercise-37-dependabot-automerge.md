@@ -1,5 +1,7 @@
 # Exercise 37: Dependabot Updates with Safe Auto-Merge
 
+> **Related chapter**: [Security and Permissions: Deleting the File Is Too Late](../docs/28-security-permissions.md) · **When to do it**: after that chapter
+
 ## Goal
 
 Configure Dependabot to check for dependency updates, validate patch updates with CI, and merge them automatically after required checks pass.
@@ -90,3 +92,8 @@ In **Settings → Actions → General**, allow Actions to create pull requests. 
 ## Security note
 
 Before auto-merging dependency updates, make sure CI covers builds and important tests. Do not auto-merge every dependency update without conditions.
+
+---
+
+<!-- ex-nav -->
+**Previous exercise**: [Exercise 36: Public Acceptance Testing for a GitHub Pages Detail Page](exercise-36-pages-public-acceptance.md) · **Next exercise**: [Exercise 38: Automate GitHub Releases with Actions](exercise-38-release-automation.md)

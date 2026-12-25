@@ -1,5 +1,7 @@
 # Exercise 33: GitHub API Integration
 
+> **Related chapter**: [APIs and Webhooks: Connect `my-site` to the Outside World](../docs/29-api-webhooks.md) · **When to do it**: after that chapter
+
 ## Objective
 
 Learn how to use the GitHub API to automate and extend GitHub functionality.
@@ -618,3 +620,8 @@ def get_active_contributors(commits, prs, issues):
 ---
 
 **Previous: [Exercise 32: GitHub Actions Matrix Strategy](exercise-32-github-actions-matrix.md) | Next: [Exercise 34: GitHub Security Best Practices](exercise-34-github-security-best-practices.md)**
+
+---
+
+<!-- ex-nav -->
+**Previous exercise**: [Exercise 32: GitHub Actions Matrix Strategy](exercise-32-github-actions-matrix.md) · **Next exercise**: [Exercise 34: GitHub Security Best Practices](exercise-34-github-security-best-practices.md)

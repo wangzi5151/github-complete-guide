@@ -1,5 +1,7 @@
 # 练习 11：GitHub CLI 深入使用
 
+> **对应章节**：[GitHub CLI (`gh`)：把网页上的操作搬回终端](../docs/26-github-cli.md) · **建议时机**：读完这一章再做
+
 ## 学习目标
 
 - 掌握 GitHub CLI 的高级功能
@@ -283,4 +285,9 @@ A: 使用 `gh api rate_limit` 查看。
 
 ## 下一步
 
-完成本练习后，你已经掌握了 GitHub CLI 的高级用法。可以继续探索 [GitHub Actions 自动化](exercise-7-github-actions.md) 或 [参与开源项目](exercise-6-open-source.md)
+做完后可以继续探索 [GitHub Actions 自动化](exercise-7-github-actions.md) 或 [参与开源项目](exercise-6-open-source.md)
+
+---
+
+<!-- ex-nav -->
+**上一个练习**：[练习 10：Interactive Rebase 实战](exercise-10-interactive-rebase.md) · **下一个练习**：[练习 12：CI/CD 流水线实战](exercise-12-cicd-pipeline.md)

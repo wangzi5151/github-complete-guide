@@ -1,5 +1,7 @@
 # 练习 34：GitHub 安全最佳实践
 
+> **对应章节**：[安全与权限：密钥泄露之后，删文件已经晚了](../docs/28-security-permissions.md) · **建议时机**：读完这一章再做
+
 ## 目标
 
 学习如何在 GitHub 项目中实施安全最佳实践，保护代码和数据安全。
@@ -366,3 +368,8 @@ gh api repos/{owner}/{repo}/branches/main/protection
 ---
 
 **上一篇：[练习 33：GitHub API 集成](exercise-33-github-api-integration.md) | 下一篇：[练习 35：GitHub 团队协作](exercise-35-github-team-collaboration.md)**
+
+---
+
+<!-- ex-nav -->
+**上一个练习**：[练习 33：GitHub API 集成](exercise-33-github-api-integration.md) · **下一个练习**：[练习 35：GitHub 团队协作](exercise-35-github-team-collaboration.md)

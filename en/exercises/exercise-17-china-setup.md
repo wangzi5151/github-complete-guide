@@ -1,5 +1,7 @@
 # Exercise 17: Domestic Environment Configuration Practice
 
+> **Related chapter**: [GitHub Domestic Acceleration Guide](../docs/Q-china-acceleration.md) · **When to do it**: after that chapter
+
 ## Learning Objectives
 
 - Configure domestic acceleration solutions
@@ -110,3 +112,8 @@ docker info | grep -A 5 "Registry Mirrors"
 ## Next Steps
 
 Congratulations on completing all exercises! You can now efficiently use GitHub in a domestic environment.
+
+---
+
+<!-- ex-nav -->
+**Previous exercise**: [Exercise 16: Monorepo Management in Practice](exercise-16-monorepo.md) · **Next exercise**: [Exercise 18: GitHub Enterprise Setup Practice](exercise-18-enterprise-setup.md)

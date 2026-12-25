@@ -1,5 +1,7 @@
 # 练习 38：用 GitHub Actions 自动生成版本发布
 
+> **对应章节**：[标签与发布：给 `my-site` 打上 v1.0.0](../docs/25-tags-releases.md) · **建议时机**：读完这一章再做
+
 ## 目标
 
 通过推送版本标签触发 GitHub Actions，自动生成 GitHub Release，并附上可校验的源码归档校验和。
@@ -81,3 +83,8 @@ sha256sum --check REPOSITORY-v1.0.0.tar.gz.sha256
 ## 注意事项
 
 只从已经审查的提交创建版本标签。不要覆盖已发布的标签；修正发布内容时请使用新的补丁版本号，例如 `v1.0.1`。
+
+---
+
+<!-- ex-nav -->
+**上一个练习**：[练习 37：配置 Dependabot 并安全合并补丁更新](exercise-37-dependabot-automerge.md) · **下一个练习**：[练习 39：完成 RepoPulse 开源毕业项目](exercise-39-open-source-capstone.md)

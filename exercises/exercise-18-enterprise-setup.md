@@ -1,5 +1,7 @@
 # 练习 18：GitHub 企业配置实战
 
+> **对应章节**：[GitHub Enterprise 企业版功能](../docs/W16-github-enterprise.md) · **建议时机**：读完这一章再做
+
 ## 学习目标
 
 - 配置组织级策略
@@ -84,3 +86,8 @@ gh api repos/{org}/{repo}/vulnerability-alerts \
 ## 下一步
 
 继续 [练习 19：GitHub Actions 复用工作流](exercise-19-reusable-workflows.md)
+
+---
+
+<!-- ex-nav -->
+**上一个练习**：[练习 17：国内环境配置实战](exercise-17-china-setup.md) · **下一个练习**：[练习 19：GitHub Actions 复用工作流](exercise-19-reusable-workflows.md)

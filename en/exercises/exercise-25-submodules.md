@@ -1,8 +1,10 @@
 # Exercise 25: Git Submodules in Practice
 
+> **Related chapter**: [Git Submodules Complete Guide](../docs/W4-git-submodules.md) · **When to do it**: after that chapter
+
 ## Learning Objectives
 
-Through this exercise, you will master the following skills:
+After this exercise you should be able to:
 
 - Understand the concept and use cases of Git Submodules
 - Add a Submodule to a project
@@ -775,6 +777,11 @@ git submodule update --init --recursive
 git submodule foreach 'echo $name: $(git rev-parse HEAD)'
 ```
 
-## Summary
+## Final check
 
-Through this exercise, you have learned how to use Git Submodules to manage external dependencies in your project. Submodules provide a way to precisely control dependency versions, making them particularly suitable for managing independently developed components. Although using Submodules has a certain level of complexity, mastering them is very valuable for managing large projects and multi-repository collaboration. At the same time, you have also learned how to use Subtree as an alternative approach, and can choose the appropriate tool based on project requirements. In practice, it is recommended to choose the appropriate solution based on the project's scale, the team's workflow, and the characteristics of the dependencies. For components that need independent version control and clear code boundaries, Submodules are a better choice; for simple code sharing needs, Subtree may be more convenient. Regardless of which solution you choose, you need to establish clear usage guidelines and documentation within the team to ensure all members can correctly use these tools. Continuously learning and practicing these advanced Git features will help you become a more outstanding software engineer.
+Run `git submodule status` in the clone, update the submodule to a new commit, and watch `git status` in the parent. The parent records a commit SHA, not a branch name.
+
+---
+
+<!-- ex-nav -->
+**Previous exercise**: [Exercise 24: Creating Issue Forms and PR Templates](exercise-24-issue-forms.md) · **Next exercise**: [Exercise 26: Creating Reusable GitHub Actions Workflows](exercise-26-reusable-workflows.md)

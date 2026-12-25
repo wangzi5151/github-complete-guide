@@ -1,5 +1,7 @@
 # Exercise 11: Advanced GitHub CLI Usage
 
+> **Related chapter**: [GitHub CLI (`gh`): Bring Web Operations Back to the Terminal](../docs/26-github-cli.md) · **When to do it**: after that chapter
+
 ## Learning Objectives
 
 - Master advanced features of GitHub CLI
@@ -284,3 +286,8 @@ A: Use `gh api rate_limit` to check.
 ## Next Steps
 
 After completing this exercise, you have mastered the advanced usage of GitHub CLI. You can continue exploring [GitHub Actions Automation](exercise-7-github-actions.md) or [Contributing to Open Source](exercise-6-open-source.md)
+
+---
+
+<!-- ex-nav -->
+**Previous exercise**: [Exercise 10: Interactive Rebase in Practice](exercise-10-interactive-rebase.md) · **Next exercise**: [Exercise 12: CI/CD Pipeline in Practice](exercise-12-cicd-pipeline.md)

@@ -1,8 +1,10 @@
 # Exercise 28: Configuring GitHub Security Scanning
 
+> **Related chapter**: [Security and Permissions: Deleting the File Is Too Late](../docs/28-security-permissions.md) · **When to do it**: after that chapter
+
 ## Learning Objectives
 
-After completing this exercise, you will be able to:
+After this exercise you should be able to:
 
 - Understand the overall architecture of GitHub security features
 - Configure and use CodeQL for code scanning
@@ -1106,3 +1108,8 @@ Through this exercise, you have learned to:
 5. ✅ Establish security policy and reporting mechanisms
 
 Security scanning is an important part of modern software development. It is recommended to integrate security checks into the CI/CD pipeline to achieve shift-left security.
+
+---
+
+<!-- ex-nav -->
+**Previous exercise**: [Exercise 27: Testing AI Models with GitHub Models](exercise-27-github-models.md) · **Next exercise**: [Exercise 29: Git LFS Large File Management in Practice](exercise-29-git-lfs-workflow.md)

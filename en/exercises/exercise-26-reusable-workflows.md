@@ -1,8 +1,10 @@
 # Exercise 26: Creating Reusable GitHub Actions Workflows
 
+> **Related chapter**: [GitHub Actions Advanced Usage](../docs/W9-actions-advanced.md) · **When to do it**: after that chapter
+
 ## Learning Objectives
 
-After completing this exercise, you will be able to:
+After this exercise you should be able to:
 
 - Understand the concept and advantages of reusable workflows
 - Create reusable workflows triggered by `workflow_call`
@@ -722,3 +724,8 @@ Through this exercise, you have learned:
 5. ✅ Use advanced features such as matrix strategies and conditional execution
 
 Reusable workflows are a powerful tool for implementing CI/CD standardization and automation. It is recommended to promote their use within teams to improve development efficiency and code quality.
+
+---
+
+<!-- ex-nav -->
+**Previous exercise**: [Exercise 25: Git Submodules in Practice](exercise-25-submodules.md) · **Next exercise**: [Exercise 27: Testing AI Models with GitHub Models](exercise-27-github-models.md)

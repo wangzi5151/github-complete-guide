@@ -1,5 +1,7 @@
 # Exercise 16: Monorepo Management in Practice
 
+> **Related chapter**: [Monorepo Management](../docs/W12-monorepo.md) · **When to do it**: after that chapter
+
 ## Learning Objectives
 
 - Use pnpm workspaces
@@ -111,3 +113,8 @@ Congratulations on completing all exercises! You have mastered:
 - Security scanning
 - Release management
 - Monorepo management
+
+---
+
+<!-- ex-nav -->
+**Previous exercise**: [Exercise 15: Release Management in Practice](exercise-15-release-management.md) · **Next exercise**: [Exercise 17: Domestic Environment Configuration Practice](exercise-17-china-setup.md)

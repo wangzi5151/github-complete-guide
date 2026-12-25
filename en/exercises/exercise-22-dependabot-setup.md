@@ -1,5 +1,7 @@
 # Exercise 22: Setting Up Dependabot for Automatic Dependency Updates
 
+> **Related chapter**: [Security and Permissions: Deleting the File Is Too Late](../docs/28-security-permissions.md) · **When to do it**: after that chapter
+
 ## Learning Objectives
 
 In this exercise, you will master the following skills:
@@ -575,6 +577,11 @@ Temporarily disable Dependabot in the GitHub repository settings, or comment out
 
 Yes, but you need to ensure Dependabot can access your private dependency registries. It can be enabled in the repository's "Security & analysis" settings.
 
-## Summary
+## Final check
 
-In this exercise, you learned how to configure Dependabot to automatically manage project dependencies. Dependabot can help you discover security vulnerabilities in a timely manner, keep dependencies updated, and reduce manual operations through automated workflows. Properly configuring Dependabot can significantly improve your project's security and maintainability. In practice, it's recommended to flexibly adjust Dependabot's configuration strategy based on your project's actual needs. For core business dependencies, you can set more frequent update checks and stricter review processes; for development tool dependencies, you can relax the update strategy accordingly. Additionally, it's recommended that teams establish comprehensive dependency management standards, regularly review and clean up unused dependencies, and maintain a clean and secure project dependency set. By continuously optimizing your Dependabot configuration, you can minimize maintenance workload while ensuring project security, allowing teams to focus on developing core business features.
+Open the repo Dependabot page, note the next check time, and when the first upgrade PR arrives record its CI result and your review before deciding to merge.
+
+---
+
+<!-- ex-nav -->
+**Previous exercise**: [Exercise 21: GitHub Copilot Basics in Practice](exercise-21-copilot-basics.md) · **Next exercise**: [Exercise 23: Developing with GitHub Codespaces](exercise-23-codespaces-dev.md)

@@ -1,5 +1,7 @@
 # Exercise 4: Fix Merge Conflict
 
+> **Related chapter**: [Conflicts Are Not Disasters: Two People Edited the Same Line](../docs/12-resolve-conflicts.md) · **When to do it**: after that chapter
+
 ## Goal
 
 Learn to identify and resolve Git merge conflicts.
@@ -176,3 +178,8 @@ git rebase --abort
 ## Next Step
 
 [Exercise 5: Deploy a Website with GitHub Pages →](exercise-5-github-pages.md)
+
+---
+
+<!-- ex-nav -->
+**Previous exercise**: [Exercise 3: Pull Request Workflow](exercise-3-pull-request.md) · **Next exercise**: [Exercise 5: Deploying Websites with GitHub Pages](exercise-5-github-pages.md)

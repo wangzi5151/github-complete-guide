@@ -1,8 +1,10 @@
 # Exercise 23: Developing with GitHub Codespaces
 
+> **Related chapter**: [GitHub Codespaces Complete Guide](../docs/W2-github-codespaces.md) · **When to do it**: after that chapter
+
 ## Learning Objectives
 
-Through this exercise, you will master the following skills:
+After this exercise you should be able to:
 
 - Understand how GitHub Codespaces works
 - Create and configure Codespaces
@@ -601,6 +603,11 @@ GitHub provides free users with a certain amount of free quota each month (curre
 
 Data in a Codespace is preserved for the duration of the Codespace's existence. If a Codespace is deleted, any unpushed code will be lost. It is recommended to frequently push code to the remote repository.
 
-## Summary
+## Final check
 
-Through this exercise, you learned how to use GitHub Codespaces for cloud-based development. Codespaces provides a consistent and convenient development environment, particularly suitable for team collaboration and open source contributions. Through devcontainer configuration, you can codify your development environment, ensuring every team member uses the same environment. In practice, it is recommended to include devcontainer configuration in version control, maintaining and updating it alongside your project code. This way, when the project's tech stack or dependencies change, the development environment will also automatically update, avoiding various issues caused by environment inconsistencies. Meanwhile, making good use of Codespaces' prebuild feature can significantly reduce environment startup time and improve team development efficiency. As cloud development technology continues to mature, GitHub Codespaces will become the preferred development environment solution for more and more development teams. Mastering this skill will bring new opportunities to your career development.
+Stop the Codespace, reopen it from the repo, and confirm environment and dependencies restore. Commit `.devcontainer` so another machine gets the same setup.
+
+---
+
+<!-- ex-nav -->
+**Previous exercise**: [Exercise 22: Setting Up Dependabot for Automatic Dependency Updates](exercise-22-dependabot-setup.md) · **Next exercise**: [Exercise 24: Creating Issue Forms and PR Templates](exercise-24-issue-forms.md)

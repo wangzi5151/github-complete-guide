@@ -1,5 +1,7 @@
 # 练习 14：安全扫描实战
 
+> **对应章节**：[安全与权限：密钥泄露之后，删文件已经晚了](../docs/28-security-permissions.md) · **建议时机**：读完这一章再做
+
 ## 学习目标
 
 - 配置 CodeQL 代码扫描
@@ -109,3 +111,8 @@ jobs:
 ## 下一步
 
 继续 [练习 15：发布管理实战](exercise-15-release-management.md)
+
+---
+
+<!-- ex-nav -->
+**上一个练习**：[练习 13：Docker 部署实战](exercise-13-docker-deploy.md) · **下一个练习**：[练习 15：发布管理实战](exercise-15-release-management.md)
