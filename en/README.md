@@ -5,7 +5,7 @@
 ║                                                              ║
 ║     Git Beginner → GitHub Basics → Actions Automation → Open Source  ║
 ║                                                              ║
-║     110 Tutorials · 39 Hands-on Exercises · 191,666 Chinese Characters · Free     ║
+║     111 Tutorials · 39 Hands-on Exercises · 192,210 Chinese Characters · Free     ║
 ║                                                              ║
 ╚══════════════════════════════════════════════════════════════╝
 ```
@@ -14,7 +14,7 @@
 
 🌐 **Read online:** [GitHub Complete Guide](https://wangzi5151.github.io/github-complete-guide/)
 
-> A comprehensive GitHub guide for developers: from Git/GitHub basics, to Actions, AI, DevOps, and Open Source collaboration. Includes 110 tutorials and 39 hands-on exercises (191,666 Chinese characters).
+> A comprehensive GitHub guide for developers: from Git/GitHub basics, to Actions, AI, DevOps, and Open Source collaboration. Includes 111 tutorials and 39 hands-on exercises (192,210 Chinese characters).
 
 ⭐ **If this project helps you, please [Star](https://github.com/wangzi5151/github-complete-guide) to support!**
 
@@ -180,6 +180,7 @@ After the core and advanced lessons, follow a 7-day capstone and independently d
 - [GitHub Education Resources](docs/W-education.md)
 
 ### Advanced Branch (optional): Deep Dive Topics
+- [W Series Overview: Where to Start with Advanced Topics](docs/W1-advanced-topics-overview.md)
 - [GitHub Copilot Complete Guide](docs/X1-github-copilot-complete-guide.md)
 - [Machine Learning Workflows on GitHub](docs/X2-ml-workflow-github.md)
 - [Frontend Developer's GitHub Workflow](docs/X3-frontend-github-workflow.md)
@@ -258,7 +259,7 @@ After the core and advanced lessons, follow a 7-day capstone and independently d
 
 | 📚 Tutorials | 🧪 Exercises | 📝 Word Count | 📁 Total Files |
 |:-------:|:-------:|:-----------:|:---------:|
-| 110 | 39 | 191,666 | 317 |
+| 111 | 39 | 192,210 | 319 |
 
 ---
 

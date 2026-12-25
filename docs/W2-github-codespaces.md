@@ -1708,4 +1708,4 @@ GitHub Codespaces 是一个功能强大的云端开发工具，它通过将开�
 ---
 
 <!-- nav-extra -->
-**上一篇**：[第 29 章：API 与 Webhooks](29-api-webhooks.md)
+**上一篇**：[W 系列总览：进阶专题从哪看起](W1-advanced-topics-overview.md)

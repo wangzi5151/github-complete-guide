@@ -9,7 +9,7 @@
  ║                                                              ║
  ║     Git 小白 → GitHub 入门 → Actions 自动化 → 开源贡献        ║
  ║                                                              ║
- ║     110 篇教程 · 39 个实战练习 · 191,666 汉字 · 完全免费           ║
+ ║     111 篇教程 · 39 个实战练习 · 192,210 汉字 · 完全免费           ║
  ║                                                              ║
  ╚══════════════════════════════════════════════════════════════╝
 ```
@@ -18,7 +18,7 @@
 
 # 🇨🇳 GitHub 中文完全指南
 
-> 面向中文开发者的 GitHub 完全指南：从 Git/GitHub 入门，到 Actions、AI、DevOps、开源协作，包含 110 篇教程与 39 个实战练习，共 191,666 个汉字。
+> 面向中文开发者的 GitHub 完全指南：从 Git/GitHub 入门，到 Actions、AI、DevOps、开源协作，包含 111 篇教程与 39 个实战练习，共 192,210 个汉字。
 
 ⭐ **如果这个项目帮助了你，欢迎 [Star](https://github.com/wangzi5151/github-complete-guide) 支持！**
 
@@ -192,6 +192,7 @@
 - [GitHub 教育资源](docs/W-education.md)
 
 ### 进阶支线（选读）：专题深入
+- [W 系列总览：进阶专题从哪看起](docs/W1-advanced-topics-overview.md)
 - [GitHub Copilot 完全指南](docs/X1-github-copilot-complete-guide.md)
 - [GitHub 上的机器学习工作流](docs/X2-ml-workflow-github.md)
 - [前端开发者的 GitHub 工作流](docs/X3-frontend-github-workflow.md)
@@ -270,7 +271,7 @@
 
 | 📚 教程 | 🧪 练习 | 📝 中文字数 | 📁 总文件 |
 |:-------:|:-------:|:-----------:|:---------:|
-| 110 篇 | 39 个 | 191,666 | 317 个 |
+| 111 篇 | 39 个 | 192,210 | 319 个 |
 
 ---
 
@@ -321,7 +322,7 @@ gh repo clone wangzi5151/github-complete-guide
 ║                                                              ║
 ║     Git Beginner → GitHub Basics → Actions Automation → Open Source  ║
 ║                                                              ║
-║     110 Tutorials · 39 Hands-on Exercises · 191,666 Chinese Characters · Free     ║
+║     111 Tutorials · 39 Hands-on Exercises · 192,210 Chinese Characters · Free     ║
 ║                                                              ║
 ╚══════════════════════════════════════════════════════════════╝
 ```
@@ -330,7 +331,7 @@ gh repo clone wangzi5151/github-complete-guide
 
 🌐 **Read online:** [GitHub Complete Guide](https://wangzi5151.github.io/github-complete-guide/)
 
-> A comprehensive GitHub guide for developers: from Git/GitHub basics, to Actions, AI, DevOps, and Open Source collaboration. Includes 110 tutorials and 39 hands-on exercises.
+> A comprehensive GitHub guide for developers: from Git/GitHub basics, to Actions, AI, DevOps, and Open Source collaboration. Includes 111 tutorials and 39 hands-on exercises.
 
 ⭐ **If this project helps you, please [Star](https://github.com/wangzi5151/github-complete-guide) to support!**
 
@@ -541,7 +542,7 @@ After the core and advanced lessons, follow a 7-day capstone and independently d
 
 | 📚 Tutorials | 🧪 Exercises | 📝 Word Count | 📁 Total Files |
 |:-------:|:-------:|:-----------:|:---------:|
-| 110 | 39 | 191,666 | 317 |
+| 111 | 39 | 192,210 | 319 |
 
 ---
 
