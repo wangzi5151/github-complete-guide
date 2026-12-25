@@ -1,6 +1,10 @@
 # GitHub 国内加速指南
 
-> 本章将详细介绍国内开发者访问 GitHub 的各种加速方法，包括修改 Hosts 文件、使用加速代理、配置 Git 代理、使用国内镜像、SSH 连接优化等。
+> **层次**：工具参考（查阅） · 不属于 00–29 主线，按需查阅
+>
+> **怎么读**：这一篇是查阅型内容，遇到问题按标题定位，不必从头读到尾。
+
+> 这一篇整理国内访问 GitHub 的几种办法，按你的网络情况选，不必全做。
 
 ---
 
@@ -387,3 +391,8 @@ git config --global url."git@github.com:".insteadOf "https://github.com/"
 
 - [GitHub 官方文档](https://docs.github.com)
 - [GitHub 状态页面](https://www.githubstatus.com)
+
+---
+
+<!-- side-nav -->
+**上一篇**：[GitHub 国内直连完全指南](Q2-china-direct-access.md) · **下一篇**：[国内 Git 托管平台](R-china-platforms.md) · [返回主线目录](../README.md)

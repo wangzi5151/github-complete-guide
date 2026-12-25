@@ -1,5 +1,9 @@
 # Supply Chain Security
 
+> **Layer**: Advanced branch (optional) · read after the related main-line chapter
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 ## Why is Supply Chain Security Important?
 
 Modern software heavily relies on third-party dependencies, supply chain attacks have become one of the main threats.
@@ -291,3 +295,8 @@ jobs:
 - [SLSA Documentation](https://slsa.dev/)
 - [SBOM Documentation](https://spdx.org/)
 - [Sigstore Documentation](https://www.sigstore.dev/)
+
+---
+
+<!-- side-nav -->
+**Previous**: [Monorepo Management](W12-monorepo.md) · **Next**: [GitHub App Development Guide](W14-github-app-dev.md) · [Back to main README](../README.md)

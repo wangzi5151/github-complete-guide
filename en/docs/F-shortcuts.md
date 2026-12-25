@@ -1,5 +1,9 @@
 # GitHub Keyboard Shortcuts Guide
 
+> **Layer**: Reference (lookup) · outside the 00–29 main line
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 ## Global Shortcuts
 
 | Shortcut | Function |
@@ -101,3 +105,8 @@ Although GitHub itself doesn't support custom shortcuts, you can use browser ext
 
 - **Refined GitHub**: Enhance GitHub features
 - **GitHub Keyboard Shortcuts**: Add more shortcuts
+
+---
+
+<!-- side-nav -->
+**Previous**: [Git and GitHub Glossary](E-glossary.md) · **Next**: [Git Visualization Guide (Illustrated)](G-visual-guide.md) · [Back to main README](../README.md)

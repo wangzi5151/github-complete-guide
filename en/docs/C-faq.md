@@ -1,5 +1,9 @@
 # Frequently Asked Questions
 
+> **Layer**: Reference (lookup) · outside the 00–29 main line
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 ## Basic Questions
 
 ### Q: What's the difference between Git and GitHub?
@@ -179,3 +183,8 @@ git clean -fd
 ## Next Step
 
 [Recommended Learning Resources →](D-resources.md)
+
+---
+
+<!-- side-nav -->
+**Previous**: [Git Alias Configuration](B-git-aliases.md) · **Next**: [Recommended Learning Resources](D-resources.md) · [Back to main README](../README.md)

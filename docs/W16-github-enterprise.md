@@ -1,6 +1,10 @@
 # GitHub Enterprise 企业版功能
 
-> 本章将详细介绍 GitHub Enterprise 的企业级功能，包括版本对比、SAML SSO 配置、审计日志、IP 允许列表、合规和治理、安全功能、管理 API 以及最佳实践。
+> **层次**：进阶支线（选读） · 读完主线相关章节再查
+>
+> **怎么读**：这一篇是查阅型内容，遇到问题按标题定位，不必从头读到尾。
+
+> 这一篇梳理 GitHub Enterprise 的企业级功能，适合评估或运维企业实例时查阅。
 
 ---
 
@@ -1071,5 +1075,5 @@ jobs:
 - [成本优化指南](https://docs.github.com/en/enterprise-cloud@latest/billing/managing-billing-for-your-github-account/about-billing-for-github)
 
 ---
-
-**上一篇：[DevOps 实战](W15-devops.md) | 下一篇：[Docker + GitHub Actions 容器化](W17-docker-actions.md)**
+<!-- side-nav -->
+**上一篇**：[DevOps 实战](W15-devops.md) · **下一篇**：[Docker + GitHub Actions 容器化工作流](W17-docker-actions.md) · [返回主线目录](../README.md)

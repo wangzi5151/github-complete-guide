@@ -1,5 +1,9 @@
 # Git Submodules 完全指南
 
+> **层次**：进阶支线（选读） · 读完主线相关章节再查
+>
+> **怎么读**：这一篇是查阅型内容，遇到问题按标题定位，不必从头读到尾。
+
 ## 1. Submodules 概念与使用场景
 
 ### 1.1 什么是 Git Submodule
@@ -923,7 +927,7 @@ git commit -m "refactor: migrate ui-components to monorepo"
 
 ---
 
-## 总结
+## 这一篇要记住的
 
 Git Submodule 是一个强大但复杂的工具，它适用于需要精确管理外部依赖版本的场景。以下是使用 Submodule 的关键要点：
 
@@ -1567,8 +1571,6 @@ git push
 
 ---
 
-**上一篇：[GitHub CLI 命令行工具](26-github-cli.md) | 下一篇：[安全与权限管理](28-security-permissions.md)**
-
 Git Submodule 是一个强大但需要谨慎使用的工具。它通过将外部仓库作为子目录引用，实现了代码复用和版本锁定的精确管理。然而，这种灵活性也带来了复杂性，需要团队成员理解其工作原理和最佳实践。
 
 关键要点回顾：
@@ -1584,5 +1586,5 @@ Git Submodule 是一个强大但需要谨慎使用的工具。它通过将外部
 记住，没有最好的方案，只有最适合的方案。理解每种方案的优缺点，根据项目的具体需求和团队的技术水平做出选择，才是最重要的。在实际使用中，建议从小型项目开始实践，逐步积累经验，再应用到大型项目中。
 
 ---
-
-**上一篇：[GitHub CLI 命令行工具](26-github-cli.md) | 下一篇：[安全与权限管理](28-security-permissions.md)**
+<!-- side-nav -->
+**上一篇**：[Issue 和 PR 模板完全指南](W3-issue-pr-templates.md) · **下一篇**：[GitHub Rulesets 介绍](W5-github-rulesets.md) · [返回主线目录](../README.md)

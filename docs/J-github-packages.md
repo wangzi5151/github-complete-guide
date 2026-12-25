@@ -1,5 +1,9 @@
 # GitHub Packages 介绍
 
+> **层次**：工具参考（查阅） · 不属于 00–29 主线，按需查阅
+>
+> **怎么读**：这一篇是查阅型内容，遇到问题按标题定位，不必从头读到尾。
+
 ## 什么是 GitHub Packages？
 
 GitHub Packages 是一个包管理服务，允许你安全地发布和消费软件包。它与 GitHub 生态系统深度集成。
@@ -221,3 +225,8 @@ git push origin v1.0.0
 - [GitHub Packages 官方文档](https://docs.github.com/en/packages)
 - [使用 GitHub Packages 发布包](https://docs.github.com/en/packages/working-with-a-github-packages-registry)
 - [GitHub Container Registry](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry)
+
+---
+
+<!-- side-nav -->
+**上一篇**：[GitHub Discussions 介绍](I-github-discussions.md) · **下一篇**：[GitHub Mobile 介绍](K-github-mobile.md) · [返回主线目录](../README.md)

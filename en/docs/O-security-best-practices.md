@@ -1,6 +1,10 @@
 # GitHub Security Best Practices
 
-> This chapter will explain in detail how to protect your GitHub account and repository security, covering account security, repository security, CI/CD security, dependency security and team security.
+> **Layer**: Reference (lookup) · outside the 00–29 main line
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
+> A checklist of account, repository, CI/CD, dependency, and team security settings, for lookup.
 
 ---
 
@@ -1101,3 +1105,8 @@ Even with all precautions, security incidents may still occur. Establishing effe
 
 - [GitHub Security Documentation](https://docs.github.com/en/security)
 - [GitHub Security Best Practices](https://docs.github.com/en/code-security)
+
+---
+
+<!-- side-nav -->
+**Previous**: [GitHub Marketplace](N-marketplace.md) · **Next**: [GitHub API Usage Guide](P-github-api.md) · [Back to main README](../README.md)

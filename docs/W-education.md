@@ -1,5 +1,9 @@
 # GitHub 教育资源
 
+> **层次**：进阶支线（选读） · 读完主线相关章节再查
+>
+> **怎么读**：这一篇是查阅型内容，遇到问题按标题定位，不必从头读到尾。
+
 ## GitHub Student Developer Pack
 
 ### 什么是 Student Developer Pack？
@@ -267,3 +271,8 @@ GitHub 培训学生领袖，帮助他们在校园建立技术社区。
 - [GitHub Learning Lab](https://lab.github.com)
 - [GitHub Skills](https://skills.github.com)
 - [Pro Git Book](https://git-scm.com/book)
+
+---
+
+<!-- side-nav -->
+**上一篇**：[GitHub 认证考试指南](W30-certification.md) · **下一篇**：[GitHub Copilot 完全指南](X1-github-copilot-complete-guide.md) · [返回主线目录](../README.md)

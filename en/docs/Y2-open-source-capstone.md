@@ -1,5 +1,9 @@
 # Open Source Capstone: Ship a Maintainable RepoPulse from Scratch
 
+> **Layer**: Advanced branch (optional) · read after the related main-line chapter
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 > After reading more than 100 tutorials, the real differentiator is not how many commands you know. It is whether you can turn an idea into a project that other people can use, contribute to, and safely depend on. This 7-day capstone takes you through scope control, implementation, testing, CI, security, documentation, release, and maintenance. The final deliverable is a genuinely installable and verifiable v1.0.0.
 
 ## Why a capstone is necessary
@@ -222,7 +226,6 @@ CHECKS = (
     ("tests", "dir", 10, "Automated tests"),
 )
 
-
 def evaluate(root: Path) -> dict:
     """Return a deterministic repository health report."""
     if not root.exists() or not root.is_dir():
@@ -257,7 +260,6 @@ import json
 from pathlib import Path
 
 from .checks import evaluate
-
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
@@ -317,7 +319,6 @@ import unittest
 from pathlib import Path
 
 from repo_pulse.checks import evaluate
-
 
 class RepoPulseTest(unittest.TestCase):
     def test_empty_repository_scores_zero(self):
@@ -768,3 +769,13 @@ There is no single correct answer. Judge your choices by whether they reduce the
 - Go deeper on project management: [Open source project management guide](Y1-open-source-project-management.md)
 - Review releases: [Tags and releases](25-tags-releases.md)
 - Harden the supply chain: [Supply chain security (SLSA/SBOM)](W13-supply-chain-security.md)
+
+---
+
+<!-- side-nav -->
+**Previous**: [Complete Guide to Managing Open Source Projects on GitHub](Y1-open-source-project-management.md) · [Back to main README](../README.md)
+
+---
+
+<!-- nav-extra -->
+**Next**: [Back to main README](../README.md)

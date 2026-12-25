@@ -1,5 +1,9 @@
 # GitHub Sponsors Introduction
 
+> **Layer**: Reference (lookup) · outside the 00–29 main line
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 ## What is GitHub Sponsors?
 
 GitHub Sponsors is a platform that allows developers to receive financial support directly through GitHub. It allows individuals and organizations to sponsor their favorite open source projects and developers.
@@ -132,3 +136,8 @@ Sponsor button will be displayed on repository page:
 - [GitHub Sponsors Official Documentation](https://docs.github.com/en/sponsors)
 - [Getting Support with GitHub Sponsors](https://docs.github.com/en/sponsors/getting-started-with-github-sponsors)
 - [Setting Up GitHub Sponsors](https://docs.github.com/en/sponsors/receiving-sponsorships-through-github-sponsors)
+
+---
+
+<!-- side-nav -->
+**Previous**: [GitHub Mobile Introduction](K-github-mobile.md) · **Next**: [Common Error Troubleshooting Guide](M-troubleshooting.md) · [Back to main README](../README.md)

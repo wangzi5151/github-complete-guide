@@ -1,5 +1,9 @@
 # GitHub Education Resources
 
+> **Layer**: Advanced branch (optional) · read after the related main-line chapter
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 ## GitHub Student Developer Pack
 
 ### What is Student Developer Pack?
@@ -266,3 +270,8 @@ GitHub trains student leaders to help them build tech communities on campus.
 - [GitHub Education](https://education.github.com)
 - [GitHub Learning Lab](https://lab.github.com)
 - [GitHub Skills](https://skills.github.com)
+
+---
+
+<!-- side-nav -->
+**Previous**: [GitHub Certification Exam Guide](W30-certification.md) · **Next**: [GitHub Copilot Complete Guide](X1-github-copilot-complete-guide.md) · [Back to main README](../README.md)

@@ -1,5 +1,9 @@
 # 双语 README 指南
 
+> **层次**：进阶支线（选读） · 读完主线相关章节再查
+>
+> **怎么读**：这一篇是查阅型内容，遇到问题按标题定位，不必从头读到尾。
+
 ## 1. 为什么需要双语 README
 
 ### 1.1 全球化背景下的文档需求
@@ -522,7 +526,6 @@ except ImportError:
     print("请安装 openai 库: pip install openai")
     sys.exit(1)
 
-
 SYSTEM_PROMPT = """你是一个专业的技术文档翻译者。请将以下英文技术文档翻译成简体中文。
 
 要求：
@@ -533,7 +536,6 @@ SYSTEM_PROMPT = """你是一个专业的技术文档翻译者。请将以下英�
 5. 保留所有链接和图片引用
 6. 保留所有 HTML 标签
 7. 不要添加任何额外的解释或注释"""
-
 
 def translate_text(client, text, source_lang="English", target_lang="Simplified Chinese"):
     """翻译文本"""
@@ -549,7 +551,6 @@ def translate_text(client, text, source_lang="English", target_lang="Simplified 
     )
 
     return response.choices[0].message.content
-
 
 def main():
     parser = argparse.ArgumentParser(description="翻译 Markdown 文档")
@@ -580,7 +581,6 @@ def main():
         f.write(translated)
 
     print(f"翻译完成: {args.output}")
-
 
 if __name__ == "__main__":
     main()
@@ -696,11 +696,9 @@ check_translation.py - 检查翻译质量
 import re
 import sys
 
-
 def count_pattern(text, pattern):
     """统计匹配模式的数量"""
     return len(re.findall(pattern, text, re.MULTILINE))
-
 
 def check_translation(original_file, translated_file):
     """检查翻译质量"""
@@ -743,7 +741,6 @@ def check_translation(original_file, translated_file):
 
     return issues
 
-
 def main():
     if len(sys.argv) < 3:
         print("用法: python check_translation.py <原文文件> <译文文件>")
@@ -765,7 +762,6 @@ def main():
     else:
         print("所有检查通过！翻译质量良好。")
         sys.exit(0)
-
 
 if __name__ == "__main__":
     main()
@@ -1472,7 +1468,7 @@ i18n/
 
 ---
 
-## 总结
+## 这一篇要记住的
 
 双语 README 是开源项目国际化的重要一步。通过本文介绍的方法和工具，你可以：
 
@@ -1928,7 +1924,6 @@ import os
 import re
 import pytest
 
-
 def get_readme_files():
     """获取所有 README 文件"""
     files = []
@@ -1937,17 +1932,14 @@ def get_readme_files():
             files.append(f)
     return files
 
-
 def count_pattern(content, pattern):
     """统计匹配模式的数量"""
     return len(re.findall(pattern, content, re.MULTILINE))
-
 
 def read_file(filepath):
     """读取文件内容"""
     with open(filepath, 'r', encoding='utf-8') as f:
         return f.read()
-
 
 class TestTranslationQuality:
     """翻译质量测试类"""
@@ -2001,7 +1993,6 @@ class TestTranslationQuality:
                     if header.strip() not in ['API', 'FAQ', 'CLI', 'SDK', 'CI/CD']:
                         pytest.warn(f"{filename}: 标题可能未翻译: {header}")
 
-
 if __name__ == '__main__':
     pytest.main([__file__, '-v'])
 ```
@@ -2025,7 +2016,6 @@ try:
 except ImportError:
     print("请安装 openai 库: pip install openai")
     exit(1)
-
 
 class AITranslator:
     """AI 翻译器"""
@@ -2085,7 +2075,6 @@ class AITranslator:
 
         return response.choices[0].message.content
 
-
 def main():
     """主函数"""
     import argparse
@@ -2109,14 +2098,13 @@ def main():
 
     print(f"翻译完成: {args.output}")
 
-
 if __name__ == "__main__":
     main()
 ```
 
 ---
 
-## 总结
+## 这一篇要记住的
 
 双语 README 是开源项目国际化的重要一步。通过本文介绍的方法和工具，你可以：
 
@@ -2225,7 +2213,6 @@ import os
 import re
 import sys
 
-
 def get_translation_files():
     """获取所有翻译文件"""
     files = []
@@ -2234,11 +2221,9 @@ def get_translation_files():
             files.append(f)
     return files
 
-
 def count_pattern(content, pattern):
     """统计匹配模式的数量"""
     return len(re.findall(pattern, content, re.MULTILINE))
-
 
 def check_single_translation(original, translated, filename):
     """检查单个翻译文件"""
@@ -2269,7 +2254,6 @@ def check_single_translation(original, translated, filename):
         issues.append(f"图片数量不一致: 原文 {orig_images}, 翻译 {trans_images}")
 
     return issues
-
 
 def main():
     """主函数"""
@@ -2313,11 +2297,10 @@ def main():
         print("部分翻译文件存在问题，请检查并修复。")
         sys.exit(1)
 
-
 if __name__ == "__main__":
     main()
 ```
 
 ---
-
-**上一篇：[GitHub 项目实战案例](V-practical-examples.md) | 下一篇：[GitHub 教育资源](W-education.md)**
+<!-- side-nav -->
+**上一篇**：[GitHub Rulesets 介绍](W5-github-rulesets.md) · **下一篇**：[GitHub Copilot 进阶功能](W7-copilot-advanced.md) · [返回主线目录](../README.md)

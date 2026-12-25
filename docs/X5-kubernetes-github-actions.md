@@ -1,5 +1,9 @@
 # Kubernetes + GitHub Actions 实战指南
 
+> **层次**：进阶支线（选读） · 读完主线相关章节再查
+>
+> **怎么读**：这一篇是查阅型内容，遇到问题按标题定位，不必从头读到尾。
+
 > 本教程面向中国开发者，系统讲解如何将 Kubernetes 与 GitHub Actions 深度集成，实现从代码提交到生产部署的全自动化流水线。
 
 ---
@@ -2128,7 +2132,7 @@ my-k8s-app/
 
 ---
 
-## 总结
+## 这一篇要记住的
 
 本教程详细介绍了 Kubernetes 与 GitHub Actions 集成的完整方案，从基础概念到高级实践，涵盖了：
 
@@ -2143,3 +2147,8 @@ my-k8s-app/
 - **国内实践**：镜像加速、网络优化、合规要求
 
 通过这些实践，中国开发者可以构建高效、安全、可靠的云原生 CI/CD 流水线。
+
+---
+
+<!-- side-nav -->
+**上一篇**：[后端开发者的 GitHub CI/CD 指南](X4-backend-cicd-github.md) · **下一篇**：[Terraform IaC + GitHub 实践指南](X6-terraform-iac-github.md) · [返回主线目录](../README.md)

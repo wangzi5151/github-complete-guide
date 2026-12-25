@@ -1,5 +1,9 @@
 # Common Commands Quick Reference
 
+> **Layer**: Reference (lookup) · outside the 00–29 main line
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 ## Configuration
 
 ```bash
@@ -128,3 +132,13 @@ gh pr list                        # List PRs
 gh pr merge <number>              # Merge PR
 gh release create <tag>           # Create Release
 ```
+
+---
+
+<!-- side-nav -->
+**Next**: [Git Alias Configuration](B-git-aliases.md) · [Back to main README](../README.md)
+
+---
+
+<!-- nav-extra -->
+**Previous**: [Chapter 29: APIs and Webhooks](29-api-webhooks.md)

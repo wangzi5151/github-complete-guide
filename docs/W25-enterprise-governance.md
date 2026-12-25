@@ -1,5 +1,9 @@
 # GitHub 企业治理
 
+> **层次**：进阶支线（选读） · 读完主线相关章节再查
+>
+> **怎么读**：这一篇是查阅型内容，遇到问题按标题定位，不必从头读到尾。
+
 ## 治理框架
 
 ### 治理层次
@@ -334,5 +338,5 @@ jobs:
 - [GitHub 审计日志](https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization)
 
 ---
-
-**上一篇：[GitHub Enterprise 企业版](W16-github-enterprise.md) | 下一篇：[GitHub 团队协作规范](W26-team-collaboration.md)**
+<!-- side-nav -->
+**上一篇**：[GitHub Copilot 企业培训指南](W24-copilot-training.md) · **下一篇**：[GitHub 团队协作规范](W26-team-collaboration.md) · [返回主线目录](../README.md)

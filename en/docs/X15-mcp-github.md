@@ -1,5 +1,9 @@
 # GitHub MCP: Let AI Operate Your Repositories
 
+> **Layer**: Advanced branch (optional) · read after the related main-line chapter
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 > MCP (Model Context Protocol) lets AI assistants connect to external tools and data. GitHub's official MCP Server turns natural language into real repository operations — issues, PRs, Actions and more.
 
 ## What is MCP?
@@ -141,3 +145,8 @@ A: No for remote mode; local mode also supports running a compiled binary direct
 - [Model Context Protocol](https://modelcontextprotocol.io)
 - [Copilot Workspace and AI Agents →](X14-github-copilot-workspace-agents.md)
 - [GitHub Models →](W11-github-models.md)
+
+---
+
+<!-- side-nav -->
+**Previous**: [GitHub Copilot Workspace and AI Agent Development](X14-github-copilot-workspace-agents.md) · **Next**: [GitHub Copilot Code Review Guide](X16-copilot-code-review.md) · [Back to main README](../README.md)

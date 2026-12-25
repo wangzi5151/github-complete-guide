@@ -1,6 +1,10 @@
 # GitHub Domestic Acceleration Guide
 
-> This chapter will explain in detail various acceleration methods for domestic developers to access GitHub, including modifying Hosts file, using acceleration proxy, configuring Git proxy, using domestic mirrors, SSH connection optimization, etc.
+> **Layer**: Reference (lookup) · outside the 00–29 main line
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
+> A collection of ways to reach GitHub from mainland China; pick by network situation, no need to do all.
 
 ---
 
@@ -386,3 +390,8 @@ git config --global url."git@github.com:".insteadOf "https://github.com/"
 ## Related Resources
 
 - [GitHub Official Documentation](https://docs.github.com)
+
+---
+
+<!-- side-nav -->
+**Previous**: [GitHub Domestic Direct Access Complete Guide](Q2-china-direct-access.md) · **Next**: [Domestic Git Hosting Platforms](R-china-platforms.md) · [Back to main README](../README.md)

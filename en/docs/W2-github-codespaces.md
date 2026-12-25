@@ -1,5 +1,9 @@
 # GitHub Codespaces Complete Guide
 
+> **Layer**: Advanced branch (optional) · read after the related main-line chapter
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 ## 1. GitHub Codespaces Overview and Pricing
 
 ### 1.1 What is GitHub Codespaces
@@ -1670,7 +1674,7 @@ Here are some devcontainer.json templates for common project types:
 
 ---
 
-## Summary
+## What to remember
 
 GitHub Codespaces is a powerful cloud development tool that completely solves pain points of environment configuration by codifying development environments, dramatically improving team collaboration efficiency. For Chinese developers, while there are certain network latency issues, reasonable configuration and optimization strategies allow you to fully leverage its advantages.
 
@@ -1700,3 +1704,8 @@ Through continuous practice and exploration, you'll be able to fully leverage Co
 ---
 
 **Previous: [GitHub Packages Introduction](J-github-packages.md) | Next: [GitHub Mobile Introduction](K-github-mobile.md)**
+
+---
+
+<!-- side-nav -->
+**Next**: [Complete Guide to Issue and PR Templates](W3-issue-pr-templates.md) · [Back to main README](../README.md)

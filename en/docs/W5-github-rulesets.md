@@ -1,5 +1,9 @@
 # GitHub Rulesets Introduction
 
+> **Layer**: Advanced branch (optional) · read after the related main-line chapter
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 ## What are Rulesets?
 
 GitHub Rulesets is the next-generation alternative to branch protection rules. It provides more flexible ways to control push, merge, and delete operations for branches and tags.
@@ -201,3 +205,8 @@ A: Yes, Rulesets will immediately apply to existing branches that meet the condi
 ---
 
 **Previous: [GitHub Projects Project Management](21-github-projects.md) | Next: [Fork and Open Source Contribution](22-fork-contribute.md)**
+
+---
+
+<!-- side-nav -->
+**Previous**: [Git Submodules Complete Guide](W4-git-submodules.md) · **Next**: [Bilingual README Guide](W6-bilingual-readme.md) · [Back to main README](../README.md)

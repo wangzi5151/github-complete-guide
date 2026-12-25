@@ -1,5 +1,9 @@
 # GitHub Enterprise Governance
 
+> **Layer**: Advanced branch (optional) · read after the related main-line chapter
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 ## Governance Framework
 
 ### Governance Levels
@@ -332,3 +336,8 @@ jobs:
 - [GitHub Organization Management](https://docs.github.com/en/organizations)
 - [GitHub Security Best Practices](https://docs.github.com/en/code-security)
 - [GitHub Audit Logs](https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization)
+
+---
+
+<!-- side-nav -->
+**Previous**: [GitHub Copilot Enterprise Training Guide](W24-copilot-training.md) · **Next**: [GitHub Team Collaboration Standards](W26-team-collaboration.md) · [Back to main README](../README.md)

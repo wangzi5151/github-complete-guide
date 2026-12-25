@@ -1,5 +1,9 @@
 # GitHub Domestic Direct Access Complete Guide
 
+> **Layer**: Reference (lookup) · outside the 00–29 main line
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 ## Solution Overview
 
 | Solution | Difficulty | Stability | Applicable Scenario |
@@ -339,3 +343,8 @@ go env -w GOPROXY=https://goproxy.cn,direct
 - [Taobao NPM Mirror](https://npmmirror.com/)
 - [Alibaba Cloud pip Mirror](https://mirrors.aliyun.com/pypi/simple/)
 - [DaoCloud Docker Mirror](https://docker.m.daocloud.io)
+
+---
+
+<!-- side-nav -->
+**Previous**: [GitHub API Usage Guide](P-github-api.md) · **Next**: [GitHub Domestic Acceleration Guide](Q-china-acceleration.md) · [Back to main README](../README.md)

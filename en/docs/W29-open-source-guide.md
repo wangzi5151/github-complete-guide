@@ -1,5 +1,9 @@
 # GitHub Open Source Guide
 
+> **Layer**: Advanced branch (optional) · read after the related main-line chapter
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 ## Why Participate in Open Source?
 
 | Benefit | Description |
@@ -197,3 +201,8 @@ A:
 - [Open Source Guide](https://opensource.guide/)
 - [GitHub Open Source Guide](https://docs.github.com/en/get-started/exploring-projects-on-github)
 - [First Contributions](https://firstcontributions.github.io/)
+
+---
+
+<!-- side-nav -->
+**Previous**: [GitHub Performance Optimization](W28-performance.md) · **Next**: [GitHub Certification Exam Guide](W30-certification.md) · [Back to main README](../README.md)

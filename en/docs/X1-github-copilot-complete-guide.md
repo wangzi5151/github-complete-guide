@@ -1,5 +1,9 @@
 # GitHub Copilot Complete Guide
 
+> **Layer**: Advanced branch (optional) · read after the related main-line chapter
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 > This guide is aimed at developers in China, providing a comprehensive introduction to the GitHub Copilot product line, including usage methods, best practices, and advanced tips.
 
 ---
@@ -1305,7 +1309,7 @@ Reasons to choose Tabnine:
 
 ---
 
-## Summary
+## What to remember
 
 GitHub Copilot has become the leader in the AI programming assistant space, providing comprehensive AI assistance from code completion to complete development workflows. Whether you are an individual developer or an enterprise team, Copilot can significantly improve your development efficiency.
 
@@ -1329,3 +1333,8 @@ GitHub Copilot has become the leader in the AI programming assistant space, prov
 > **Document version:** v1.0  
 > **Last updated:** 2025  
 > **Author:** GitHub Chinese Developer Community
+
+---
+
+<!-- side-nav -->
+**Previous**: [GitHub Education Resources](W-education.md) · **Next**: [Machine Learning Workflow on GitHub](X2-ml-workflow-github.md) · [Back to main README](../README.md)

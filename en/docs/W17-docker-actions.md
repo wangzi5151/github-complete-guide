@@ -1,5 +1,9 @@
 # Docker + GitHub Actions Containerization Workflow
 
+> **Layer**: Advanced branch (optional) · read after the related main-line chapter
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 ## Basic Docker Build
 
 ```yaml
@@ -251,3 +255,8 @@ coverage
 - [Docker Official Documentation](https://docs.docker.com/)
 - [GitHub Actions Docker Documentation](https://docs.github.com/en/actions/use-cases-and-examples/publishing-packages/publishing-docker-images)
 - [Trivy Documentation](https://trivy.dev/)
+
+---
+
+<!-- side-nav -->
+**Previous**: [GitHub Enterprise Features](W16-github-enterprise.md) · **Next**: [GitHub Code Search Advanced Search](W18-code-search.md) · [Back to main README](../README.md)

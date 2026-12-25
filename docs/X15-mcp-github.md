@@ -1,5 +1,9 @@
 # GitHub MCP：让 AI 直接操作你的仓库
 
+> **层次**：进阶支线（选读） · 读完主线相关章节再查
+>
+> **怎么读**：这一篇是查阅型内容，遇到问题按标题定位，不必从头读到尾。
+
 > MCP（Model Context Protocol）是 2024 年底兴起、2025 年全面爆发的开放协议，让 AI 助手能"接入"外部工具和数据。GitHub 官方 MCP Server 让你用自然语言管理 Issue、PR、Actions——本篇从零讲清楚。
 
 ## 什么是 MCP？
@@ -153,3 +157,8 @@ A: 远程服务器走 `api.githubcopilot.com`，需要能访问 GitHub 的网络
 - [Model Context Protocol 官网](https://modelcontextprotocol.io)
 - [Copilot Workspace 与 AI Agent →](X14-github-copilot-workspace-agents.md)
 - [GitHub Models AI/ML →](W11-github-models.md)
+
+---
+
+<!-- side-nav -->
+**上一篇**：[GitHub Copilot Workspace 与 AI Agent 开发](X14-github-copilot-workspace-agents.md) · **下一篇**：[GitHub Copilot 代码审查指南](X16-copilot-code-review.md) · [返回主线目录](../README.md)

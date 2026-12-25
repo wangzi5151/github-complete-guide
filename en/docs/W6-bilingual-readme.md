@@ -1,5 +1,9 @@
 # Bilingual README Guide
 
+> **Layer**: Advanced branch (optional) · read after the related main-line chapter
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 ## 1. Why You Need a Bilingual README
 
 ### 1.1 Documentation Needs in the Age of Globalization
@@ -522,7 +526,6 @@ except ImportError:
     print("请安装 openai 库: pip install openai")
     sys.exit(1)
 
-
 SYSTEM_PROMPT = """你是一个专业的技术文档翻译者。请将以下英文技术文档翻译成简体中文。
 
 要求：
@@ -533,7 +536,6 @@ SYSTEM_PROMPT = """你是一个专业的技术文档翻译者。请将以下英�
 5. 保留所有链接和图片引用
 6. 保留所有 HTML 标签
 7. 不要添加任何额外的解释或注释"""
-
 
 def translate_text(client, text, source_lang="English", target_lang="Simplified Chinese"):
     """翻译文本"""
@@ -549,7 +551,6 @@ def translate_text(client, text, source_lang="English", target_lang="Simplified 
     )
 
     return response.choices[0].message.content
-
 
 def main():
     parser = argparse.ArgumentParser(description="翻译 Markdown 文档")
@@ -580,7 +581,6 @@ def main():
         f.write(translated)
 
     print(f"翻译完成: {args.output}")
-
 
 if __name__ == "__main__":
     main()
@@ -696,11 +696,9 @@ check_translation.py - 检查翻译质量
 import re
 import sys
 
-
 def count_pattern(text, pattern):
     """统计匹配模式的数量"""
     return len(re.findall(pattern, text, re.MULTILINE))
-
 
 def check_translation(original_file, translated_file):
     """检查翻译质量"""
@@ -743,7 +741,6 @@ def check_translation(original_file, translated_file):
 
     return issues
 
-
 def main():
     if len(sys.argv) < 3:
         print("用法: python check_translation.py <原文文件> <译文文件>")
@@ -765,7 +762,6 @@ def main():
     else:
         print("所有检查通过！翻译质量良好。")
         sys.exit(0)
-
 
 if __name__ == "__main__":
     main()
@@ -1472,7 +1468,7 @@ i18n/
 
 ---
 
-## Summary
+## What to remember
 
 A bilingual README is an important step in the internationalization of open-source projects. Through the methods and tools introduced in this article, you can:
 
@@ -1928,7 +1924,6 @@ import os
 import re
 import pytest
 
-
 def get_readme_files():
     """获取所有 README 文件"""
     files = []
@@ -1937,17 +1932,14 @@ def get_readme_files():
             files.append(f)
     return files
 
-
 def count_pattern(content, pattern):
     """统计匹配模式的数量"""
     return len(re.findall(pattern, content, re.MULTILINE))
-
 
 def read_file(filepath):
     """读取文件内容"""
     with open(filepath, 'r', encoding='utf-8') as f:
         return f.read()
-
 
 class TestTranslationQuality:
     """翻译质量测试类"""
@@ -2001,7 +1993,6 @@ class TestTranslationQuality:
                     if header.strip() not in ['API', 'FAQ', 'CLI', 'SDK', 'CI/CD']:
                         pytest.warn(f"{filename}: 标题可能未翻译: {header}")
 
-
 if __name__ == '__main__':
     pytest.main([__file__, '-v'])
 ```
@@ -2025,7 +2016,6 @@ try:
 except ImportError:
     print("请安装 openai 库: pip install openai")
     exit(1)
-
 
 class AITranslator:
     """AI 翻译器"""
@@ -2085,7 +2075,6 @@ class AITranslator:
 
         return response.choices[0].message.content
 
-
 def main():
     """主函数"""
     import argparse
@@ -2109,14 +2098,13 @@ def main():
 
     print(f"翻译完成: {args.output}")
 
-
 if __name__ == "__main__":
     main()
 ```
 
 ---
 
-## Summary
+## What to remember
 
 A bilingual README is an important step in the internationalization of open-source projects. Through the methods and tools introduced in this article, you can:
 
@@ -2225,7 +2213,6 @@ import os
 import re
 import sys
 
-
 def get_translation_files():
     """获取所有翻译文件"""
     files = []
@@ -2234,11 +2221,9 @@ def get_translation_files():
             files.append(f)
     return files
 
-
 def count_pattern(content, pattern):
     """统计匹配模式的数量"""
     return len(re.findall(pattern, content, re.MULTILINE))
-
 
 def check_single_translation(original, translated, filename):
     """检查单个翻译文件"""
@@ -2269,7 +2254,6 @@ def check_single_translation(original, translated, filename):
         issues.append(f"图片数量不一致: 原文 {orig_images}, 翻译 {trans_images}")
 
     return issues
-
 
 def main():
     """主函数"""
@@ -2313,7 +2297,6 @@ def main():
         print("部分翻译文件存在问题，请检查并修复。")
         sys.exit(1)
 
-
 if __name__ == "__main__":
     main()
 ```
@@ -2321,3 +2304,8 @@ if __name__ == "__main__":
 ---
 
 **Previous: [GitHub Practical Project Examples](V-practical-examples.md) | Next: [GitHub Educational Resources](W-education.md)**
+
+---
+
+<!-- side-nav -->
+**Previous**: [GitHub Rulesets Introduction](W5-github-rulesets.md) · **Next**: [GitHub Copilot Advanced Features](W7-copilot-advanced.md) · [Back to main README](../README.md)

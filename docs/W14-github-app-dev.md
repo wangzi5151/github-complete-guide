@@ -1,5 +1,9 @@
 # GitHub App 开发指南
 
+> **层次**：进阶支线（选读） · 读完主线相关章节再查
+>
+> **怎么读**：这一篇是查阅型内容，遇到问题按标题定位，不必从头读到尾。
+
 ## 什么是 GitHub App？
 
 GitHub App 是与 GitHub API 集成的应用程序，可以访问 GitHub 的各种功能。
@@ -295,5 +299,5 @@ CMD ["node", "index.js"]
 - [Probot 文档](https://probot.github.io/)
 
 ---
-
-**上一篇：[供应链安全](W13-supply-chain-security.md) | 下一篇：[DevOps 实战](W15-devops.md)**
+<!-- side-nav -->
+**上一篇**：[供应链安全](W13-supply-chain-security.md) · **下一篇**：[DevOps 实战](W15-devops.md) · [返回主线目录](../README.md)

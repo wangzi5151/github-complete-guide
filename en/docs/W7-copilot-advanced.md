@@ -1,5 +1,9 @@
 # GitHub Copilot Advanced Features
 
+> **Layer**: Advanced branch (optional) · read after the related main-line chapter
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 ## Copilot Feature Matrix
 
 | Feature | Free | Pro | Business | Enterprise |
@@ -208,3 +212,8 @@ A: It supports almost all major programming languages, with the best support for
 ---
 
 **Previous: [GitHub Marketplace](N-marketplace.md) | Next: [GitHub Copilot Extensions Development](W8-copilot-extensions-dev.md)**
+
+---
+
+<!-- side-nav -->
+**Previous**: [Bilingual README Guide](W6-bilingual-readme.md) · **Next**: [GitHub Copilot Extensions Development](W8-copilot-extensions-dev.md) · [Back to main README](../README.md)

@@ -1,5 +1,9 @@
 # GitHub Mobile Introduction
 
+> **Layer**: Reference (lookup) · outside the 00–29 main line
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 ## What is GitHub Mobile?
 
 GitHub Mobile is GitHub's official mobile application, allowing you to manage code, review PRs, handle Issues and more on your phone.
@@ -173,3 +177,8 @@ Supports TOTP and hardware keys.
 
 - [GitHub Mobile Official Documentation](https://docs.github.com/en/mobile)
 - [GitHub Mobile Getting Started](https://docs.github.com/en/mobile/getting-started-with-github-mobile)
+
+---
+
+<!-- side-nav -->
+**Previous**: [GitHub Packages Introduction](J-github-packages.md) · **Next**: [GitHub Sponsors Introduction](L-github-sponsors.md) · [Back to main README](../README.md)

@@ -1,5 +1,9 @@
 # Database CI/CD Workflow
 
+> **Layer**: Advanced branch (optional) · read after the related main-line chapter
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 ## Database Migration Management
 
 ### Using Prisma
@@ -247,3 +251,8 @@ jobs:
 - [Prisma Documentation](https://www.prisma.io/docs)
 - [Flyway Documentation](https://flywaydb.org/documentation)
 - [Liquibase Documentation](https://www.liquibase.org/documentation)
+
+---
+
+<!-- side-nav -->
+**Previous**: [GitHub Code Search Advanced Search](W18-code-search.md) · **Next**: [Feature Flags](W20-feature-flags.md) · [Back to main README](../README.md)

@@ -1,5 +1,9 @@
 # GitHub Discussions 介绍
 
+> **层次**：工具参考（查阅） · 不属于 00–29 主线，按需查阅
+>
+> **怎么读**：这一篇是查阅型内容，遇到问题按标题定位，不必从头读到尾。
+
 ## 什么是 GitHub Discussions？
 
 GitHub Discussions 是一个面向社区的问答和讨论平台，类似于论坛。它允许团队、社区和用户围绕项目进行讨论。
@@ -144,3 +148,8 @@ GitHub Discussions 是一个面向社区的问答和讨论平台，类似于论�
 
 - [GitHub Discussions 官方文档](https://docs.github.com/en/discussions)
 - [使用讨论进行社区管理](https://docs.github.com/en/discussions/collaborating-with-your-community-using-discussions)
+
+---
+
+<!-- side-nav -->
+**上一篇**：[GitHub Copilot 介绍](H-github-copilot.md) · **下一篇**：[GitHub Packages 介绍](J-github-packages.md) · [返回主线目录](../README.md)

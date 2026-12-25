@@ -1,5 +1,9 @@
 # GitHub Performance Optimization
 
+> **Layer**: Advanced branch (optional) · read after the related main-line chapter
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 ## Repository Optimization
 
 ### Clean History
@@ -312,3 +316,8 @@ jobs:
 - [Git Performance Optimization](https://git-scm.com/book/en/v2/Git-Tools-Maintenance-and-Data-Recovery)
 - [GitHub Actions Performance](https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions)
 - [GitHub API Best Practices](https://docs.github.com/en/rest/overview/resources-in-the-rest-api#rate-limiting)
+
+---
+
+<!-- side-nav -->
+**Previous**: [GitHub Project Management](W27-project-management.md) · **Next**: [GitHub Open Source Guide](W29-open-source-guide.md) · [Back to main README](../README.md)

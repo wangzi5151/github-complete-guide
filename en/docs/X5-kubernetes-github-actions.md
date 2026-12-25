@@ -1,5 +1,9 @@
 # Kubernetes + GitHub Actions Practical Guide
 
+> **Layer**: Advanced branch (optional) · read after the related main-line chapter
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 > This tutorial is aimed at Chinese developers, systematically explaining how to deeply integrate Kubernetes with GitHub Actions to achieve a fully automated pipeline from code commit to production deployment.
 
 ---
@@ -2128,7 +2132,7 @@ my-k8s-app/
 
 ---
 
-## Summary
+## What to remember
 
 This tutorial provides a detailed introduction to the complete solution for integrating Kubernetes with GitHub Actions, from basic concepts to advanced practices, covering:
 
@@ -2143,3 +2147,8 @@ This tutorial provides a detailed introduction to the complete solution for inte
 - **Domestic Practices**: Image acceleration, network optimization, compliance requirements
 
 Through these practices, Chinese developers can build efficient, secure, and reliable cloud-native CI/CD pipelines.
+
+---
+
+<!-- side-nav -->
+**Previous**: [GitHub CI/CD Guide for Backend Developers](X4-backend-cicd-github.md) · **Next**: [Terraform IaC + GitHub Practical Guide](X6-terraform-iac-github.md) · [Back to main README](../README.md)

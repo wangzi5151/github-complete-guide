@@ -1,5 +1,9 @@
 # Complete Guide to Issue and PR Templates
 
+> **Layer**: Advanced branch (optional) · read after the related main-line chapter
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 ## 1. Purpose and Value of Issue Templates
 
 ### 1.1 Why Issue Templates Are Needed
@@ -1246,7 +1250,7 @@ Reuse template fragments using the `includes` keyword:
 
 ---
 
-## Summary
+## What to remember
 
 Issue and PR templates are one of the essential infrastructure components for project management. Through well-designed templates, you can:
 
@@ -1895,3 +1899,8 @@ jobs:
 ---
 
 **Previous: [README & Documentation](15-readme-docs.md) | Next: [Issue Tracking](16-issues.md)**
+
+---
+
+<!-- side-nav -->
+**Previous**: [GitHub Codespaces Complete Guide](W2-github-codespaces.md) · **Next**: [Git Submodules Complete Guide](W4-git-submodules.md) · [Back to main README](../README.md)

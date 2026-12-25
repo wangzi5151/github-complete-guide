@@ -1,5 +1,9 @@
 # Git Visualization Tools Introduction
 
+> **Layer**: Reference (lookup) · outside the 00–29 main line
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 ## Why Use Visualization Tools?
 
 - View code history more intuitively
@@ -203,3 +207,8 @@ gitui
 - [GitKraken](https://www.gitkraken.com)
 - [TortoiseGit](https://tortoisegit.org)
 - [tig](https://github.com/jonas/tig)
+
+---
+
+<!-- side-nav -->
+**Previous**: [Chinese Git/GitHub Terminology Reference](T-chinese-glossary.md) · **Next**: [GitHub Project Practical Examples](V-practical-examples.md) · [Back to main README](../README.md)

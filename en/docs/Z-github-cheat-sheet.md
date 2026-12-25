@@ -1,5 +1,9 @@
 # GitHub Cheat Sheet
 
+> **Layer**: Reference (lookup) · outside the 00–29 main line
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 > This chapter provides a quick reference for common GitHub commands and operations.
 
 ---
@@ -794,3 +798,13 @@ Closes #123
 ---
 
 **Previous: [Appendix F: GitHub Shortcuts Guide](F-shortcuts.md) | Next: [Appendix B: Git Alias Configuration](B-git-aliases.md)**
+
+---
+
+<!-- side-nav -->
+**Previous**: [GitHub Project Practical Examples](V-practical-examples.md) · [Back to main README](../README.md)
+
+---
+
+<!-- nav-extra -->
+**Next**: [Back to main README](../README.md)

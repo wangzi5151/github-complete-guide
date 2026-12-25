@@ -1,5 +1,9 @@
 # GitHub REST/GraphQL API in Practice
 
+> **Layer**: Advanced branch (optional) · read after the related main-line chapter
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 ## REST API Advanced Usage
 
 ### Pagination Handling
@@ -287,3 +291,8 @@ jobs:
 ---
 
 **Previous: [Feature Flags](W20-feature-flags.md) | Next: [Open Source Project Commercialization](W22-open-source-business.md)**
+
+---
+
+<!-- side-nav -->
+**Previous**: [Feature Flags](W20-feature-flags.md) · **Next**: [Open Source Project Commercialization](W22-open-source-business.md) · [Back to main README](../README.md)

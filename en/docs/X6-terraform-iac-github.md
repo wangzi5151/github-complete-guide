@@ -1,5 +1,9 @@
 # Terraform IaC + GitHub Practical Guide
 
+> **Layer**: Advanced branch (optional) · read after the related main-line chapter
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 > This tutorial is designed for Chinese developers, systematically explaining how to use Terraform to implement Infrastructure as Code (IaC), and deeply integrate with GitHub Actions to achieve automated infrastructure management.
 
 ---
@@ -2413,7 +2417,7 @@ Thumbs.db
 
 ---
 
-## Summary
+## What to remember
 
 This tutorial provides a detailed guide to Terraform IaC integration with GitHub, covering:
 
@@ -2432,3 +2436,8 @@ This tutorial provides a detailed guide to Terraform IaC integration with GitHub
 - **Best Practices**: Code organization, naming conventions, security, cost optimization
 
 With these practices, Chinese developers can build efficient, secure, and maintainable Infrastructure as Code systems.
+
+---
+
+<!-- side-nav -->
+**Previous**: [Kubernetes + GitHub Actions Practical Guide](X5-kubernetes-github-actions.md) · **Next**: [Complete Open Source License Guide](X7-open-source-licenses-guide.md) · [Back to main README](../README.md)

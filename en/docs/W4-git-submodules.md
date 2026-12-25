@@ -1,5 +1,9 @@
 # Git Submodules Complete Guide
 
+> **Layer**: Advanced branch (optional) · read after the related main-line chapter
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 ## 1. Submodules Concepts and Use Cases
 
 ### 1.1 What is a Git Submodule
@@ -923,7 +927,7 @@ git commit -m "refactor: migrate ui-components to monorepo"
 
 ---
 
-## Summary
+## What to remember
 
 Git Submodule is a powerful but complex tool suitable for scenarios requiring precise management of external dependency versions. Here are the key points for using Submodule:
 
@@ -1586,3 +1590,8 @@ Remember, there is no best solution, only the most suitable one. Understanding t
 ---
 
 **Previous: [GitHub CLI Command Line Tools](26-github-cli.md) | Next: [Security and Permissions Management](28-security-permissions.md)**
+
+---
+
+<!-- side-nav -->
+**Previous**: [Complete Guide to Issue and PR Templates](W3-issue-pr-templates.md) · **Next**: [GitHub Rulesets Introduction](W5-github-rulesets.md) · [Back to main README](../README.md)

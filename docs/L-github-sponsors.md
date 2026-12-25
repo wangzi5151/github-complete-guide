@@ -1,5 +1,9 @@
 # GitHub Sponsors 介绍
 
+> **层次**：工具参考（查阅） · 不属于 00–29 主线，按需查阅
+>
+> **怎么读**：这一篇是查阅型内容，遇到问题按标题定位，不必从头读到尾。
+
 ## 什么是 GitHub Sponsors？
 
 GitHub Sponsors 是一个让开发者通过 GitHub 直接获得经济支持的平台。它允许个人和组织赞助他们喜欢的开源项目和开发者。
@@ -134,3 +138,8 @@ custom: # 自定义链接
 - [GitHub Sponsors 官方文档](https://docs.github.com/en/sponsors)
 - [使用 GitHub Sponsors 获得支持](https://docs.github.com/en/sponsors/getting-started-with-github-sponsors)
 - [设置 GitHub Sponsors](https://docs.github.com/en/sponsors/receiving-sponsorships-through-github-sponsors)
+
+---
+
+<!-- side-nav -->
+**上一篇**：[GitHub Mobile 介绍](K-github-mobile.md) · **下一篇**：[常见错误排查指南](M-troubleshooting.md) · [返回主线目录](../README.md)

@@ -1,5 +1,9 @@
 # GitHub Actions Advanced Usage
 
+> **Layer**: Advanced branch (optional) · read after the related main-line chapter
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 ## Reusable Workflows
 
 ### Creating Reusable Workflows
@@ -319,3 +323,8 @@ steps:
 ---
 
 **Previous: [GitHub Actions Automation](19-github-actions.md) | Next: [GitHub Advanced Security](W10-advanced-security.md)**
+
+---
+
+<!-- side-nav -->
+**Previous**: [GitHub Copilot Extensions Development](W8-copilot-extensions-dev.md) · **Next**: [GitHub Advanced Security](W10-advanced-security.md) · [Back to main README](../README.md)

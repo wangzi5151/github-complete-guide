@@ -1,5 +1,9 @@
 # GitHub Advanced Security
 
+> **层次**：进阶支线（选读） · 读完主线相关章节再查
+>
+> **怎么读**：这一篇是查阅型内容，遇到问题按标题定位，不必从头读到尾。
+
 ## 功能概览
 
 | 功能 | Free | Team | Enterprise |
@@ -320,5 +324,5 @@ jobs:
 - [SLSA 文档](https://slsa.dev/)
 
 ---
-
-**上一篇：[安全与权限管理](28-security-permissions.md) | 下一篇：[GitHub Models AI/ML](W11-github-models.md)**
+<!-- side-nav -->
+**上一篇**：[GitHub Actions 高级用法](W9-actions-advanced.md) · **下一篇**：[GitHub Models AI/ML 平台](W11-github-models.md) · [返回主线目录](../README.md)

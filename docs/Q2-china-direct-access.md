@@ -1,5 +1,9 @@
 # GitHub 国内直连完全指南
 
+> **层次**：工具参考（查阅） · 不属于 00–29 主线，按需查阅
+>
+> **怎么读**：这一篇是查阅型内容，遇到问题按标题定位，不必从头读到尾。
+
 ## 方案总览
 
 | 方案 | 难度 | 稳定性 | 适用场景 |
@@ -341,5 +345,5 @@ go env -w GOPROXY=https://goproxy.cn,direct
 - [DaoCloud Docker 镜像](https://docker.m.daocloud.io)
 
 ---
-
-**上一篇：[GitHub 国内加速指南](Q-china-acceleration.md) | 下一篇：[国内 Git 托管平台](R-china-platforms.md)**
+<!-- side-nav -->
+**上一篇**：[GitHub API 使用指南](P-github-api.md) · **下一篇**：[GitHub 国内加速指南](Q-china-acceleration.md) · [返回主线目录](../README.md)

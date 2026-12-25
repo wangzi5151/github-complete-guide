@@ -1,5 +1,9 @@
 # Complete Open Source License Guide
 
+> **Layer**: Advanced branch (optional) · read after the related main-line chapter
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 > **Target Audience**: Chinese developers, open source project maintainers, enterprise legal and technical managers
 > **Estimated Reading Time**: 45 minutes
 > **Prerequisites**: Basic Git and GitHub experience
@@ -1490,3 +1494,8 @@ cargo license
 **Last Updated**: December 2024
 
 **Disclaimer**: This document is for learning reference only and does not constitute legal advice. When making important open source license decisions, please consult professional legal counsel.
+
+---
+
+<!-- side-nav -->
+**Previous**: [Terraform IaC + GitHub Practical Guide](X6-terraform-iac-github.md) · **Next**: [GitHub Technical Writing Guide](X8-technical-writing-github.md) · [Back to main README](../README.md)

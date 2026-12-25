@@ -1,5 +1,9 @@
 # GitHub Technical Writing Guide
 
+> **Layer**: Advanced branch (optional) · read after the related main-line chapter
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 > **Target Audience**: Chinese developers, technical documentation engineers, open source project maintainers
 > **Estimated Reading Time**: 50 minutes
 > **Prerequisites**: Basic Git/GitHub usage, Markdown basics
@@ -2124,7 +2128,7 @@ List what readers need to know
 ## Main Content
 Step-by-step explanation with code examples
 
-## Summary
+## What to remember
 Review key points, provide next steps
 
 ## References
@@ -2676,7 +2680,7 @@ Before publishing documentation, use the following checklist:
 
 ## 15. Technical Documentation Project in Practice
 
-Technical documentation is not just an accessory to code; it is the bridge between developers and users. An excellent technical documentation project requires systematic planning, continuous maintenance, and constant optimization. This chapter will walk you through building a complete technical documentation system from scratch using practical examples.
+Technical documentation is not an accessory to code; it is where developers and users meet. This chapter walks through building a documentation system from scratch with concrete examples.
 
 ### 15.1 Creating Project Documentation from Scratch
 
@@ -3288,3 +3292,8 @@ If you have any questions, please ask and discuss in GitHub Discussions.
 **Last Updated**: December 2024
 
 **License**: This document is published under the [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license.
+
+---
+
+<!-- side-nav -->
+**Previous**: [Complete Open Source License Guide](X7-open-source-licenses-guide.md) · **Next**: [GitHub Guide for Mobile Developers](X9-mobile-app-github.md) · [Back to main README](../README.md)

@@ -1,5 +1,9 @@
 # Chinese Git/GitHub Terminology Reference
 
+> **Layer**: Reference (lookup) · outside the 00–29 main line
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 ## Basic Concepts
 
 | English | Chinese | Description |
@@ -164,3 +168,8 @@
 | perf | 性能 | Performance |
 | ci | CI | Continuous Integration |
 | build | 构建 | Build |
+
+---
+
+<!-- side-nav -->
+**Previous**: [Chinese Developer FAQ](S-china-faq.md) · **Next**: [Git Visualization Tools Introduction](U-git-clients.md) · [Back to main README](../README.md)

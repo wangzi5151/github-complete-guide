@@ -1,6 +1,10 @@
 # Git Internals Deep Dive
 
-> This chapter will explore Git's internal working mechanisms in depth, from the object database to transport protocols, from index format to security mechanisms, helping you truly understand Git's underlying principles.
+> **Layer**: Advanced branch (optional) · read after the related main-line chapter
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
+> Git's object database, transport protocol, index format, and security model, for readers who want the internals.
 
 ---
 
@@ -2855,7 +2859,7 @@ The following community resources can help us solve Git-related problems:
 
 ---
 
-## Summary
+## What to remember
 
 This chapter explored Git's internal mechanisms in depth, including:
 
@@ -2879,3 +2883,8 @@ Mastering these internal mechanisms will help you use Git better, solve complex 
 ---
 
 > **Next Chapter**: [Git Performance Optimization Complete Guide](./X12-git-performance-optimization.md)
+
+---
+
+<!-- side-nav -->
+**Previous**: [GitHub Management for Microservices Architecture](X10-microservices-github.md) · **Next**: [Git Performance Optimization Complete Guide](X12-git-performance-optimization.md) · [Back to main README](../README.md)

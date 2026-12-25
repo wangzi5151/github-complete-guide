@@ -1,5 +1,9 @@
 # Git Visualization Guide (Illustrated)
 
+> **Layer**: Reference (lookup) · outside the 00–29 main line
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 ## Git Three Areas
 
 ```
@@ -275,3 +279,8 @@ git log --oneline --graph --all
 │                                                                  │
 └──────────────────────────────────────────────────────────────────┘
 ```
+
+---
+
+<!-- side-nav -->
+**Previous**: [GitHub Keyboard Shortcuts Guide](F-shortcuts.md) · **Next**: [GitHub Copilot Introduction](H-github-copilot.md) · [Back to main README](../README.md)

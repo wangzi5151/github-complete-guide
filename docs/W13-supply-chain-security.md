@@ -1,5 +1,9 @@
 # 供应链安全
 
+> **层次**：进阶支线（选读） · 读完主线相关章节再查
+>
+> **怎么读**：这一篇是查阅型内容，遇到问题按标题定位，不必从头读到尾。
+
 ## 为什么供应链安全很重要？
 
 现代软件大量依赖第三方依赖，供应链攻击已成为主要威胁之一。
@@ -293,5 +297,5 @@ jobs:
 - [Sigstore 文档](https://www.sigstore.dev/)
 
 ---
-
-**上一篇：[GitHub Advanced Security](W10-advanced-security.md) | 下一篇：[GitHub App 开发](W14-github-app-dev.md)**
+<!-- side-nav -->
+**上一篇**：[Monorepo 管理](W12-monorepo.md) · **下一篇**：[GitHub App 开发指南](W14-github-app-dev.md) · [返回主线目录](../README.md)

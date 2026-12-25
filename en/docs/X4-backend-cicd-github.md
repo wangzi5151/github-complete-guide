@@ -1,5 +1,9 @@
 # GitHub CI/CD Guide for Backend Developers
 
+> **Layer**: Advanced branch (optional) · read after the related main-line chapter
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 > This document provides a comprehensive GitHub CI/CD practice guide for backend developers, covering automated pipeline setup for mainstream backend languages, containerized deployment, database migration, API testing, performance testing, and other core aspects, helping backend teams build a stable and reliable continuous integration and continuous deployment system.
 
 ---
@@ -3484,7 +3488,7 @@ strategy:
 
 ---
 
-## Summary
+## What to remember
 
 This document provides a comprehensive GitHub CI/CD practice guide for backend developers, covering the full automation process from code commit to production deployment.
 
@@ -3498,3 +3502,8 @@ This document provides a comprehensive GitHub CI/CD practice guide for backend d
 6. **Domestic Optimization**: Deployment solutions for major domestic cloud providers including Alibaba Cloud, Tencent Cloud, and Huawei Cloud
 
 By effectively utilizing these tools and processes, backend teams can build a stable and reliable CI/CD system, achieving rapid iteration and high-quality delivery.
+
+---
+
+<!-- side-nav -->
+**Previous**: [GitHub Workflow for Frontend Developers](X3-frontend-github-workflow.md) · **Next**: [Kubernetes + GitHub Actions Practical Guide](X5-kubernetes-github-actions.md) · [Back to main README](../README.md)

@@ -1,5 +1,9 @@
 # GitHub 认证考试指南
 
+> **层次**：进阶支线（选读） · 读完主线相关章节再查
+>
+> **怎么读**：这一篇是查阅型内容，遇到问题按标题定位，不必从头读到尾。
+
 ## 认证类型
 
 | 认证 | 说明 | 适合人群 |
@@ -240,5 +244,5 @@
 - [GitHub Skills](https://skills.github.com/)
 
 ---
-
-**上一篇：[开源指南](W29-open-source-guide.md) | 下一篇：[附录](A-common-commands.md)**
+<!-- side-nav -->
+**上一篇**：[GitHub 开源指南](W29-open-source-guide.md) · **下一篇**：[GitHub 教育资源](W-education.md) · [返回主线目录](../README.md)

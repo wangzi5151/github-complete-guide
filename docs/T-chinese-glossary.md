@@ -1,5 +1,9 @@
 # 中文 Git/GitHub 术语对照表
 
+> **层次**：工具参考（查阅） · 不属于 00–29 主线，按需查阅
+>
+> **怎么读**：这一篇是查阅型内容，遇到问题按标题定位，不必从头读到尾。
+
 ## 基础概念
 
 | 英文 | 中文 | 说明 |
@@ -165,3 +169,8 @@
 | ci | CI | Continuous Integration |
 | build | 构建 | Build |
 | revert | 回退 | Revert |
+
+---
+
+<!-- side-nav -->
+**上一篇**：[中国开发者常见问题](S-china-faq.md) · **下一篇**：[Git 可视化工具介绍](U-git-clients.md) · [返回主线目录](../README.md)

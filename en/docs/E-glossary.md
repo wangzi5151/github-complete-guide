@@ -1,5 +1,9 @@
 # Git and GitHub Glossary
 
+> **Layer**: Reference (lookup) · outside the 00–29 main line
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 ## Basic Concepts
 
 | Term | Description |
@@ -91,3 +95,8 @@
 | WIP | Work In Progress | In progress |
 | TBD | To Be Determined | Pending decision |
 | N/A | Not Applicable | Not applicable |
+
+---
+
+<!-- side-nav -->
+**Previous**: [Recommended Learning Resources](D-resources.md) · **Next**: [GitHub Keyboard Shortcuts Guide](F-shortcuts.md) · [Back to main README](../README.md)

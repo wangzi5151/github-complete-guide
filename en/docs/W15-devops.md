@@ -1,5 +1,9 @@
 # DevOps in Practice
 
+> **Layer**: Advanced branch (optional) · read after the related main-line chapter
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 ## CI/CD Pipeline
 
 ### Complete CI/CD Configuration
@@ -291,3 +295,8 @@ jobs:
 - [GitHub Actions Documentation](https://docs.github.com/en/actions)
 - [ArgoCD Documentation](https://argo-cd.readthedocs.io/)
 - [Terraform Documentation](https://www.terraform.io/docs)
+
+---
+
+<!-- side-nav -->
+**Previous**: [GitHub App Development Guide](W14-github-app-dev.md) · **Next**: [GitHub Enterprise Features](W16-github-enterprise.md) · [Back to main README](../README.md)

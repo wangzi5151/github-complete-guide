@@ -1,5 +1,9 @@
 # GitHub Guide for Mobile Developers
 
+> **Layer**: Advanced branch (optional) · read after the related main-line chapter
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 > Complete GitHub workflow and CI/CD practices for Android, iOS, Flutter, and React Native developers
 
 ---
@@ -1495,7 +1499,7 @@ These services have fast access speeds in China and better integration with dome
 
 ---
 
-## Summary
+## What to remember
 
 This guide covers the core aspects of project management on GitHub for mobile developers:
 
@@ -1514,3 +1518,8 @@ Mobile CI/CD is a complex but extremely important field. Proper GitHub Actions c
 ---
 
 *Last updated: September 2026*
+
+---
+
+<!-- side-nav -->
+**Previous**: [GitHub Technical Writing Guide](X8-technical-writing-github.md) · **Next**: [GitHub Management for Microservices Architecture](X10-microservices-github.md) · [Back to main README](../README.md)

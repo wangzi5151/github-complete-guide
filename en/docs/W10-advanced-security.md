@@ -1,5 +1,9 @@
 # GitHub Advanced Security
 
+> **Layer**: Advanced branch (optional) · read after the related main-line chapter
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 ## Feature Overview
 
 | Feature | Free | Team | Enterprise |
@@ -318,3 +322,8 @@ jobs:
 - [GitHub Advanced Security Documentation](https://docs.github.com/en/github-security)
 - [CodeQL Documentation](https://codeql.github.com/)
 - [SLSA Documentation](https://slsa.dev/)
+
+---
+
+<!-- side-nav -->
+**Previous**: [GitHub Actions Advanced Usage](W9-actions-advanced.md) · **Next**: [GitHub Models AI/ML Platform](W11-github-models.md) · [Back to main README](../README.md)

@@ -1,5 +1,9 @@
 # Large-Scale Open Source Project GitHub Management Case Studies
 
+> **Layer**: Advanced branch (optional) · read after the related main-line chapter
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 > **Target Audience**: Developers and technical managers who want to gain in-depth understanding of governance models and collaboration workflows in top open source projects
 > **Estimated Learning Time**: 3-4 hours
 > **Prerequisites**: Basic Git operations, GitHub fundamentals, Pull Request workflow
@@ -434,7 +438,7 @@ Provisional → Implementable → Implemented → Deferred | Rejected | Withdraw
 ```markdown
 # KEP-NNNN: Title
 
-## Summary
+## What to remember
 [Feature overview]
 
 ## Motivation
@@ -809,7 +813,7 @@ Draft → Submission → Review period → Final comment period → Merge/Close
 ```markdown
 # RFC: Title
 
-## Summary
+## What to remember
 [One paragraph overview]
 
 ## Motivation
@@ -981,7 +985,7 @@ Dart language feature changes are managed through the **Dart Enhancement Proposa
 ## Status
 Accepted
 
-## Summary
+## What to remember
 Introduces Record type to support multiple return values and pattern matching.
 
 ## Motivation
@@ -1532,7 +1536,7 @@ Code review practices distilled from various projects:
 
 ---
 
-## Summary
+## What to remember
 
 ### Key Points Recap
 
@@ -1564,3 +1568,8 @@ After completing this case study analysis, it is recommended to continue studyin
 > - Last updated: 2024
 > - Version: v1.0
 > - Author: GitHub Beginners Guide Writing Team
+
+---
+
+<!-- side-nav -->
+**Previous**: [Git Performance Optimization Complete Guide](X12-git-performance-optimization.md) · **Next**: [GitHub Copilot Workspace and AI Agent Development](X14-github-copilot-workspace-agents.md) · [Back to main README](../README.md)

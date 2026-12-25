@@ -1,5 +1,9 @@
 # Issue 和 PR 模板完全指南
 
+> **层次**：进阶支线（选读） · 读完主线相关章节再查
+>
+> **怎么读**：这一篇是查阅型内容，遇到问题按标题定位，不必从头读到尾。
+
 ## 1. Issue 模板的作用与价值
 
 ### 1.1 为什么需要 Issue 模板
@@ -1246,7 +1250,7 @@ console.log('模板使用统计:', templates);
 
 ---
 
-## 总结
+## 这一篇要记住的
 
 Issue 和 PR 模板是项目管理的基础设施之一。通过精心设计的模板，你可以：
 
@@ -1893,5 +1897,5 @@ jobs:
 ```
 
 ---
-
-**上一篇：[README 与文档](15-readme-docs.md) | 下一篇：[Issue 问题追踪](16-issues.md)**
+<!-- side-nav -->
+**上一篇**：[GitHub Codespaces 完全指南](W2-github-codespaces.md) · **下一篇**：[Git Submodules 完全指南](W4-git-submodules.md) · [返回主线目录](../README.md)

@@ -1,5 +1,9 @@
 # GitHub Workflow for Frontend Developers
 
+> **Layer**: Advanced branch (optional) · read after the related main-line chapter
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 > This document provides a complete GitHub workflow guide for frontend developers, covering repository management, CI/CD, automated testing, performance monitoring, code quality assurance, and other core aspects, helping frontend teams establish an efficient and standardized development process.
 
 ---
@@ -2400,7 +2404,7 @@ trim_trailing_whitespace = false
 
 ---
 
-## Summary
+## What to remember
 
 This document covers the complete GitHub workflow for frontend developers to collaborate efficiently. From repository structure design, CI/CD pipeline setup, automated testing, performance monitoring to code quality assurance, each aspect provides detailed configuration examples and best practices.
 
@@ -2413,3 +2417,8 @@ This document covers the complete GitHub workflow for frontend developers to col
 5. **Domestic Optimization**: Use mirror acceleration, CDN deployment, and other solutions to optimize domestic usage experience
 
 By leveraging these tools and processes, frontend teams can significantly improve development efficiency and code quality, achieving rapid iteration and stable releases.
+
+---
+
+<!-- side-nav -->
+**Previous**: [Machine Learning Workflow on GitHub](X2-ml-workflow-github.md) · **Next**: [GitHub CI/CD Guide for Backend Developers](X4-backend-cicd-github.md) · [Back to main README](../README.md)

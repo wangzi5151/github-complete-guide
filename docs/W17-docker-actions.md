@@ -1,5 +1,9 @@
 # Docker + GitHub Actions 容器化工作流
 
+> **层次**：进阶支线（选读） · 读完主线相关章节再查
+>
+> **怎么读**：这一篇是查阅型内容，遇到问题按标题定位，不必从头读到尾。
+
 ## 基础 Docker 构建
 
 ```yaml
@@ -253,5 +257,5 @@ coverage
 - [Trivy 文档](https://trivy.dev/)
 
 ---
-
-**上一篇：[GitHub Enterprise 企业版](W16-github-enterprise.md) | 下一篇：[GitHub Code Search 高级搜索](W18-code-search.md)**
+<!-- side-nav -->
+**上一篇**：[GitHub Enterprise 企业版功能](W16-github-enterprise.md) · **下一篇**：[GitHub Code Search 高级搜索](W18-code-search.md) · [返回主线目录](../README.md)

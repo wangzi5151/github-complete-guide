@@ -1,5 +1,9 @@
 # Chinese Developer FAQ
 
+> **Layer**: Reference (lookup) · outside the 00–29 main line
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 ## Account Related
 
 ### Q: Can't receive verification code when registering GitHub account?
@@ -252,3 +256,8 @@ If the above didn't solve your problem, you can:
 1. Search [GitHub Discussions](https://github.com/wangzi5151/github-complete-guide/discussions)
 2. Submit [Issue](https://github.com/wangzi5151/github-complete-guide/issues)
 3. Search [Stack Overflow](https://stackoverflow.com/questions/tagged/git)
+
+---
+
+<!-- side-nav -->
+**Previous**: [Domestic Git Hosting Platforms](R-china-platforms.md) · **Next**: [Chinese Git/GitHub Terminology Reference](T-chinese-glossary.md) · [Back to main README](../README.md)

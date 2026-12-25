@@ -1,5 +1,9 @@
 # Git Alias Configuration
 
+> **Layer**: Reference (lookup) · outside the 00–29 main line
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 ## Common Aliases
 
 ```bash
@@ -116,3 +120,8 @@ git config --global alias.ac "!git add -A && git commit"
 git config --global alias.ps "push origin HEAD"
 git config --global alias.pull "!git pull --rebase"
 ```
+
+---
+
+<!-- side-nav -->
+**Previous**: [Common Commands Quick Reference](A-common-commands.md) · **Next**: [Frequently Asked Questions](C-faq.md) · [Back to main README](../README.md)

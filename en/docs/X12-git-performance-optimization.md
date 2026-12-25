@@ -1,5 +1,9 @@
 # Git Performance Optimization Complete Guide
 
+> **Layer**: Advanced branch (optional) · read after the related main-line chapter
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 > This chapter provides a comprehensive overview of Git performance optimization strategies and techniques, from cloning to daily operations, from client to CI/CD, helping you maintain an efficient development experience in large repositories.
 
 ---
@@ -2023,7 +2027,7 @@ gource --seconds-per-day 0.1
 
 ---
 
-## Summary
+## What to remember
 
 This chapter provides a comprehensive overview of Git performance optimization strategies and techniques:
 
@@ -3054,3 +3058,8 @@ git fsck --no-reflogs
 ---
 
 > **Previous Chapter**: [Git Internals Deep Dive](./X11-git-internals-deep-dive.md)
+
+---
+
+<!-- side-nav -->
+**Previous**: [Git Internals Deep Dive](X11-git-internals-deep-dive.md) · **Next**: [Large-Scale Open Source Project GitHub Management Case Studies](X13-real-world-project-case-studies.md) · [Back to main README](../README.md)
