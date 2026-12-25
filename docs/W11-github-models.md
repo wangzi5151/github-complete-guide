@@ -1,5 +1,9 @@
 # GitHub Models AI/ML 平台
 
+> **层次**：进阶支线（选读） · 读完主线相关章节再查
+>
+> **怎么读**：这一篇是查阅型内容，遇到问题按标题定位，不必从头读到尾。
+
 ## 什么是 GitHub Models？
 
 GitHub Models 是 GitHub 提供的 AI 模型平台，让你可以直接在 GitHub 上使用和测试各种 AI 模型。
@@ -230,5 +234,5 @@ A: 模型生成的内容可能不准确，建议人工审查，特别是对于�
 - [API 参考](https://docs.github.com/en/github-models/reference)
 
 ---
-
-**上一篇：[GitHub Advanced Security](W10-advanced-security.md) | 下一篇：[Monorepo 管理](W12-monorepo.md)**
+<!-- side-nav -->
+**上一篇**：[GitHub Advanced Security](W10-advanced-security.md) · **下一篇**：[Monorepo 管理](W12-monorepo.md) · [返回主线目录](../README.md)

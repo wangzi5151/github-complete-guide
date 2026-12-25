@@ -1,6 +1,10 @@
 # GitHub 安全最佳实践
 
-> 本章将详细介绍如何保护你的 GitHub 账户和代码仓库安全，涵盖账户安全、仓库安全、CI/CD 安全、依赖安全和团队安全五个方面。
+> **层次**：工具参考（查阅） · 不属于 00–29 主线，按需查阅
+>
+> **怎么读**：这一篇是查阅型内容，遇到问题按标题定位，不必从头读到尾。
+
+> 这一篇把账户、仓库、CI/CD、依赖和团队五个方面的安全设置汇总成清单，按需查阅。
 
 ---
 
@@ -1119,3 +1123,8 @@ sonar-scanner -Dsonar.projectKey=my-project
 - [GitHub 安全文档](https://docs.github.com/en/security)
 - [GitHub 安全最佳实践](https://docs.github.com/en/code-security)
 - [GitHub 安全公告](https://github.com/advisories)
+
+---
+
+<!-- side-nav -->
+**上一篇**：[GitHub 市场 (Marketplace)](N-marketplace.md) · **下一篇**：[GitHub API 使用指南](P-github-api.md) · [返回主线目录](../README.md)

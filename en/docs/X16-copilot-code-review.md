@@ -1,5 +1,9 @@
 # GitHub Copilot Code Review Guide
 
+> **Layer**: Advanced branch (optional) · read after the related main-line chapter
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 > AI code review has become a default practice. Copilot can review PRs automatically, catch vulnerabilities and give consistent suggestions. This guide covers two approaches: native web review and Actions-based automated review.
 
 ## Why Use AI Code Review?
@@ -116,3 +120,8 @@ jobs:
 - [GitHub Copilot Complete Guide →](X1-github-copilot-complete-guide.md)
 - [Code Review →](18-code-review.md)
 - [GitHub Security Best Practices →](O-security-best-practices.md)
+
+---
+
+<!-- side-nav -->
+**Previous**: [GitHub MCP: Let AI Operate Your Repositories](X15-mcp-github.md) · **Next**: [Complete Guide to Managing Open Source Projects on GitHub](Y1-open-source-project-management.md) · [Back to main README](../README.md)

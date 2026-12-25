@@ -1,5 +1,9 @@
 # GitHub Enterprise Features
 
+> **Layer**: Advanced branch (optional) · read after the related main-line chapter
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 > This chapter provides a detailed introduction to GitHub Enterprise's enterprise-level features, including version comparison, SAML SSO configuration, audit logs, IP allow lists, compliance and governance, security features, administration APIs, and best practices.
 
 ---
@@ -1075,3 +1079,8 @@ jobs:
 ---
 
 **Previous: [DevOps in Practice](W15-devops.md) | Next: [Docker + GitHub Actions Containerization](W17-docker-actions.md)**
+
+---
+
+<!-- side-nav -->
+**Previous**: [DevOps in Practice](W15-devops.md) · **Next**: [Docker + GitHub Actions Containerization Workflow](W17-docker-actions.md) · [Back to main README](../README.md)

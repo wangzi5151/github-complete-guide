@@ -1,5 +1,9 @@
 # GitHub Copilot 代码审查指南
 
+> **层次**：进阶支线（选读） · 读完主线相关章节再查
+>
+> **怎么读**：这一篇是查阅型内容，遇到问题按标题定位，不必从头读到尾。
+
 > AI 代码审查从"新奇"变成"标配"。Copilot 能自动审查 PR、发现漏洞、给出一致性建议。本篇介绍两种用法：网页原生审查 + Actions 自动审查。
 
 ## 为什么用 AI 审查代码？
@@ -116,3 +120,8 @@ jobs:
 - [GitHub Copilot 完全指南 →](X1-github-copilot-complete-guide.md)
 - [Code Review 代码审查 →](18-code-review.md)
 - [GitHub 安全最佳实践 →](O-security-best-practices.md)
+
+---
+
+<!-- side-nav -->
+**上一篇**：[GitHub MCP：让 AI 直接操作你的仓库](X15-mcp-github.md) · **下一篇**：[GitHub 开源项目管理完全指南](Y1-open-source-project-management.md) · [返回主线目录](../README.md)

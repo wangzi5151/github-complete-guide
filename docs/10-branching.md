@@ -1,392 +1,213 @@
-# 分支操作
+# 开分支：给 `my-site` 加深色模式，又不动主线
 
-## 基本概念
+> **层次**：核心主线（必读） · 第 10 章 / 30 · 项目：`my-site`
+>
+> **这一章解决**：创建、切换、查看和删除分支，理解分支只是一根指向提交的指针。
+>
+> **接着上一章**：`my-site` 的主线已经有了三个提交。想试一个可能改坏的样式，先开一条支线最稳。
+>
+> **上一篇**：[翻历史：别再说「我不知道这行是谁改的」](09-log-diff.md)
 
-分支是平行开发的独立线路。主分支通常是 `main`（或 `master`）。
+假设产品经理说“加个深色模式吧”。你不想直接在 `main` 上改：万一写到一半要修线上问题，工作区一团乱。更稳的做法是开一条功能分支，在支线上提交，做完再合并。
 
-```
-main:     A --- B --- C
-                   \
-feature:            D --- E
-```
-
-**简单理解：**
-- **main 分支**：主分支，稳定版本
-- **feature 分支**：功能分支，开发新功能
-- **bugfix 分支**：修复分支，修复 bug
-- **hotfix 分支**：紧急修复分支
-
-## 在 GitHub 网页查看分支
-
-### 查看所有分支
-
-1. 打开仓库页面
-2. 点击分支下拉框（通常显示 `main`）
-
-```
-┌─────────────────────────────────────────────┐
-│  Code  Issues  Pull requests                │
-├─────────────────────────────────────────────┤
-│                                             │
-│  [main ▼]  ← 点击这个下拉框                 │
-│                                             │
-│  ┌─────────────────────────────────────┐    │
-│  │ Switch branches/tags                │    │
-│  │                                     │    │
-│  │ Branches                            │    │
-│  │   main                              │    │
-│  │   feature-login                     │    │
-│  │   feature-new-button                │    │
-│  │                                     │    │
-│  │ Tags                                │    │
-│  │   v1.0.0                            │    │
-│  │   v1.0.1                            │    │
-│  └─────────────────────────────────────┘    │
-│                                             │
-└─────────────────────────────────────────────┘
-```
-
-### 在 GitHub 创建分支
-
-**方法一：在仓库页面创建**
-
-1. 点击分支下拉框
-2. 在搜索框输入新分支名称
-3. 点击 **Create branch: xxx from main**
-
-```
-┌─────────────────────────────────────┐
-│  Switch branches/tags                │
-│                                     │
-│  Find or create a branch...         │
-│  ┌─────────────────────────────┐    │
-│  │ feature-new-button          │    │
-│  └─────────────────────────────┘    │
-│                                     │
-│  ✓ Create branch:                   │
-│    feature-new-button from main     │
-└─────────────────────────────────────┘
-```
-
-**方法二：在 Push 后自动创建**
-
-当你推送一个新分支到远程时，GitHub 会显示创建 PR 的提示：
-
-```
-┌─────────────────────────────────────────────┐
-│  feature-new-button had recent pushes       │
-│                                             │
-│  [Compare & pull request]  ← 点击创建 PR     │
-└─────────────────────────────────────────────┘
-```
-
-## 在终端操作分支
-
-### 查看分支
+## 创建并切换分支
 
 ```bash
-# 查看本地分支
+git switch -c feature/dark-mode
+# Switched to a new branch 'feature/dark-mode'
+```
+
+`-c` 表示 create，创建后立刻切过去。旧写法是 `git checkout -b feature/dark-mode`，效果一样；`switch` 专门管分支切换，语义更清楚，第 02 章装的新版 Git 都能用。确认一下：
+
+```bash
 git branch
-
-# 查看所有分支（含远程）
-git branch -a
-
-# 查看分支及最后一次提交
-git branch -v
+#   main
+# * feature/dark-mode
 ```
 
-**输出示例：**
-```
-* main          abc1234 最新提交信息
-  feature-login def5678 添加登录功能
-  feature-cart  ghi9012 购物车功能
-```
-
-带 `*` 号的是当前分支。
-
-### 创建分支
+星号表示当前分支。看分支指向哪个提交：
 
 ```bash
-# 创建新分支
-git branch feature-login
-
-# 创建并切换到新分支（推荐）
-git checkout -b feature-login
-
-# 或使用新语法
-git switch -c feature-login
+git branch -vv
+# * feature/dark-mode 9c1d2e3 chore: ignore system and local environment files
+#   main              9c1d2e3 chore: ignore system and local environment files
 ```
 
-### 切换分支
+两条分支现在指向同一个提交。`git branch` 不是复制文件夹，只是新建一个 40 字节的引用文件。所以创建分支几乎是瞬间的，哪怕仓库里有十万个文件。
+
+## 在支线上做深色模式
+
+先给 `index.html` 加一个按钮和一段脚本：
+
+```html
+<button id="theme-toggle" type="button">切换深色</button>
+<script>
+  const toggle = document.getElementById("theme-toggle");
+  toggle.addEventListener("click", () => {
+    document.body.classList.toggle("dark");
+  });
+</script>
+```
+
+再在 `style.css` 末尾加：
+
+```css
+body.dark {
+  background: #0d1117;
+  color: #e6edf3;
+}
+
+body.dark a {
+  color: #58a6ff;
+}
+```
+
+提交：
 
 ```bash
-# 切换到已有分支
-git checkout feature-login
-
-# 或使用新语法
-git switch feature-login
+git add index.html style.css
+git commit -m "feat: 添加深色模式开关"
 ```
 
-### 合并分支
+现在切回 `main` 看看：
 
 ```bash
-# 切换到目标分支
-git checkout main
+git switch main
+git status
+# On branch main
+# nothing to commit, working tree clean
 
-# 合并功能分支
-git merge feature-login
-```
-
-### 删除分支
-
-```bash
-# 删除已合并的分支
-git branch -d feature-login
-
-# 强制删除分支
-git branch -D feature-login
-
-# 删除远程分支
-git push origin --delete feature-login
-```
-
-### 重命名分支
-
-```bash
-# 重命名当前分支
-git branch -m new-name
-
-# 重命名指定分支
-git branch -m old-name new-name
-
-# 重命名后同步远程
-git push origin -u new-name
-git push origin --delete old-name
-```
-
-### 查看分支合并状态
-
-```bash
-# 哪些分支已合并到当前分支（可安全删除）
-git branch --merged
-
-# 哪些分支还没合并
-git branch --no-merged
-```
-
-### 认识 detached HEAD（分离头指针）
-
-直接 checkout 一个提交（而不是分支）时，会进入 detached HEAD 状态：
-
-```bash
-git checkout abc1234
-```
-
-此时你在一个"没有名字"的提交上，新提交不会被任何分支引用。**只是看看代码没关系；要修改代码，先建分支：**
-
-```bash
-git checkout -b fix-branch     # 基于当前提交新建分支，脱离分离状态
-```
-
-## 远程分支管理
-
-### 推送分支并建立跟踪
-
-```bash
-# 推送新分支到远程，并建立跟踪关系（-u = --set-upstream）
-git push -u origin feature-login
-
-# 之后直接 git push / git pull 即可
-git push
-git pull
-```
-
-### 查看远程分支
-
-```bash
-git branch -r                    # 只看远程分支
-git branch -a                    # 本地 + 远程
-git branch -vv                   # 查看每个分支的跟踪关系
-```
-
-```
-* main          abc1234 [origin/main] 最新提交
-  feature-login def5678 [origin/feature-login] 添加登录
-```
-
-### 拉取远程分支到本地
-
-```bash
-# 拉取远程分支并切换过去（自动跟踪）
-git checkout feature-login        # 本地没有时会自动从 origin 找
-
-# 或先 fetch 再切
-git fetch origin
-git checkout -b feature-login origin/feature-login
-```
-
-### 清理本地已删除的远程分支引用
-
-```bash
-git fetch --prune                # 同步删除本地对远程分支的记录
-git remote prune origin          # 同上，另一种写法
-```
-
-## 分支工作流
-
-### 完整工作流示例
-
-```
-1. 创建功能分支
-   git checkout main
-   git pull
-   git checkout -b feature-new-button
-
-2. 在功能分支上工作
-   修改文件...
-   git add .
-   git commit -m "feat: 添加新按钮"
-
-3. 推送到远程
-   git push -u origin feature-new-button
-
-4. 在 GitHub 上创建 PR
-   打开仓库页面
-   点击 "Compare & pull request"
-   填写信息并创建
-
-5. 代码审查通过后合并
-   在 GitHub 网页点击 "Merge pull request"
-
-6. 删除功能分支
-   在 GitHub 网页点击 "Delete branch"
-```
-
-## 分支保护（网页操作）
-
-> 🆕 **提示**：GitHub 已用更强大的 **Rulesets（规则集）** 逐步取代旧版 Branch protection rules。新仓库建议直接用 Rulesets，见 [GitHub Rulesets 介绍](W5-github-rulesets.md)。下方是旧版分支保护的设置方式，两者思路一致。
-
-在 GitHub 上可以设置分支保护规则，防止直接推送到主分支。
-
-### 设置步骤
-
-1. 打开仓库页面
-2. 点击 **Settings** 标签
-3. 左侧菜单找到 **Branches**
-4. 点击 **Add rule**
-
-```
-┌─────────────────────────────────────────────┐
-│  Branch protection rules                     │
-│                                             │
-│  [Add rule]  ← 点击这个按钮                  │
-│                                             │
-│  Rules:                                      │
-│  (暂无规则)                                   │
-└─────────────────────────────────────────────┘
-```
-
-### 配置规则
-
-```
-┌─────────────────────────────────────────────┐
-│  Branch protection rules                     │
-│                                             │
-│  Branch name pattern: [main           ]      │
-│                                             │
-│  ☑ Require a pull request before merging    │
-│    ☑ Required number of approvals: [1  ▼]   │
-│    ☑ Dismiss stale pull request approvals   │
-│    ☑ Require review from Code Owners        │
-│                                             │
-│  ☑ Require status checks to pass            │
-│    ☑ Require branches to be up to date      │
-│    Status checks: [ci/test] [ci/lint]       │
-│                                             │
-│  ☑ Require conversation resolution          │
-│                                             │
-│  ☑ Do not allow bypassing the above settings│
-│                                             │
-│             [Create]                         │
-└─────────────────────────────────────────────┘
-```
-
-**配置说明：**
-
-| 选项 | 说明 |
-|------|------|
-| **Branch name pattern** | 分支名称，如 `main` |
-| **Require a pull request** | 必须通过 PR 才能合并 |
-| **Required approvals** | 需要多少人批准 |
-| **Require status checks** | CI 检查必须通过 |
-| **Require conversation resolution** | 对话必须解决 |
-
-## 分支策略
-
-### 推荐策略
-
-```
-main (主分支)
-├── feature/xxx (功能分支)
-├── bugfix/xxx (修复分支)
-└── hotfix/xxx (紧急修复)
-```
-
-### 命名规范
-
-| 分支类型 | 命名格式 | 示例 |
-|----------|----------|------|
-| 功能 | feature/描述 | feature/user-login |
-| 修复 | bugfix/描述 | bugfix/fix-crash |
-| 紧急修复 | hotfix/描述 | hotfix/security-patch |
-| 文档 | docs/描述 | docs/update-readme |
-
----
-
-## 实践练习
-
-### 练习：分支操作
-
-**任务 1：创建分支**
-1. 打开仓库页面
-2. 点击分支下拉框
-3. 输入新分支名称
-4. 创建分支
-
-**任务 2：在终端操作**
-```bash
-# 克隆仓库
-git clone 仓库地址
-cd 仓库目录
-
-# 查看分支
-git branch
-
-# 创建并切换分支
-git checkout -b feature-test
-
-# 修改文件并提交
-echo "test" > test.txt
-git add test.txt
-git commit -m "测试分支"
-
-# 切换回 main
-git checkout main
-```
-
-**任务 3：合并分支**
-```bash
-# 合并功能分支
-git merge feature-test
-
-# 查看合并结果
 git log --oneline
+# 9c1d2e3 chore: ignore system and local environment files
+# ...
 ```
 
-**验证方法：**
-- 分支列表中可以看到创建的分支
-- 合并后 main 分支包含功能分支的内容
+打开浏览器，深色按钮消失了，`style.css` 也没有 `.dark`。因为 `main` 还停在原来的提交，那条支线的提交不在 `main` 的历史上。再看全部分支：
 
-## 下一步
+```bash
+git log --oneline --graph --all
+```
 
-[合并与变基 →](11-merge-rebase.md)
+```
+* 4f5e6d7 (feature/dark-mode) feat: 添加深色模式开关
+* 9c1d2e3 (HEAD -> main) chore: ignore system and local environment files
+* 7b2c4d5 style: add base typography
+* 3f2a1bc chore: initialize personal homepage
+```
+
+这就是分支的形状：一条线从 `9c1d2e3` 分出去，各走各的。
+
+## 分支命名和生命周期
+
+分支名建议带上类型和意图：
+
+- `feature/dark-mode`：新功能
+- `fix/mobile-nav-overlap`：修 Bug
+- `docs/readme-quickstart`：文档
+- `refactor/link-checker`：重构
+
+第 24 章会讲团队工作流；现在记住两个原则：**名称能看出在干什么**，**分支活得越短越好**。一个分支放三天还能接受，放三周就会和主分支差出几百个提交，合并时冲突一片。
+
+如果忘了当前在哪个分支，`git status` 第一行会写 `On branch ...`；`git branch --show-current` 只输出名字，适合放进 shell 提示符。切换分支时，工作区里未提交的改动会跟着你走；如果目标分支上同一个文件有不同内容，Git 会拦下来：
+
+```
+error: Your local changes to the following files would be overwritten by checkout:
+        index.html
+Please commit your changes or stash them before you switch branches.
+```
+
+这时候要么先提交，要么 `git stash` 暂存起来，第 13 章和练习 9 会讲 stash。不要用 `--force` 硬切，除非你确定那些改动可以丢。
+
+## 删除分支
+
+合并之前 `git branch -d` 会拒绝删除，防止误删还没合并的工作：
+
+```bash
+git branch -d feature/dark-mode
+# error: The branch 'feature/dark-mode' is not fully merged.
+```
+
+等第 11 章把它合并进 `main` 后，再执行 `-d` 就能删掉。确实不要了才用 `-D` 强删。删除分支只删除指针，提交对象还会留在 reflog 里一阵子，但别指望它当回收站。
+
+## 常见报错
+
+**`fatal: A branch named 'feature/dark-mode' already exists`**：同名分支已存在。`git branch` 看清楚，是要切过去（`git switch feature/dark-mode`）还是换个名字。
+
+**`fatal: invalid reference: main`**：仓库里还没有 `main`，或者你拼错了。`git branch -a` 看现有分支；第一次 init 的默认分支名可能是 `master`。
+
+**`error: Your local changes to the following files would be overwritten by checkout`**：见上面，先提交或 stash。
+
+**`fatal: not a valid object name: 'feature/dark-mode'`**：切之前分支没创建成功，或者你在别的目录/别的仓库里。
+
+## 新手最容易翻车的地方
+
+- **以为切换分支会丢文件**：未提交的改动会跟着你走（除非冲突），已提交的改动在各自分支上，不会混。
+- **在 main 上改完才想起开分支**：也不晚，先 `git switch -c feature/x` 把当前改动带过去，再提交；但别带着已提交的脏历史去切。
+- **分支名重复或含义模糊**：`test1`、`new` 这种过两天自己都不认得。
+- **长期不合并**：分支越拖越难合，最后只能整段重写。
+- **在远程已存在的分支上强推**：第 17 章讲 PR 时会说为什么不要随便 force push。
+
+## 重命名、远程跟踪和比较
+
+分支名写错了可以改：
+
+```bash
+git branch -m feature/darkmode feature/dark-mode
+# 当前分支改名可省略旧名
+```
+
+如果分支已经推送到远程，改名后要删旧远程分支并推送新分支：
+
+```bash
+git push origin --delete feature/darkmode
+git push -u origin feature/dark-mode
+```
+
+看本地分支和远程的对应关系：
+
+```bash
+git branch -vv
+git branch -r
+git branch --merged main    # 已合并进 main 的分支，可安全删除
+git branch --no-merged main # 还没合并的
+```
+
+比较两个分支的差异：
+
+```bash
+git log --oneline main..feature/dark-mode   # 分支独有的提交
+git diff main...feature/dark-mode           # 从共同祖先到分支的差异
+```
+
+注意 `..` 和 `...` 在 log 和 diff 里的含义不完全一样：`git diff main...feature` 比较的是共同祖先到 feature，适合看 PR 的净变化；`main..feature` 在 log 里表示“在 feature 不在 main 的提交”。
+
+## 三分钟自测
+
+- 创建并切换分支用 `git switch -c`，切换已有分支用 `git switch`。
+- `git branch -vv` 能看到每个分支指向的提交和跟踪的远程分支。
+- 未提交改动会跟着切分支走；如果目标分支改了同一文件，Git 会拦下并提示你先提交或 stash。
+- 删除未合并分支用 `-d` 会报错，`-D` 是强制删除，确认不要了再用。
+- 分支要短命，一条分支只做一件事。
+
+## 两个常见问题
+
+**为什么切分支时文件变了，提交却还在？** 切换分支就是切换工作区到那个分支的快照。未提交改动会尝试带过去；带不过去（目标分支同文件有不同内容）Git 会阻止。
+
+**可以同时在多个分支上工作吗？** 可以，用多个终端或 `git worktree add ../my-site-fix fix/xxx` 给同一仓库开多个工作目录，各自独立，不必来回切。
+
+## 最后一条建议
+
+远程分支和本地分支是两套名字：本地 `main` 跟踪 `origin/main`，删除本地分支不会删远程。推新分支用 `git push -u origin 分支名`，之后直接 `git push`；删除远程分支用 `git push origin --delete 分支名`。搞不清时 `git branch -vv` 和 `git remote -v` 一起看。
+
+分支管理的目标不是“分支越多越专业”，而是让每条分支都能一句话说清目的、几天内合并。开分支前先想好它什么时候结束，比事后清理一堆 `test2`、`backup` 有效得多。
+
+## 记住这两件事
+
+1. 分支是指向提交的指针；`git switch -c` 创建并切换，`git branch -vv` 看它们指向哪。
+2. 一条分支只做一件事，做完尽快合并，别让它长期漂在外面。
+
+## 下一章
+
+[第 11 章：把深色模式合回主线，顺便弄清 merge 和 rebase →](11-merge-rebase.md)
+
+**配套练习**：[练习 2：分支与合并练习](../exercises/exercise-2-branch-merge.md)（学完第 11 章一起做，正好覆盖本章和下一章。）

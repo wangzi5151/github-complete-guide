@@ -1,5 +1,7 @@
 # Exercise 12: CI/CD Pipeline in Practice
 
+> **Related chapter**: [GitHub Actions: Let a Machine Check `my-site` Every Time](../docs/19-github-actions.md) · **When to do it**: after that chapter
+
 ## Learning Objectives
 
 - Build a complete CI/CD pipeline
@@ -101,3 +103,8 @@ concurrency:
 ## Next Steps
 
 Continue to [Exercise 13: Docker Deployment in Practice](exercise-13-docker-deploy.md)
+
+---
+
+<!-- ex-nav -->
+**Previous exercise**: [Exercise 11: Advanced GitHub CLI Usage](exercise-11-github-cli.md) · **Next exercise**: [Exercise 13: Docker Deployment in Practice](exercise-13-docker-deploy.md)

@@ -1,8 +1,10 @@
 # Exercise 29: Git LFS Large File Management in Practice
 
+> **Related chapter**: [Large Files: One 142 MB Image Is Enough to Choke Your Repo](../docs/27-git-lfs.md) · **When to do it**: after that chapter
+
 ## Learning Objectives
 
-After completing this exercise, you will be able to:
+After this exercise you should be able to:
 
 - Understand how Git LFS (Large File Storage) works
 - Configure Git LFS to track large files
@@ -1145,3 +1147,8 @@ Through this exercise, you have learned:
 6. ✅ Optimizing LFS storage usage
 
 Git LFS is an important tool for managing large binary files. It is recommended to configure LFS early in the project to avoid the hassle of later migration.
+
+---
+
+<!-- ex-nav -->
+**Previous exercise**: [Exercise 28: Configuring GitHub Security Scanning](exercise-28-security-scanning.md) · **Next exercise**: [Exercise 30: Terraform + GitHub Actions Infrastructure Automation](exercise-30-terraform-github.md)

@@ -1,5 +1,9 @@
 # GitHub Marketplace
 
+> **Layer**: Reference (lookup) · outside the 00–29 main line
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 ## What is GitHub Marketplace?
 
 GitHub Marketplace is a platform that lets you discover and use various tools to enhance GitHub's functionality.
@@ -122,3 +126,8 @@ Search keywords:
 - [GitHub Marketplace Official Documentation](https://docs.github.com/en/marketplace)
 - [Create GitHub Actions](https://docs.github.com/en/actions/creating-actions)
 - [Create GitHub App](https://docs.github.com/en/apps/creating-github-apps)
+
+---
+
+<!-- side-nav -->
+**Previous**: [Common Error Troubleshooting Guide](M-troubleshooting.md) · **Next**: [GitHub Security Best Practices](O-security-best-practices.md) · [Back to main README](../README.md)

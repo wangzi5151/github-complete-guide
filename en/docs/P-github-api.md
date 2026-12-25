@@ -1,5 +1,9 @@
 # GitHub API Usage Guide
 
+> **Layer**: Reference (lookup) · outside the 00–29 main line
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 ## What is GitHub API?
 
 GitHub API allows you to interact with GitHub programmatically, can be used to automate operations, get data, integrate into other systems.
@@ -244,3 +248,8 @@ const github = require('@octokit/rest');
 
 - [GitHub REST API Documentation](https://docs.github.com/en/rest)
 - [GitHub GraphQL API Documentation](https://docs.github.com/en/graphql)
+
+---
+
+<!-- side-nav -->
+**Previous**: [GitHub Security Best Practices](O-security-best-practices.md) · **Next**: [GitHub Domestic Direct Access Complete Guide](Q2-china-direct-access.md) · [Back to main README](../README.md)

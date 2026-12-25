@@ -1,5 +1,9 @@
 # GitHub App Development Guide
 
+> **Layer**: Advanced branch (optional) · read after the related main-line chapter
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 ## What is GitHub App?
 
 GitHub App is an application integrated with GitHub API, can access various GitHub features.
@@ -293,3 +297,8 @@ CMD ["node", "index.js"]
 - [GitHub App Documentation](https://docs.github.com/en/apps/creating-github-apps)
 - [Octokit Documentation](https://octokit.github.io/)
 - [Probot Documentation](https://probot.github.io/)
+
+---
+
+<!-- side-nav -->
+**Previous**: [Supply Chain Security](W13-supply-chain-security.md) · **Next**: [DevOps in Practice](W15-devops.md) · [Back to main README](../README.md)

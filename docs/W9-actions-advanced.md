@@ -1,5 +1,9 @@
 # GitHub Actions 高级用法
 
+> **层次**：进阶支线（选读） · 读完主线相关章节再查
+>
+> **怎么读**：这一篇是查阅型内容，遇到问题按标题定位，不必从头读到尾。
+
 ## 复用工作流 (Reusable Workflows)
 
 ### 创建复用工作流
@@ -317,5 +321,5 @@ steps:
 - [自托管 Runner 文档](https://docs.github.com/en/actions/hosting-your-own-runners)
 
 ---
-
-**上一篇：[GitHub Actions 自动化](19-github-actions.md) | 下一篇：[GitHub Advanced Security](W10-advanced-security.md)**
+<!-- side-nav -->
+**上一篇**：[GitHub Copilot Extensions 开发](W8-copilot-extensions-dev.md) · **下一篇**：[GitHub Advanced Security](W10-advanced-security.md) · [返回主线目录](../README.md)

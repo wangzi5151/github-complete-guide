@@ -1,5 +1,9 @@
 # GitHub Copilot 介绍
 
+> **层次**：工具参考（查阅） · 不属于 00–29 主线，按需查阅
+>
+> **怎么读**：这一篇是查阅型内容，遇到问题按标题定位，不必从头读到尾。
+
 > GitHub Copilot 已经从"代码补全工具"进化为 **AI 编程代理（AI coding agent）**：补全、对话、多文件修改、自动修 bug、跑命令——几乎覆盖整个开发流程。本篇给你一个全景认识。
 
 ## 什么是 GitHub Copilot？
@@ -209,3 +213,8 @@ function createUser(name: string, email: string): User {
 - [GitHub Copilot 完全指南 →](X1-github-copilot-complete-guide.md)
 - [Copilot 进阶功能 →](W7-copilot-advanced.md)
 - [Copilot Workspace 与 AI Agent →](X14-github-copilot-workspace-agents.md)
+
+---
+
+<!-- side-nav -->
+**上一篇**：[Git 可视化指南（图解）](G-visual-guide.md) · **下一篇**：[GitHub Discussions 介绍](I-github-discussions.md) · [返回主线目录](../README.md)

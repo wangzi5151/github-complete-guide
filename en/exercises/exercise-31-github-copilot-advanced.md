@@ -1,5 +1,7 @@
 # Exercise 31: GitHub Copilot Advanced Usage
 
+> **Related chapter**: [GitHub Copilot Advanced Features](../docs/W7-copilot-advanced.md) · **When to do it**: after that chapter
+
 ## Objective
 
 Learn advanced features of GitHub Copilot, including Copilot Chat, Copilot CLI, Copilot Extensions, and more.
@@ -302,3 +304,8 @@ Copilot can help you debug code.
 ---
 
 **Previous: [Exercise 30: Terraform + GitHub Actions Infrastructure Automation](exercise-30-terraform-github.md) | Next: [Exercise 32: GitHub Actions Matrix Strategy](exercise-32-github-actions-matrix.md)**
+
+---
+
+<!-- ex-nav -->
+**Previous exercise**: [Exercise 30: Terraform + GitHub Actions Infrastructure Automation](exercise-30-terraform-github.md) · **Next exercise**: [Exercise 32: GitHub Actions Matrix Strategy](exercise-32-github-actions-matrix.md)

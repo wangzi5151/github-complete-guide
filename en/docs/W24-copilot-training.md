@@ -1,5 +1,9 @@
 # GitHub Copilot Enterprise Training Guide
 
+> **Layer**: Advanced branch (optional) · read after the related main-line chapter
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 ## Training System
 
 ### Training Phases
@@ -252,3 +256,8 @@ Create .github/copilot-instructions.md:
 3. **Continuous Learning**: Follow new features and updates
 4. **Team Sharing**: Regularly share experiences and tips
 5. **Measure Effect**: Track usage and efficiency improvements
+
+---
+
+<!-- side-nav -->
+**Previous**: [GitHub + Azure DevOps Integration](W23-azure-devops.md) · **Next**: [GitHub Enterprise Governance](W25-enterprise-governance.md) · [Back to main README](../README.md)

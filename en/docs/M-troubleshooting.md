@@ -1,5 +1,9 @@
 # Common Error Troubleshooting Guide
 
+> **Layer**: Reference (lookup) · outside the 00–29 main line
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 ## Git Errors
 
 ### 1. "Permission denied (publickey)"
@@ -290,3 +294,8 @@ git --version
 1. **GitHub Documentation**: https://docs.github.com
 2. **Stack Overflow**: https://stackoverflow.com/questions/tagged/git
 3. **GitHub Community**: https://github.com/community
+
+---
+
+<!-- side-nav -->
+**Previous**: [GitHub Sponsors Introduction](L-github-sponsors.md) · **Next**: [GitHub Marketplace](N-marketplace.md) · [Back to main README](../README.md)

@@ -1,6 +1,10 @@
 # Complete Guide to Managing Open Source Projects on GitHub
 
-> This chapter will detail how to use GitHub to manage open source projects, including project planning, community building, contributor management, version releases, documentation, marketing, and more.
+> **Layer**: Advanced branch (optional) · read after the related main-line chapter
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
+> How to run an open source project on GitHub: planning, community, contributors, releases, docs, and outreach.
 
 ---
 
@@ -988,3 +992,8 @@ SOFTWARE.
 ---
 
 **Previous: [GitHub Technical Writing Guide](X8-technical-writing-github.md) | Next: [GitHub Certification Exam](W30-certification.md)**
+
+---
+
+<!-- side-nav -->
+**Previous**: [GitHub Copilot Code Review Guide](X16-copilot-code-review.md) · **Next**: [Open Source Capstone: Ship a Maintainable RepoPulse from Scratch](Y2-open-source-capstone.md) · [Back to main README](../README.md)

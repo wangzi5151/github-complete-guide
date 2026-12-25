@@ -1,5 +1,7 @@
 # Exercise 7: Using GitHub Actions
 
+> **Related chapter**: [GitHub Actions: Let a Machine Check `my-site` Every Time](../docs/19-github-actions.md) · **When to do it**: after that chapter
+
 ## Goal
 
 Learn how to create and use GitHub Actions workflows.
@@ -191,3 +193,8 @@ jobs:
 ## Next Steps
 
 [Exercise 8: Setting Up GitHub Discussions →](exercise-8-discussions.md)
+
+---
+
+<!-- ex-nav -->
+**Previous exercise**: [Exercise 6: Participating in Open Source Projects](exercise-6-open-source.md) · **Next exercise**: [Exercise 8: Setting Up GitHub Discussions](exercise-8-discussions.md)

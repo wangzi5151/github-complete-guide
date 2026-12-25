@@ -5,7 +5,7 @@
 ║                                                              ║
 ║     Git Beginner → GitHub Basics → Actions Automation → Open Source  ║
 ║                                                              ║
-║     111 Tutorials · 39 Hands-on Exercises · 273,908 Chinese Characters · Free     ║
+║     111 Tutorials · 39 Hands-on Exercises · 192,210 Chinese Characters · Free     ║
 ║                                                              ║
 ╚══════════════════════════════════════════════════════════════╝
 ```
@@ -14,9 +14,23 @@
 
 🌐 **Read online:** [GitHub Complete Guide](https://wangzi5151.github.io/github-complete-guide/)
 
-> A comprehensive GitHub guide for developers: from Git/GitHub basics, to Actions, AI, DevOps, and Open Source collaboration. Includes 111 tutorials and 39 hands-on exercises (273,908 Chinese characters).
+> A comprehensive GitHub guide for developers: from Git/GitHub basics, to Actions, AI, DevOps, and Open Source collaboration. Includes 111 tutorials and 39 hands-on exercises (192,210 Chinese characters).
 
 ⭐ **If this project helps you, please [Star](https://github.com/wangzi5151/github-complete-guide) to support!**
+
+---
+
+## 🧭 How to Read This Book: Three Layers
+
+| Layer | Contains | How to read |
+|---|---|---|
+| **Core main line (required)** | Chapters 00–29, 30 chapters | Read in order from Chapter 00, typing along |
+| **Reference (lookup)** | Letter series A–V and Z, plus 00-* stage guides | Jump by heading when needed |
+| **Advanced branch (optional)** | W, X, and Y series | Pick by direction after the main line |
+
+The main line follows one project, **`my-site`**: local repo, first commit, branching, conflict resolution, pushing to GitHub, Issues, PRs, Actions, Pages, and a v1.0.0 tag. Every chapter opens with the problem it solves and its relation to the previous chapter, and ends with the next chapter and a matching exercise.
+
+In 30 seconds: read the [Preface](docs/00-preface.md) → [Chapter 00](docs/00-what-is-version-control.md), or open the [roadmap](BEGINNER.md).
 
 ---
 
@@ -36,18 +50,18 @@
 
 ## 🎯 Start Here for Beginners
 
-> Don't know where to begin? Follow these 6 steps to go from zero to GitHub.
+> Don't know where to begin? Follow these 6 steps, all on the same `my-site` project.
 
 | Step | What to Learn | Tutorial Link |
 |:----:|---------------|---------------|
-| 1 | What is Git? Why use version control? | [Start Learning](docs/00-what-is-version-control.md) |
-| 2 | What is GitHub? What can it do? | [Start Learning](docs/01-what-is-github.md) |
-| 3 | Install Git and register GitHub account | [Start Learning](docs/00-git-installation-guide.md) |
-| 4 | Create your first repository | [Start Learning](exercises/exercise-1-create-repo.md) |
-| 5 | Upload your first project | [Start Learning](docs/08-add-commit.md) |
-| 6 | Learn Pull Request collaboration | [Start Learning](exercises/exercise-3-pull-request.md) |
+| 1 | What version control solves; Git vs. GitHub | [Chapter 00](docs/00-what-is-version-control.md) |
+| 2 | What GitHub is and where the project lives | [Chapter 01](docs/01-what-is-github.md) |
+| 3 | Install Git, sign up, configure SSH and identity | [Chapter 02](docs/02-install-git.md) → [Chapter 05](docs/05-git-config.md) |
+| 4 | Create `my-site` and make the first commit | [Chapter 07](docs/07-init-clone.md) → [Chapter 08](docs/08-add-commit.md) |
+| 5 | Push to GitHub and record a problem in an Issue | [Chapter 14](docs/14-create-repo.md) → [Chapter 16](docs/16-issues.md) |
+| 6 | Complete a real collaboration with a Pull Request | [Chapter 17](docs/17-pull-requests.md) |
 
-📘 **Need a more complete learning path?** → See [🎯 Beginner Learning Roadmap](BEGINNER.md)
+📘 **Need a more complete learning path?** → See [🎯 Beginner Learning Roadmap](BEGINNER.md) (Levels 1–5 map one-to-one to Chapters 00–29)
 
 ---
 
@@ -68,14 +82,18 @@ After the core and advanced lessons, follow a 7-day capstone and independently d
 
 > **Web navigation order:** The Pages sidebar uses natural numeric filename sorting, so item 2 appears before item 10. Numbered tutorials and exercises are listed in sequence; the README directory is grouped by learning path.
 
-### Part 1: Getting Started
+### Core Main Line (required): Chapters 00–29
+
+#### Part 1: Getting Started
+- [Preface: How to Read This Guide](docs/00-preface.md)
+- [Chapter 00: What Version Control Actually Solves](docs/00-what-is-version-control.md)
 - [What is GitHub?](docs/01-what-is-github.md)
 - [Install and Configure Git](docs/02-install-git.md)
 - [Register GitHub Account](docs/03-signup-github.md)
 - [Configure SSH Keys](docs/04-ssh-keys.md)
 - [Basic Git Configuration](docs/05-git-config.md)
 
-### Part 2: Git Core Commands
+#### Part 2: Git Core Commands
 - [How Git Works](docs/06-how-git-works.md)
 - [Create and Clone Repositories](docs/07-init-clone.md)
 - [Stage and Commit](docs/08-add-commit.md)
@@ -85,7 +103,7 @@ After the core and advanced lessons, follow a 7-day capstone and independently d
 - [Resolve Conflicts](docs/12-resolve-conflicts.md)
 - [Undo Operations](docs/13-undo.md)
 
-### Part 3: GitHub Core Features
+#### Part 3: GitHub Core Features
 - [Create and Manage Repositories](docs/14-create-repo.md)
 - [README and Documentation](docs/15-readme-docs.md)
 - [Issue Tracking](docs/16-issues.md)
@@ -95,7 +113,7 @@ After the core and advanced lessons, follow a 7-day capstone and independently d
 - [GitHub Pages Static Sites](docs/20-github-pages.md)
 - [GitHub Projects Management](docs/21-github-projects.md)
 
-### Part 4: Collaboration and Advanced
+#### Part 4: Collaboration and Release
 - [Fork and Open Source Contribution](docs/22-fork-contribute.md)
 - [Team Collaboration Best Practices](docs/23-team-collaboration.md)
 - [Git Workflows](docs/24-git-workflow.md)
@@ -105,8 +123,16 @@ After the core and advanced lessons, follow a 7-day capstone and independently d
 - [Security and Permissions](docs/28-security-permissions.md)
 - [GitHub API and Webhooks](docs/29-api-webhooks.md)
 
-### Part 5: GitHub Ecosystem
-- [W Series Overview: Where to Start with Advanced Topics](docs/W1-advanced-topics-overview.md)
+### Reference (lookup): Stage Guides
+- [Stage Guide: Installing Git and Initial Setup](docs/00-git-installation-guide.md)
+- [Stage Guide: Accounts and Account Security](docs/00-github-signup-guide.md)
+- [Stage Guide: Git Command Map](docs/00-git-basics-guide.md)
+- [Stage Guide: GitHub Feature Map](docs/00-github-features-guide.md)
+- [Stage Guide: Collaboration and Open Source Map](docs/00-team-collaboration-guide.md)
+- [Stage Guide: Security and Automation Map](docs/00-security-devops-guide.md)
+- [Stage Guide: Choosing an Advanced Branch](docs/00-advanced-features-guide.md)
+
+### Reference (lookup): Ecosystem and Other Features
 - [GitHub Copilot Introduction](docs/H-github-copilot.md)
 - [GitHub Copilot Advanced](docs/W7-copilot-advanced.md)
 - [GitHub Copilot Extensions Development](docs/W8-copilot-extensions-dev.md)
@@ -120,7 +146,7 @@ After the core and advanced lessons, follow a 7-day capstone and independently d
 - [GitHub Models AI/ML](docs/W11-github-models.md)
 - [Git Visualization Tools](docs/U-git-clients.md)
 
-### Part 6: Security and DevOps
+### Advanced Branch (optional): Security and DevOps
 - [GitHub Security Best Practices](docs/O-security-best-practices.md)
 - [GitHub Advanced Security](docs/W10-advanced-security.md)
 - [Supply Chain Security (SLSA/SBOM)](docs/W13-supply-chain-security.md)
@@ -133,7 +159,7 @@ After the core and advanced lessons, follow a 7-day capstone and independently d
 - [Database CI/CD Workflows](docs/W19-database-cicd.md)
 - [Feature Flags](docs/W20-feature-flags.md)
 
-### Part 7: Enterprise and Business
+### Advanced Branch (optional): Enterprise and Business
 - [GitHub Enterprise Features](docs/W16-github-enterprise.md)
 - [GitHub App Development Guide](docs/W14-github-app-dev.md)
 - [GitHub Enterprise Governance](docs/W25-enterprise-governance.md)
@@ -147,13 +173,14 @@ After the core and advanced lessons, follow a 7-day capstone and independently d
 - [GitHub Open Source Guide](docs/W29-open-source-guide.md)
 - [GitHub Certification](docs/W30-certification.md)
 
-### Part 8: Practical Cases
+### Advanced Branch (optional): Practical Cases
 - [Project Case Studies](docs/V-practical-examples.md)
 - [Large Open Source Project Case Studies](docs/X13-real-world-project-case-studies.md)
 - [Bilingual README Guide](docs/W6-bilingual-readme.md)
 - [GitHub Education Resources](docs/W-education.md)
 
-### Part 9: Deep Dive Topics
+### Advanced Branch (optional): Deep Dive Topics
+- [W Series Overview: Where to Start with Advanced Topics](docs/W1-advanced-topics-overview.md)
 - [GitHub Copilot Complete Guide](docs/X1-github-copilot-complete-guide.md)
 - [Machine Learning Workflows on GitHub](docs/X2-ml-workflow-github.md)
 - [Frontend Developer's GitHub Workflow](docs/X3-frontend-github-workflow.md)
@@ -172,7 +199,7 @@ After the core and advanced lessons, follow a 7-day capstone and independently d
 - [Open Source Project Management Guide](docs/Y1-open-source-project-management.md)
 - [Open Source Capstone: Ship a Maintainable RepoPulse](docs/Y2-open-source-capstone.md)
 
-### Part 10: Hands-on Exercises
+### Hands-on Exercises (each mapped to a chapter)
 - [Exercise 1: Create Your First Repository](exercises/exercise-1-create-repo.md)
 - [Exercise 2: Branch and Merge Practice](exercises/exercise-2-branch-merge.md)
 - [Exercise 3: Pull Request Workflow](exercises/exercise-3-pull-request.md)
@@ -232,7 +259,7 @@ After the core and advanced lessons, follow a 7-day capstone and independently d
 
 | 📚 Tutorials | 🧪 Exercises | 📝 Word Count | 📁 Total Files |
 |:-------:|:-------:|:-----------:|:---------:|
-| 111 | 39 | 273,908 | 319 |
+| 111 | 39 | 192,210 | 319 |
 
 ---
 

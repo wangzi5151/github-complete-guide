@@ -1,5 +1,7 @@
 # Exercise 9: Git Stash in Practice
 
+> **Related chapter**: [The Undo Button: Wrong Files, Wrong Commits, Deleted Branches](../docs/13-undo.md) · **When to do it**: after that chapter
+
 ## Learning Objectives
 
 - Master the basic operations of git stash
@@ -172,3 +174,8 @@ git stash apply <commit-hash>
 ## Next Steps
 
 After completing this exercise, please continue to [Exercise 10: Interactive Rebase in Practice](exercise-10-interactive-rebase.md)
+
+---
+
+<!-- ex-nav -->
+**Previous exercise**: [Exercise 8: Setting Up GitHub Discussions](exercise-8-discussions.md) · **Next exercise**: [Exercise 10: Interactive Rebase in Practice](exercise-10-interactive-rebase.md)

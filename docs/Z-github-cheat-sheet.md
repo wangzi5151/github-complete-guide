@@ -1,5 +1,9 @@
 # GitHub 速查表
 
+> **层次**：工具参考（查阅） · 不属于 00–29 主线，按需查阅
+>
+> **怎么读**：这一篇是查阅型内容，遇到问题按标题定位，不必从头读到尾。
+
 > 本章提供 GitHub 常用命令和操作的快速参考。
 
 ---
@@ -792,5 +796,10 @@ assignees: ''
 ```
 
 ---
+<!-- side-nav -->
+**上一篇**：[GitHub 项目实战案例](V-practical-examples.md) · [返回主线目录](../README.md)
 
-**上一篇：[附录 F：GitHub 快捷键指南](F-shortcuts.md) | 下一篇：[附录 B：Git 别名配置](B-git-aliases.md)**
+---
+
+<!-- nav-extra -->
+**下一篇**：[返回主线目录](../README.md)

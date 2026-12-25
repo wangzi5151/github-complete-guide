@@ -1,5 +1,9 @@
 # GitHub Project Practical Examples
 
+> **Layer**: Reference (lookup) · outside the 00–29 main line
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 ## Example 1: Personal Blog
 
 ### Goal
@@ -390,7 +394,7 @@ jobs:
 
 ---
 
-## Summary
+## What to remember
 
 These examples demonstrate GitHub's application in different scenarios:
 
@@ -399,3 +403,8 @@ These examples demonstrate GitHub's application in different scenarios:
 3. **Team Collaboration**: Branch protection, Issue templates
 4. **Automation**: GitHub Actions
 5. **Full Stack Applications**: Monorepo management
+
+---
+
+<!-- side-nav -->
+**Previous**: [Git Visualization Tools Introduction](U-git-clients.md) · **Next**: [GitHub Cheat Sheet](Z-github-cheat-sheet.md) · [Back to main README](../README.md)

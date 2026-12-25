@@ -1,5 +1,9 @@
 # 中国开发者常见问题
 
+> **层次**：工具参考（查阅） · 不属于 00–29 主线，按需查阅
+>
+> **怎么读**：这一篇是查阅型内容，遇到问题按标题定位，不必从头读到尾。
+
 ## 账号相关
 
 ### Q: GitHub 账号注册收不到验证码？
@@ -253,3 +257,8 @@ gh pr create --title "New feature" --body "Description"
 2. 提交 [Issue](https://github.com/wangzi5151/github-complete-guide/issues)
 3. 搜索 [Stack Overflow](https://stackoverflow.com/questions/tagged/git)
 4. 查看 [GitHub 文档](https://docs.github.com)
+
+---
+
+<!-- side-nav -->
+**上一篇**：[国内 Git 托管平台](R-china-platforms.md) · **下一篇**：[中文 Git/GitHub 术语对照表](T-chinese-glossary.md) · [返回主线目录](../README.md)

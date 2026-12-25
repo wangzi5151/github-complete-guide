@@ -1,5 +1,9 @@
 # Machine Learning Workflow on GitHub
 
+> **Layer**: Advanced branch (optional) · read after the related main-line chapter
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 > This document is aimed at Chinese developers, providing a comprehensive introduction to building efficient machine learning development workflows on GitHub.
 
 ---
@@ -2487,3 +2491,8 @@ The machine learning workflow on GitHub has formed a complete ecosystem, from da
 > **Document Version:** v1.0  
 > **Last Updated:** 2025  
 > **Author:** GitHub Chinese Developer Community
+
+---
+
+<!-- side-nav -->
+**Previous**: [GitHub Copilot Complete Guide](X1-github-copilot-complete-guide.md) · **Next**: [GitHub Workflow for Frontend Developers](X3-frontend-github-workflow.md) · [Back to main README](../README.md)

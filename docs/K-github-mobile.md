@@ -1,5 +1,9 @@
 # GitHub Mobile 介绍
 
+> **层次**：工具参考（查阅） · 不属于 00–29 主线，按需查阅
+>
+> **怎么读**：这一篇是查阅型内容，遇到问题按标题定位，不必从头读到尾。
+
 ## 什么是 GitHub Mobile？
 
 GitHub Mobile 是 GitHub 的官方移动应用，让你在手机上管理代码、审查 PR、处理 Issue 等。
@@ -173,3 +177,8 @@ GitHub Mobile 是 GitHub 的官方移动应用，让你在手机上管理代码�
 
 - [GitHub Mobile 官方文档](https://docs.github.com/en/mobile)
 - [GitHub Mobile 快速入门](https://docs.github.com/en/mobile/getting-started-with-github-mobile)
+
+---
+
+<!-- side-nav -->
+**上一篇**：[GitHub Packages 介绍](J-github-packages.md) · **下一篇**：[GitHub Sponsors 介绍](L-github-sponsors.md) · [返回主线目录](../README.md)

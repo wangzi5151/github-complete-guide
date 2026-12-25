@@ -1,8 +1,10 @@
 # Exercise 21: GitHub Copilot Basics in Practice
 
+> **Related chapter**: [GitHub Copilot Introduction](../docs/H-github-copilot.md) · **When to do it**: after that chapter
+
 ## Learning Objectives
 
-Through this exercise, you will master the following skills:
+After this exercise you should be able to:
 
 - Setting up the GitHub Copilot development environment
 - Using Copilot for code auto-completion
@@ -491,6 +493,11 @@ Copilot's generated code may not always be correct. You should:
 - Provide type hints
 - Keep code context complete
 
-## Summary
+## Final check
 
-Through this exercise, you learned how to use GitHub Copilot to improve development efficiency. Copilot can not only complete code but also help you write tests, generate documentation, and review code. Remember, Copilot is an auxiliary tool — the generated code still needs human review and verification. Using Copilot Chat effectively can help you better understand and improve your code. In practice, it's recommended to integrate Copilot into your daily development workflow and let it become your reliable programming assistant. As you gain more experience, you'll find that Copilot can significantly boost your programming efficiency and code quality. At the same time, be aware that Copilot-generated code may have copyright or security issues, so exercise caution when using it in commercial projects. Maintain your enthusiasm for learning new technology, keep exploring Copilot's new features and techniques, and you will go further in your software development journey.
+Back in a project you actually write, let Copilot complete a function, then ask Chat to explain it and point out one possible issue. Record what needs human confirmation before using Copilot again.
+
+---
+
+<!-- ex-nav -->
+**Previous exercise**: [Exercise 20: GitHub Projects Board Management](exercise-20-project-board.md) · **Next exercise**: [Exercise 22: Setting Up Dependabot for Automatic Dependency Updates](exercise-22-dependabot-setup.md)

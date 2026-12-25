@@ -1,6 +1,10 @@
 # Git 内部机制深度解析
 
-> 本章将深入探讨 Git 的内部工作机制，从对象数据库到传输协议，从索引格式到安全机制，帮助你真正理解 Git 的底层原理。
+> **层次**：进阶支线（选读） · 读完主线相关章节再查
+>
+> **怎么读**：这一篇是查阅型内容，遇到问题按标题定位，不必从头读到尾。
+
+> 这一篇拆 Git 的对象数据库、传输协议、索引格式和安全机制，适合想真正理解底层的人。
 
 ---
 
@@ -2848,7 +2852,7 @@ git help repository-layout
 
 ---
 
-## 总结
+## 这一篇要记住的
 
 本章深入探讨了 Git 的内部机制，包括：
 
@@ -2872,3 +2876,8 @@ git help repository-layout
 ---
 
 > **下一章**: [Git 性能优化完全指南](./X12-git-performance-optimization.md)
+
+---
+
+<!-- side-nav -->
+**上一篇**：[微服务架构的 GitHub 管理](X10-microservices-github.md) · **下一篇**：[Git 性能优化完全指南](X12-git-performance-optimization.md) · [返回主线目录](../README.md)

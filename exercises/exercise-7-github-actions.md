@@ -1,5 +1,7 @@
 # 练习 7：使用 GitHub Actions
 
+> **对应章节**：[GitHub Actions：让机器每次替你检查 `my-site`](../docs/19-github-actions.md) · **建议时机**：读完这一章再做
+
 ## 目标
 
 学习如何创建和使用 GitHub Actions 工作流。
@@ -191,3 +193,8 @@ jobs:
 ## 下一步
 
 [练习 8：设置 GitHub Discussions →](exercise-8-discussions.md)
+
+---
+
+<!-- ex-nav -->
+**上一个练习**：[练习 6：参与开源项目](exercise-6-open-source.md) · **下一个练习**：[练习 8：设置 GitHub Discussions](exercise-8-discussions.md)

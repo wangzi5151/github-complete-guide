@@ -1,8 +1,10 @@
 # 练习 25：Git Submodules 实战
 
+> **对应章节**：[Git Submodules 完全指南](../docs/W4-git-submodules.md) · **建议时机**：读完这一章再做
+
 ## 学习目标
 
-通过本次练习，你将掌握以下技能：
+做完这个练习，你应该能：
 
 - 理解 Git Submodules 的概念和使用场景
 - 添加 Submodule 到项目中
@@ -775,6 +777,11 @@ git submodule update --init --recursive
 git submodule foreach 'echo $name: $(git rev-parse HEAD)'
 ```
 
-## 总结
+## 做完检查
 
-通过本次练习，你学会了如何使用 Git Submodules 来管理项目的外部依赖。Submodules 提供了一种精确控制依赖版本的方式，特别适合管理独立开发的组件。虽然 Submodules 的使用有一定的复杂性，但掌握它对于管理大型项目和多仓库协作非常有价值。同时，你也了解了 Subtree 作为替代方案的使用方式，可以根据项目需求选择合适的工具。在实际工作中，建议根据项目的规模、团队的工作流程、以及依赖的特性来选择合适的方案。对于需要独立版本控制和清晰代码边界的组件，Submodules 是更好的选择；对于简单的代码共享需求，Subtree 可能更加方便。无论选择哪种方案，都需要在团队中建立明确的使用规范和文档，确保所有成员都能正确地使用这些工具。持续学习和实践这些 Git 高级功能，将帮助你成为一名更出色的软件工程师。
+在克隆出的项目里跑 `git submodule status`，再把子模块更新到新提交，观察父仓库 `git status` 的变化；记住父仓库记录的是子模块的提交 SHA，不是分支名。
+
+---
+
+<!-- ex-nav -->
+**上一个练习**：[练习 24：创建 Issue 表单和 PR 模板](exercise-24-issue-forms.md) · **下一个练习**：[练习 26：创建可复用 GitHub Actions 工作流](exercise-26-reusable-workflows.md)

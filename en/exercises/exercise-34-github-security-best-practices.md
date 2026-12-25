@@ -1,5 +1,7 @@
 # Exercise 34: GitHub Security Best Practices
 
+> **Related chapter**: [Security and Permissions: Deleting the File Is Too Late](../docs/28-security-permissions.md) · **When to do it**: after that chapter
+
 ## Objectives
 
 Learn how to implement security best practices in GitHub projects to protect code and data.
@@ -366,3 +368,8 @@ gh api repos/{owner}/{repo}/branches/main/protection
 ---
 
 **Previous: [Exercise 33: GitHub API Integration](exercise-33-github-api-integration.md) | Next: [Exercise 35: GitHub Team Collaboration](exercise-35-github-team-collaboration.md)**
+
+---
+
+<!-- ex-nav -->
+**Previous exercise**: [Exercise 33: GitHub API Integration](exercise-33-github-api-integration.md) · **Next exercise**: [Exercise 35: GitHub Team Collaboration](exercise-35-github-team-collaboration.md)

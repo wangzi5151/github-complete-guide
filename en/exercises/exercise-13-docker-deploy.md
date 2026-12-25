@@ -1,5 +1,7 @@
 # Exercise 13: Docker Deployment in Practice
 
+> **Related chapter**: [Docker + GitHub Actions Containerization Workflow](../docs/W17-docker-actions.md) · **When to do it**: after that chapter
+
 ## Learning Objectives
 
 - Write a Dockerfile
@@ -89,3 +91,8 @@ jobs:
 ## Next Step
 
 Continue to [Exercise 14: Security Scanning in Practice](exercise-14-security-scan.md)
+
+---
+
+<!-- ex-nav -->
+**Previous exercise**: [Exercise 12: CI/CD Pipeline in Practice](exercise-12-cicd-pipeline.md) · **Next exercise**: [Exercise 14: Security Scan Practice](exercise-14-security-scan.md)

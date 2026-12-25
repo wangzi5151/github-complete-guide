@@ -1,5 +1,9 @@
 # 数据库 CI/CD 工作流
 
+> **层次**：进阶支线（选读） · 读完主线相关章节再查
+>
+> **怎么读**：这一篇是查阅型内容，遇到问题按标题定位，不必从头读到尾。
+
 ## 数据库迁移管理
 
 ### 使用 Prisma
@@ -249,5 +253,5 @@ jobs:
 - [Liquibase 文档](https://www.liquibase.org/documentation)
 
 ---
-
-**上一篇：[GitHub Code Search 高级搜索](W18-code-search.md) | 下一篇：[Feature Flags 功能开关](W20-feature-flags.md)**
+<!-- side-nav -->
+**上一篇**：[GitHub Code Search 高级搜索](W18-code-search.md) · **下一篇**：[Feature Flags 功能开关](W20-feature-flags.md) · [返回主线目录](../README.md)

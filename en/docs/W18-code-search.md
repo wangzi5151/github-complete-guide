@@ -1,5 +1,9 @@
 # GitHub Code Search Advanced Search
 
+> **Layer**: Advanced branch (optional) · read after the related main-line chapter
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 ## Search Syntax
 
 ### Basic Search
@@ -235,3 +239,8 @@ const todos = await searchCode("TODO repo:owner/repo");
 - [GitHub Code Search Documentation](https://docs.github.com/en/search-github/github-code-search)
 - [Search Syntax Documentation](https://docs.github.com/en/search-github/github-code-search/understanding-github-code-search-syntax)
 - [Search API Documentation](https://docs.github.com/en/rest/search)
+
+---
+
+<!-- side-nav -->
+**Previous**: [Docker + GitHub Actions Containerization Workflow](W17-docker-actions.md) · **Next**: [Database CI/CD Workflow](W19-database-cicd.md) · [Back to main README](../README.md)

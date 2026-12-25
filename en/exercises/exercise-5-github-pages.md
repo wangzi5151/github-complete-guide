@@ -1,5 +1,7 @@
 # Exercise 5: Deploying Websites with GitHub Pages
 
+> **Related chapter**: [GitHub Pages: Turn `my-site` into a URL You Can Send Friends](../docs/20-github-pages.md) · **When to do it**: after that chapter
+
 ## Goal
 
 Learn to deploy static websites using GitHub Pages.
@@ -199,3 +201,8 @@ jobs:
 ## Next Steps
 
 [Exercise 6: Contributing to Open Source Projects →](exercise-6-open-source.md)
+
+---
+
+<!-- ex-nav -->
+**Previous exercise**: [Exercise 4: Fix Merge Conflict](exercise-4-fix-conflict.md) · **Next exercise**: [Exercise 6: Participating in Open Source Projects](exercise-6-open-source.md)

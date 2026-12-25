@@ -1,5 +1,9 @@
 # GitHub Discussions Introduction
 
+> **Layer**: Reference (lookup) · outside the 00–29 main line
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 ## What is GitHub Discussions?
 
 GitHub Discussions is a community-oriented Q&A and discussion platform, similar to forums. It allows teams, communities and users to discuss around projects.
@@ -144,3 +148,8 @@ Use Issue labels to categorize discussions.
 
 - [GitHub Discussions Official Documentation](https://docs.github.com/en/discussions)
 - [Community Management with Discussions](https://docs.github.com/en/discussions/collaborating-with-your-community-using-discussions)
+
+---
+
+<!-- side-nav -->
+**Previous**: [GitHub Copilot Introduction](H-github-copilot.md) · **Next**: [GitHub Packages Introduction](J-github-packages.md) · [Back to main README](../README.md)

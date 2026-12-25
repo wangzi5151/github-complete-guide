@@ -1,5 +1,9 @@
 # GitHub Models AI/ML Platform
 
+> **Layer**: Advanced branch (optional) · read after the related main-line chapter
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 ## What is GitHub Models?
 
 GitHub Models is an AI model platform provided by GitHub, allowing you to use and test various AI models directly on GitHub.
@@ -228,3 +232,8 @@ A: Model-generated content may be inaccurate, recommend human review, especially
 - [GitHub Models Documentation](https://docs.github.com/en/github-models)
 - [Available Models](https://docs.github.com/en/github-models/available-models)
 - [API Reference](https://docs.github.com/en/github-models/reference)
+
+---
+
+<!-- side-nav -->
+**Previous**: [GitHub Advanced Security](W10-advanced-security.md) · **Next**: [Monorepo Management](W12-monorepo.md) · [Back to main README](../README.md)

@@ -1,5 +1,9 @@
 # GitHub Rulesets 介绍
 
+> **层次**：进阶支线（选读） · 读完主线相关章节再查
+>
+> **怎么读**：这一篇是查阅型内容，遇到问题按标题定位，不必从头读到尾。
+
 ## 什么是 Rulesets？
 
 GitHub Rulesets 是分支保护规则的下一代替代方案。它提供了更灵活的方式来控制分支和标签的推送、合并和删除操作。
@@ -199,5 +203,5 @@ A: 是的，Ruleset 会立即应用到符合条件的现有分支。
 - [分支保护规则迁移指南](https://docs.github.com/en/repositories/configuring-your-repository/managing-rules/migrating-to-rulesets)
 
 ---
-
-**上一篇：[GitHub Projects 项目管理](21-github-projects.md) | 下一篇：[Fork 与开源贡献](22-fork-contribute.md)**
+<!-- side-nav -->
+**上一篇**：[Git Submodules 完全指南](W4-git-submodules.md) · **下一篇**：[双语 README 指南](W6-bilingual-readme.md) · [返回主线目录](../README.md)

@@ -1,6 +1,10 @@
 # GitHub 开源项目管理完全指南
 
-> 本章将详细介绍如何使用 GitHub 管理开源项目，包括项目规划、社区建设、贡献者管理、版本发布、文档编写、营销推广等方面。
+> **层次**：进阶支线（选读） · 读完主线相关章节再查
+>
+> **怎么读**：这一篇是查阅型内容，遇到问题按标题定位，不必从头读到尾。
+
+> 这一篇讲怎么用 GitHub 管理开源项目：规划、社区、贡献者、发布和推广。
 
 ---
 
@@ -986,5 +990,5 @@ SOFTWARE.
 - [Welcome](https://github.com/behaviorbot/welcome)
 
 ---
-
-**上一篇：[GitHub 技术写作指南](X8-technical-writing-github.md) | 下一篇：[GitHub 认证考试](W30-certification.md)**
+<!-- side-nav -->
+**上一篇**：[GitHub Copilot 代码审查指南](X16-copilot-code-review.md) · **下一篇**：[开源项目毕业设计：从零发布一个可维护的 RepoPulse](Y2-open-source-capstone.md) · [返回主线目录](../README.md)

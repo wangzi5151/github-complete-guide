@@ -1,5 +1,7 @@
 # 练习 36：GitHub Pages 静态详情页公网验收
 
+> **对应章节**：[GitHub Pages：把 `my-site` 变成一个能发给朋友的网址](../docs/20-github-pages.md) · **建议时机**：读完这一章再做
+
 ## 目标
 
 创建一个带详情页的静态网站，通过 GitHub Actions 部署到 GitHub Pages，并使用公网 URL 验收部署结果。
@@ -205,3 +207,8 @@ echo "公网验收通过"
 ## 下一步
 
 为详情页添加图片、样式和第三个产品，并在工作流中加入 HTML 链接检查。
+
+---
+
+<!-- ex-nav -->
+**上一个练习**：[练习 35：GitHub 团队协作](exercise-35-github-team-collaboration.md) · **下一个练习**：[练习 37：配置 Dependabot 并安全合并补丁更新](exercise-37-dependabot-automerge.md)

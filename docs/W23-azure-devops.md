@@ -1,5 +1,9 @@
 # GitHub + Azure DevOps 集成
 
+> **层次**：进阶支线（选读） · 读完主线相关章节再查
+>
+> **怎么读**：这一篇是查阅型内容，遇到问题按标题定位，不必从头读到尾。
+
 ## 为什么集成 Azure DevOps？
 
 Azure DevOps 是微软的企业级 DevOps 平台，与 GitHub 深度集成，提供完整的 ALM（应用生命周期管理）。
@@ -219,5 +223,5 @@ npm publish
 - [Azure GitHub 集成](https://docs.microsoft.com/en-us/azure/developer/github/)
 
 ---
-
-**上一篇：[DevOps 实战](W15-devops.md) | 下一篇：[GitHub Copilot 企业培训](W24-copilot-training.md)**
+<!-- side-nav -->
+**上一篇**：[开源项目商业化运营](W22-open-source-business.md) · **下一篇**：[GitHub Copilot 企业培训指南](W24-copilot-training.md) · [返回主线目录](../README.md)

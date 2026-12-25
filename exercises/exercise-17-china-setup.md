@@ -1,5 +1,7 @@
 # 练习 17：国内环境配置实战
 
+> **对应章节**：[GitHub 国内加速指南](../docs/Q-china-acceleration.md) · **建议时机**：读完这一章再做
+
 ## 学习目标
 
 - 配置国内加速方案
@@ -110,3 +112,8 @@ docker info | grep -A 5 "Registry Mirrors"
 ## 下一步
 
 恭喜完成所有练习！你现在可以在国内环境下高效使用 GitHub。
+
+---
+
+<!-- ex-nav -->
+**上一个练习**：[练习 16：Monorepo 管理实战](exercise-16-monorepo.md) · **下一个练习**：[练习 18：GitHub 企业配置实战](exercise-18-enterprise-setup.md)

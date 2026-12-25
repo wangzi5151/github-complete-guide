@@ -9,7 +9,7 @@
  ║                                                              ║
  ║     Git 小白 → GitHub 入门 → Actions 自动化 → 开源贡献        ║
  ║                                                              ║
- ║     111 篇教程 · 39 个实战练习 · 273,908 汉字 · 完全免费           ║
+ ║     111 篇教程 · 39 个实战练习 · 192,210 汉字 · 完全免费           ║
  ║                                                              ║
  ╚══════════════════════════════════════════════════════════════╝
 ```
@@ -18,9 +18,23 @@
 
 # 🇨🇳 GitHub 中文完全指南
 
-> 面向中文开发者的 GitHub 完全指南：从 Git/GitHub 入门，到 Actions、AI、DevOps、开源协作，包含 111 篇教程与 39 个实战练习，共 273,908 个汉字。
+> 面向中文开发者的 GitHub 完全指南：从 Git/GitHub 入门，到 Actions、AI、DevOps、开源协作，包含 111 篇教程与 39 个实战练习，共 192,210 个汉字。
 
 ⭐ **如果这个项目帮助了你，欢迎 [Star](https://github.com/wangzi5151/github-complete-guide) 支持！**
+
+---
+
+## 🧭 这本书怎么读：三层结构
+
+| 层次 | 包含 | 怎么读 |
+|---|---|---|
+| **核心主线（必读）** | 第 00–29 章，共 30 章 | 从第 00 章开始按顺序读，边读边敲 |
+| **工具参考（查阅）** | A–V、Z 等字母系列，以及 00-* 阶段导读 | 遇到问题按标题查，不必通读 |
+| **进阶支线（选读）** | W、X、Y 系列 | 主线学完后按工作方向选读 |
+
+主线围绕一个项目 **`my-site`** 展开：从建本地仓库、第一次提交、开分支、解决冲突，到推到 GitHub、开 Issue、提 PR、配 Actions、开 Pages、打 v1.0.0 标签。每章开头写明“解决什么问题、和上一章什么关系”，结尾给出下一章和对应练习。
+
+如果你只有 30 秒：先看 [前言](docs/00-preface.md) → [第 00 章](docs/00-what-is-version-control.md)，或者直接打开 [学习路线图](BEGINNER.md)。
 
 ---
 
@@ -41,18 +55,18 @@
 
 ## 🎯 新手从这里开始
 
-> 不知道从哪看起？按这 6 步走，从零到会用 GitHub。
+> 不知道从哪看起？按这 6 步走，每一步都在同一个 `my-site` 项目上继续。
 
 | 步骤 | 学什么 | 教程链接 |
 |:----:|--------|----------|
-| 1 | Git 是什么？为什么要用版本控制？ | [开始学习](docs/00-what-is-version-control.md) |
-| 2 | GitHub 是什么？它能做什么？ | [开始学习](docs/01-what-is-github.md) |
-| 3 | 安装 Git 并注册 GitHub 账号 | [开始学习](docs/00-git-installation-guide.md) |
-| 4 | 创建你的第一个仓库 | [开始学习](exercises/exercise-1-create-repo.md) |
-| 5 | 上传你的第一个项目 | [开始学习](docs/08-add-commit.md) |
-| 6 | 学会 Pull Request 协作 | [开始学习](exercises/exercise-3-pull-request.md) |
+| 1 | 版本控制解决什么，Git 和 GitHub 各管什么 | [第 00 章](docs/00-what-is-version-control.md) |
+| 2 | GitHub 是什么，项目最后放在哪 | [第 01 章](docs/01-what-is-github.md) |
+| 3 | 安装 Git、注册账号、配 SSH 和身份 | [第 02 章](docs/02-install-git.md) → [第 05 章](docs/05-git-config.md) |
+| 4 | 创建 `my-site` 并做出第一个提交 | [第 07 章](docs/07-init-clone.md) → [第 08 章](docs/08-add-commit.md) |
+| 5 | 推到 GitHub，用 Issue 记录问题 | [第 14 章](docs/14-create-repo.md) → [第 16 章](docs/16-issues.md) |
+| 6 | 用 Pull Request 完成一次真实协作 | [第 17 章](docs/17-pull-requests.md) |
 
-📘 **需要更完整的学习路线？** → 看 [🎯 新手学习路线图](BEGINNER.md)
+📘 **需要更完整的学习路线？** → 看 [🎯 新手学习路线图](BEGINNER.md)（Level 1–5 与第 00–29 章一一对应）
 
 ---
 
@@ -73,14 +87,18 @@
 
 > **网页目录顺序说明：** Pages 首页按文件名中的数字自然排序，编号 2 会排在编号 10 前面；教程章节和实战练习按编号顺序浏览。README 下方的目录也按学习路线分部分排列。
 
-### 第一部分：基础准备
+### 核心主线（必读）：00–29 章
+
+#### 第一部分：基础准备
+- [前言：这本指南怎么读](docs/00-preface.md)
+- [第 00 章：版本控制到底解决什么](docs/00-what-is-version-control.md)
 - [什么是 GitHub？](docs/01-what-is-github.md)
 - [安装与配置 Git](docs/02-install-git.md)
 - [注册 GitHub 账号](docs/03-signup-github.md)
 - [配置 SSH 密钥](docs/04-ssh-keys.md)
 - [Git 基本配置](docs/05-git-config.md)
 
-### 第二部分：Git 核心命令
+#### 第二部分：Git 核心命令
 - [Git 工作原理](docs/06-how-git-works.md)
 - [创建与克隆仓库](docs/07-init-clone.md)
 - [暂存与提交](docs/08-add-commit.md)
@@ -90,7 +108,7 @@
 - [解决冲突](docs/12-resolve-conflicts.md)
 - [撤销操作](docs/13-undo.md)
 
-### 第三部分：GitHub 核心功能
+#### 第三部分：GitHub 核心功能
 - [创建和管理仓库](docs/14-create-repo.md)
 - [README 与文档](docs/15-readme-docs.md)
 - [Issue 问题追踪](docs/16-issues.md)
@@ -100,7 +118,7 @@
 - [GitHub Pages 静态网站](docs/20-github-pages.md)
 - [GitHub Projects 项目管理](docs/21-github-projects.md)
 
-### 第四部分：协作与进阶
+#### 第四部分：协作与发布
 - [Fork 与开源贡献](docs/22-fork-contribute.md)
 - [团队协作最佳实践](docs/23-team-collaboration.md)
 - [Git 工作流](docs/24-git-workflow.md)
@@ -110,8 +128,16 @@
 - [安全与权限管理](docs/28-security-permissions.md)
 - [GitHub API 与 Webhooks](docs/29-api-webhooks.md)
 
-### 第五部分：GitHub 生态系统
-- [W 系列总览：进阶专题从哪看起](docs/W1-advanced-topics-overview.md)
+### 工具参考（查阅）：阶段导读
+- [阶段导读：安装 Git 与初始配置](docs/00-git-installation-guide.md)
+- [阶段导读：注册账号与账号安全](docs/00-github-signup-guide.md)
+- [阶段导读：Git 基础命令地图](docs/00-git-basics-guide.md)
+- [阶段导读：GitHub 功能地图](docs/00-github-features-guide.md)
+- [阶段导读：协作与开源地图](docs/00-team-collaboration-guide.md)
+- [阶段导读：安全与自动化地图](docs/00-security-devops-guide.md)
+- [阶段导读：进阶支线怎么选](docs/00-advanced-features-guide.md)
+
+### 工具参考（查阅）：生态与外围功能
 - [GitHub Copilot 介绍](docs/H-github-copilot.md)
 - [GitHub Copilot 进阶功能](docs/W7-copilot-advanced.md)
 - [GitHub Copilot Extensions 开发](docs/W8-copilot-extensions-dev.md)
@@ -125,7 +151,7 @@
 - [GitHub Models AI/ML](docs/W11-github-models.md)
 - [Git 可视化工具介绍](docs/U-git-clients.md)
 
-### 第六部分：安全与 DevOps
+### 进阶支线（选读）：安全与 DevOps
 - [GitHub 安全最佳实践](docs/O-security-best-practices.md)
 - [GitHub Advanced Security](docs/W10-advanced-security.md)
 - [供应链安全（SLSA/SBOM）](docs/W13-supply-chain-security.md)
@@ -138,7 +164,7 @@
 - [数据库 CI/CD 工作流](docs/W19-database-cicd.md)
 - [Feature Flags 功能开关](docs/W20-feature-flags.md)
 
-### 第七部分：企业与商业化
+### 进阶支线（选读）：企业与商业化
 - [GitHub Enterprise 企业版功能](docs/W16-github-enterprise.md)
 - [GitHub App 开发指南](docs/W14-github-app-dev.md)
 - [GitHub 企业治理](docs/W25-enterprise-governance.md)
@@ -152,20 +178,21 @@
 - [GitHub 开源指南](docs/W29-open-source-guide.md)
 - [GitHub 认证考试](docs/W30-certification.md)
 
-### 第八部分：中国开发者专区
+### 工具参考（查阅）：中国开发者专区
 - [GitHub 国内加速指南](docs/Q-china-acceleration.md)
 - [GitHub 国内直连完全指南](docs/Q2-china-direct-access.md)
 - [国内 Git 托管平台](docs/R-china-platforms.md)
 - [中国开发者常见问题](docs/S-china-faq.md)
 - [中文 Git/GitHub 术语对照表](docs/T-chinese-glossary.md)
 
-### 第九部分：实战案例
+### 进阶支线（选读）：实战案例
 - [项目实战案例](docs/V-practical-examples.md)
 - [大型开源项目管理案例分析](docs/X13-real-world-project-case-studies.md)
 - [双语 README 指南](docs/W6-bilingual-readme.md)
 - [GitHub 教育资源](docs/W-education.md)
 
-### 第十部分：专题深入
+### 进阶支线（选读）：专题深入
+- [W 系列总览：进阶专题从哪看起](docs/W1-advanced-topics-overview.md)
 - [GitHub Copilot 完全指南](docs/X1-github-copilot-complete-guide.md)
 - [GitHub 上的机器学习工作流](docs/X2-ml-workflow-github.md)
 - [前端开发者的 GitHub 工作流](docs/X3-frontend-github-workflow.md)
@@ -184,7 +211,7 @@
 - [GitHub 开源项目管理完全指南](docs/Y1-open-source-project-management.md)
 - [开源项目毕业设计：从零发布一个可维护的 RepoPulse](docs/Y2-open-source-capstone.md)
 
-### 第十一部分：实战练习
+### 实战练习（与主线章节一一对应）
 - [练习 1：创建你的第一个仓库](exercises/exercise-1-create-repo.md)
 - [练习 2：分支与合并练习](exercises/exercise-2-branch-merge.md)
 - [练习 3：Pull Request 工作流](exercises/exercise-3-pull-request.md)
@@ -244,7 +271,7 @@
 
 | 📚 教程 | 🧪 练习 | 📝 中文字数 | 📁 总文件 |
 |:-------:|:-------:|:-----------:|:---------:|
-| 111 篇 | 39 个 | 273,908 | 319 个 |
+| 111 篇 | 39 个 | 192,210 | 319 个 |
 
 ---
 
@@ -295,7 +322,7 @@ gh repo clone wangzi5151/github-complete-guide
 ║                                                              ║
 ║     Git Beginner → GitHub Basics → Actions Automation → Open Source  ║
 ║                                                              ║
-║     111 Tutorials · 39 Hands-on Exercises · 273,908 Chinese Characters · Free     ║
+║     111 Tutorials · 39 Hands-on Exercises · 192,210 Chinese Characters · Free     ║
 ║                                                              ║
 ╚══════════════════════════════════════════════════════════════╝
 ```
@@ -390,7 +417,6 @@ After the core and advanced lessons, follow a 7-day capstone and independently d
 - [GitHub API and Webhooks](en/docs/29-api-webhooks.md)
 
 ### Part 5: GitHub Ecosystem
-- [W Series Overview: Where to Start with Advanced Topics](en/docs/W1-advanced-topics-overview.md)
 - [GitHub Copilot Introduction](en/docs/H-github-copilot.md)
 - [GitHub Copilot Advanced](en/docs/W7-copilot-advanced.md)
 - [GitHub Copilot Extensions Development](en/docs/W8-copilot-extensions-dev.md)
@@ -516,7 +542,7 @@ After the core and advanced lessons, follow a 7-day capstone and independently d
 
 | 📚 Tutorials | 🧪 Exercises | 📝 Word Count | 📁 Total Files |
 |:-------:|:-------:|:-----------:|:---------:|
-| 111 | 39 | 273,908 | 319 |
+| 111 | 39 | 192,210 | 319 |
 
 ---
 

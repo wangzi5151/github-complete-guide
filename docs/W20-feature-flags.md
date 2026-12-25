@@ -1,5 +1,9 @@
 # Feature Flags 功能开关
 
+> **层次**：进阶支线（选读） · 读完主线相关章节再查
+>
+> **怎么读**：这一篇是查阅型内容，遇到问题按标题定位，不必从头读到尾。
+
 ## 什么是 Feature Flags？
 
 Feature Flags 是一种在运行时控制功能开启/关闭的技术，允许你渐进式地发布新功能。
@@ -188,5 +192,5 @@ function Dashboard() {
 - [Unleash 文档](https://docs.getunleash.io)
 
 ---
-
-**上一篇：[数据库 CI/CD 工作流](W19-database-cicd.md) | 下一篇：[GitHub REST/GraphQL API 实战](W21-api-advanced.md)**
+<!-- side-nav -->
+**上一篇**：[数据库 CI/CD 工作流](W19-database-cicd.md) · **下一篇**：[GitHub REST/GraphQL API 实战](W21-api-advanced.md) · [返回主线目录](../README.md)

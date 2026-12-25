@@ -1,5 +1,7 @@
 # 练习 15：发布管理实战
 
+> **对应章节**：[标签与发布：给 `my-site` 打上 v1.0.0](../docs/25-tags-releases.md) · **建议时机**：读完这一章再做
+
 ## 学习目标
 
 - 使用语义化版本
@@ -84,3 +86,8 @@ changelog:
 ## 下一步
 
 继续 [练习 16：Monorepo 管理实战](exercise-16-monorepo.md)
+
+---
+
+<!-- ex-nav -->
+**上一个练习**：[练习 14：安全扫描实战](exercise-14-security-scan.md) · **下一个练习**：[练习 16：Monorepo 管理实战](exercise-16-monorepo.md)

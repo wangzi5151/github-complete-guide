@@ -1,5 +1,9 @@
 # GitHub REST/GraphQL API 实战
 
+> **层次**：进阶支线（选读） · 读完主线相关章节再查
+>
+> **怎么读**：这一篇是查阅型内容，遇到问题按标题定位，不必从头读到尾。
+
 ## REST API 高级用法
 
 ### 分页处理
@@ -285,5 +289,5 @@ jobs:
 - [Webhooks 文档](https://docs.github.com/en/webhooks)
 
 ---
-
-**上一篇：[Feature Flags 功能开关](W20-feature-flags.md) | 下一篇：[开源项目商业化运营](W22-open-source-business.md)**
+<!-- side-nav -->
+**上一篇**：[Feature Flags 功能开关](W20-feature-flags.md) · **下一篇**：[开源项目商业化运营](W22-open-source-business.md) · [返回主线目录](../README.md)

@@ -1,374 +1,154 @@
-# Install and Configure Git
+# Installing Git: One Chapter for All Three Systems
 
-## Windows Installation (Detailed with Screenshots)
+> **Layer**: Core main line (required) · Chapter 02 / 30 · Project: `my-site`
+>
+> **What this solves**: Get Git installed and confirm that your terminal can actually run it.
+>
+> **Continues from**: The previous chapter introduced GitHub. To sync with it, you first need a working `git` command locally.
+>
+> **Previous**: [What GitHub Is: Where Your Project Will Live](01-what-is-github.md)
 
-### Method 1: Official Download (Recommended)
-
-**Step 1: Open Download Page**
-1. Open browser and visit **https://git-scm.com/download/win**
-2. The page will automatically detect your system and start downloading
-3. If it doesn't download automatically, click **Click here to download manually**
-
-**Step 2: Run Installer**
-1. Find the downloaded file (usually in "Downloads" folder)
-2. Double-click to run `Git-xxx-xxx-bit.exe`
-
-**Step 3: Installation Wizard**
-
-Click through the following steps:
-
-```
-┌─────────────────────────────────────────────┐
-│  Git Setup                                   │
-│                                             │
-│  Welcome to Git Setup                       │
-│                                             │
-│               [Next >]                       │
-└─────────────────────────────────────────────┘
-```
-
-```
-┌─────────────────────────────────────────────┐
-│  GNU General Public License                 │
-│                                             │
-│  [Read license agreement]                   │
-│                                             │
-│               [Next >]                       │
-└─────────────────────────────────────────────┘
-```
-
-```
-┌─────────────────────────────────────────────┐
-│  Select Components                           │
-│                                             │
-│  ☑ Git Bash        ← Command line tool, must select │
-│  ☑ Git GUI         ← Graphical interface tool │
-│  ☑ Git LFS         ← Large file support │
-│  ☑ Associate .git  ← Associate .git files │
-│  ☑ Add Git Bash to ← Add to terminal │
-│    Terminal Explorer                        │
-│                                             │
-│               [Next >]                       │
-└─────────────────────────────────────────────┘
-```
-
-```
-┌─────────────────────────────────────────────┐
-│  Adjusting your PATH environment            │
-│                                             │
-│  ● Use Git from the Windows Command Prompt  │
-│    ← Recommended for most users │
-│  ○ Use Git and optional Unix tools │
-│  ○ Use Git from Git Bash only │
-│                                             │
-│               [Next >]                       │
-└─────────────────────────────────────────────┘
-```
-
-```
-┌─────────────────────────────────────────────┐
-│  Choosing the SSH executable                 │
-│                                             │
-│  ● Use bundled OpenSSH                      │
-│    ← Recommended │
-│  ○ Use external OpenSSH │
-│                                             │
-│               [Next >]                       │
-└─────────────────────────────────────────────┘
-```
-
-```
-┌─────────────────────────────────────────────┐
-│  Configuring the line ending conversions     │
-│                                             │
-│  ● Checkout Windows-style, commit Unix-style│
-│    ← Recommended for Windows users │
-│  ○ Checkout as-is, commit Unix-style │
-│  ○ Checkout as-is, commit as-is │
-│                                             │
-│               [Next >]                       │
-└─────────────────────────────────────────────┘
-```
-
-**Step 4: Complete Installation**
-1. Click **Install** to start installation
-2. Wait for installation to complete
-3. Click **Finish**
-
-### Method 2: Using Winget
-
-```powershell
-# Open Command Prompt or PowerShell
-winget install Git.Git
-```
-
-### Method 3: Using Chocolatey
-
-```powershell
-choco install git
-```
-
-## macOS Installation
-
-### Method 1: Homebrew (Recommended)
-
-**Step 1: Install Homebrew**
-
-```bash
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-```
-
-**Step 2: Install Git**
-
-```bash
-brew install git
-```
-
-### Method 2: Xcode Command Line Tools
-
-```bash
-xcode-select --install
-```
-
-Click **Install** when the dialog appears.
-
-### Method 3: Official Download
-
-1. Visit **https://git-scm.com/download/mac**
-2. Download the installer
-3. Double-click to install
-
-## Linux Installation
-
-### Ubuntu/Debian
-
-```bash
-sudo apt update
-sudo apt install git
-```
-
-### CentOS/RHEL
-
-```bash
-sudo yum install git
-```
-
-### Fedora
-
-```bash
-sudo dnf install git
-```
-
-### Arch Linux
-
-```bash
-sudo pacman -S git
-```
-
-## Verify Installation
-
-### Open Terminal
-
-**Windows:**
-- Press `Win + R`
-- Type `cmd`
-- Press Enter
-
-**macOS:**
-- Press `Command + Space`
-- Type `Terminal`
-- Press Enter
-
-**Linux:**
-- Press `Ctrl + Alt + T`
-
-### Enter Command
+Do not download anything yet. Open a terminal and run:
 
 ```bash
 git --version
 ```
 
-### Expected Output
+If you see something like `git version 2.47.1`, Git is already installed — skip ahead to "What to check after installing". If you get `command not found` (macOS/Linux) or `'git' is not recognized` (Windows), follow the section for your system. Note that `git switch` and `git restore` arrived in Git 2.23, and the main line leans on them, so use 2.30 or newer if you can; 2.40+ is even better.
 
-```
-git version 2.43.0.windows.1
-```
+## Windows
 
-Seeing the version number means installation was successful!
+Download the 64-bit installer from [git-scm.com/download/win](https://git-scm.com/download/win). The wizard has a dozen screens; defaults are fine except three places worth pausing on:
 
-## Initial Configuration
+1. **Adjusting your PATH environment**: choose "Git from the command line and also from 3rd-party software" so PowerShell and VS Code terminals can find `git`.
+2. **Configuring the line ending conversions**: keep the default, "Checkout Windows-style, commit Unix-style line endings". Windows uses `CRLF`, repositories usually store `LF`, and this setting converts between them. If a team has a `.gitattributes`, follow that instead.
+3. **Choosing the default editor**: if you do not know Vim, pick VS Code or Notepad++. Otherwise the first time you forget `-m`, you land in Vim and cannot leave — press `Esc`, type `:q!`, and hit Enter.
 
-### Why Configure?
+After installation, **close every terminal and open a new one**. Also check that "Git Bash" appears in the Start menu; some examples, especially paths and quoting, are smoother there.
 
-Git needs to know who you are so it can record your information with each commit.
+If Windows still cannot find `git`, PATH was probably left unchecked. Re-run the installer and choose "Git from the command line...", or add `C:\Program Files\Git\cmd` to PATH manually and restart the terminal.
 
-### Set Username
+## macOS
 
-```bash
-git config --global user.name "Your Name"
-```
-
-**Example:**
-```bash
-git config --global user.name "John Doe"
-```
-
-### Set Email
+The simplest route is the command line tools:
 
 ```bash
-git config --global user.email "your@email.com"
-```
-
-**Example:**
-```bash
-git config --global user.email "johndoe@example.com"
-```
-
-⚠️ **Important: The email must match your GitHub account email!**
-
-### Set Default Branch Name
-
-```bash
-git config --global init.defaultBranch main
-```
-
-### Set Default Editor
-
-```bash
-# If using VS Code
-git config --global core.editor "code --wait"
-
-# If using Vim
-git config --global core.editor "vim"
-
-# If using Nano
-git config --global core.editor "nano"
-```
-
-### Enable Color Output
-
-```bash
-git config --global color.ui auto
-```
-
-### Configure Line Ending Handling
-
-```bash
-# Windows users
-git config --global core.autocrlf true
-
-# macOS/Linux users
-git config --global core.autocrlf input
-```
-
-### Configure Chinese Filenames
-
-```bash
-# Prevent Chinese filenames from displaying as garbled text
-git config --global core.quotepath false
-```
-
-## View Configuration
-
-### View All Configuration
-
-```bash
-git config --list
-```
-
-### View Specific Configuration
-
-```bash
-# View username
-git config user.name
-
-# View email
-git config user.email
-
-# View editor
-git config core.editor
-```
-
-### Configuration File Locations
-
-| Level | File Location | Description |
-|-------|--------------|-------------|
-| `--system` | `/etc/gitconfig` | System-level configuration |
-| `--global` | `~/.gitconfig` | User-level configuration (recommended) |
-| `--local` | `.git/config` | Repository-level configuration |
-
-**Priority:** `local` > `global` > `system`
-
-## Advanced Configuration
-
-### Set Git Aliases
-
-```bash
-# Common aliases
-git config --global alias.st status
-git config --global alias.co checkout
-git config --global alias.br branch
-git config --global alias.ci commit
-git config --global alias.lg "log --oneline --graph --all"
-git config --global alias.last "log -1 HEAD"
-git config --global alias.unstage "reset HEAD --"
-```
-
-### Configure Proxy
-
-```bash
-# HTTP proxy
-git config --global http.proxy http://127.0.0.1:7890
-git config --global https.proxy http://127.0.0.1:7890
-
-# SOCKS5 proxy
-git config --global http.proxy socks5://127.0.0.1:7890
-git config --global https.proxy socks5://127.0.0.1:7890
-
-# Remove proxy
-git config --global --unset http.proxy
-git config --global --unset https.proxy
-```
-
-## Common Issues
-
-### Q: Can't find git command after Windows installation?
-
-**Solution:**
-1. Reopen Command Prompt
-2. Check PATH environment variable
-3. Reinstall Git, make sure to check "Add Git to PATH"
-
-### Q: macOS shows "command not found: git"?
-
-**Solution:**
-```bash
-# Install Xcode Command Line Tools
 xcode-select --install
+```
 
-# Or install using Homebrew
+A window pops up; when it finishes you have `git`. That version lags a little behind upstream but works fine. For the newest version use Homebrew:
+
+```bash
 brew install git
 ```
 
-### Q: How to delete configuration?
+Homebrew installs to `/opt/homebrew/bin/git` on Apple Silicon or `/usr/local/bin/git` on Intel. If `git --version` still points at `/usr/bin/git`, check PATH order with `which -a git`.
+
+The first `git` invocation on macOS may also show "The git command requires the command line developer tools". Click install and let it finish; cancelling halfway makes the prompt return every time.
+
+## Linux
+
+Pick your distribution's command:
 
 ```bash
-# Delete global configuration
-git config --global --unset user.name
-git config --global --unset user.email
+# Debian / Ubuntu
+sudo apt update && sudo apt install git
 
-# Edit configuration file
-git config --global --edit
+# Fedora / RHEL 8+
+sudo dnf install git
+
+# Arch
+sudo pacman -S git
 ```
 
-## Best Practices
+Older distributions sometimes ship Git below 2.23. Run `git --version`. If it is too old, enable a newer package source, build from source, or use a newer machine/container; there is no need to fight it while learning.
 
-1. **Use Real Information**: Username and email should match GitHub account
-2. **Use Global Configuration**: Unless special needs, use `--global` configuration
-3. **Configure Editor**: Choose an editor you're familiar with
-4. **Configure Proxy**: If having issues accessing GitHub, configure proxy
-5. **Configure Aliases**: Set aliases for commonly used commands to improve efficiency
+## What to check after installing
 
----
+Run these three commands:
 
-**Next: [Register GitHub Account →](03-signup-github.md)**
+```bash
+git --version
+git help --all | head
+git config --list --show-origin
+```
+
+The first prints a version, the second lists commands, and the third may show only system-level settings. That is normal; user-level configuration comes in Chapter 05. Also check SSH:
+
+```bash
+ssh -V
+```
+
+Something like `OpenSSH_9.8p1, OpenSSL 3.2.2` is fine. Chapter 04 needs it to generate a key.
+
+## Where beginners get burned
+
+- **Not reopening the terminal**: PATH changes only apply to new processes. This is the number one cause of "I installed it but the command is missing".
+- **Mixing PowerShell and Git Bash syntax**: `export`, single-quoted paths, and even `rm -rf` behave differently. Check which shell a tutorial assumes; the main line uses bash-style commands.
+- **Thinking Git includes GitHub Desktop**: Git is the command line tool; GitHub Desktop is an optional GUI. We use the CLI here; Chapter U compares GUI clients.
+- **An old version throwing `unknown option`**: if `git switch` fails, check `git --version` before doubting your typing. Below 2.23 it does not exist.
+- **Line endings marking every line as changed**: if the first commit shows the whole file modified, look at `.gitattributes` and `core.autocrlf`. Chapters 07 and 08 deal with it.
+
+## Upgrades, multiple versions, and terminal choice
+
+Git does not need to be newest, but old versions miss commands. Upgrade the way you installed:
+
+```bash
+# macOS + Homebrew
+brew upgrade git
+
+# Ubuntu (official PPA for newer releases)
+sudo add-apt-repository ppa:git-core/ppa
+sudo apt update && sudo apt install git
+
+# Windows: re-run the installer, or
+winget upgrade --id Git.Git
+```
+
+If both system Git and Homebrew Git exist, `which -a git` lists them. Check `git --version` and `which git` agree; the VS Code terminal may read a different PATH, which explains "works in my shell, fails in the editor terminal".
+
+Terminals: on Windows use Git Bash or Windows Terminal with PowerShell (watch syntax differences); macOS uses Terminal or iTerm2; Linux uses the default shell. Commands here are bash-style. When PowerShell quoting, `&&`, or env-var syntax diverges, switching to Git Bash is quickest.
+
+## A smallest post-install experiment
+
+Do not wait until Chapter 07 to discover a broken install. Use a temp folder:
+
+```bash
+mkdir git-check && cd git-check
+git init
+echo hello > a.txt
+git add a.txt
+git commit -m "first commit"
+git log --oneline
+```
+
+One commit line means init, add, commit, and log all work. If commit says "Please tell me who you are", Chapter 05 is unfinished — not an install failure. Delete the temp folder or keep it for practice.
+
+## When a managed computer blocks installers
+
+Some managed machines forbid running installers. Ask IT for an approved Git or use a package channel (winget, company software center). If installation is truly blocked, two alternatives: GitHub Codespaces (W2) gives you a browser environment with Git; or a portable Git extracted into your home directory with its `cmd` folder added to the current terminal PATH. Never put the installer in the project repo, and do not store personal SSH private keys on shared computers.
+
+## Three-minute self-check
+
+- Below Git 2.23, `git switch` reports unknown option; upgrade first.
+- If the terminal was not reopened after install, PATH is stale — the top cause of "installed but not found".
+- PowerShell quoting differs from bash; examples here assume bash.
+- Multiple values for one key in `git config --list --show-origin` are resolved by layer order.
+- GitHub Desktop is not required; CLI and GUI can coexist, but do not edit one repo from both at once.
+
+## Two common questions
+
+**Why does `git --version` work but VS Code cannot find git?** Terminal and editor PATH differ. Run `which git` inside the VS Code terminal; if empty, restart VS Code or check terminal environment settings. Common on Windows.
+
+**Can I use the system Git?** Yes, if it is 2.23 or newer. Old distributions ship old versions; a user-level newer install is easier, but confirm `which git` points at it.
+
+## Two things to remember
+
+1. `git --version` is the only proof Git is installed; reopen the terminal after installing.
+2. The main line relies on `git switch` / `git restore`; use Git 2.30+.
+
+## Next chapter
+
+[Chapter 03: Create a GitHub account and set up security properly →](03-signup-github.md)
+
+**Exercise**: [Exercise 1: Create your first repository](../exercises/exercise-1-create-repo.md) (Do it in Chapter 14; for now just confirm `git --version` prints something.)

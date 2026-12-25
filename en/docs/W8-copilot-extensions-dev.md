@@ -1,5 +1,9 @@
 # GitHub Copilot Extensions Development
 
+> **Layer**: Advanced branch (optional) · read after the related main-line chapter
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 ## What is a Copilot Extension?
 
 Copilot Extensions allow you to build custom AI assistants that integrate into Copilot's workflow.
@@ -229,3 +233,8 @@ CMD ["python", "app.py"]
 ---
 
 **Previous: [GitHub Copilot Advanced Features](W7-copilot-advanced.md) | Next: [GitHub Actions Advanced Usage](W9-actions-advanced.md)**
+
+---
+
+<!-- side-nav -->
+**Previous**: [GitHub Copilot Advanced Features](W7-copilot-advanced.md) · **Next**: [GitHub Actions Advanced Usage](W9-actions-advanced.md) · [Back to main README](../README.md)

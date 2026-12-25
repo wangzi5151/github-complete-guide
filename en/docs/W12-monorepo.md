@@ -1,5 +1,9 @@
 # Monorepo Management
 
+> **Layer**: Advanced branch (optional) · read after the related main-line chapter
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 ## What is Monorepo?
 
 Monorepo is a management approach that puts multiple project code in the same repository.
@@ -216,3 +220,8 @@ jobs:
 - [pnpm Workspaces Documentation](https://pnpm.io/workspaces)
 - [Turborepo Documentation](https://turbo.build/repo/docs)
 - [Nx Documentation](https://nx.dev/docs)
+
+---
+
+<!-- side-nav -->
+**Previous**: [GitHub Models AI/ML Platform](W11-github-models.md) · **Next**: [Supply Chain Security](W13-supply-chain-security.md) · [Back to main README](../README.md)

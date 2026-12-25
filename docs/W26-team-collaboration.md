@@ -1,5 +1,9 @@
 # GitHub 团队协作规范
 
+> **层次**：进阶支线（选读） · 读完主线相关章节再查
+>
+> **怎么读**：这一篇是查阅型内容，遇到问题按标题定位，不必从头读到尾。
+
 ## 协作流程
 
 ### 标准工作流
@@ -233,5 +237,5 @@
 - [代码审查指南](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews)
 
 ---
-
-**上一篇：[GitHub 企业治理](W25-enterprise-governance.md) | 下一篇：[GitHub 项目管理](W27-project-management.md)**
+<!-- side-nav -->
+**上一篇**：[GitHub 企业治理](W25-enterprise-governance.md) · **下一篇**：[GitHub 项目管理](W27-project-management.md) · [返回主线目录](../README.md)

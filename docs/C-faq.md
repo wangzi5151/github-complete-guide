@@ -1,5 +1,9 @@
 # 常见问题解答
 
+> **层次**：工具参考（查阅） · 不属于 00–29 主线，按需查阅
+>
+> **怎么读**：这一篇是查阅型内容，遇到问题按标题定位，不必从头读到尾。
+
 > 收录 Git / GitHub 使用中最常被问到的问题。没找到答案？去 [常见错误排查指南](M-troubleshooting.md) 或提交 [Issue](https://github.com/wangzi5151/github-complete-guide/issues)。
 
 ## 基础问题
@@ -248,3 +252,8 @@ git clean -fd      # 清理未跟踪文件（先 git clean -n 预览！）
 - [推荐学习资源 →](D-resources.md)
 - [常见错误排查指南 →](M-troubleshooting.md)
 - [Git 与 GitHub 术语表 →](E-glossary.md)
+
+---
+
+<!-- side-nav -->
+**上一篇**：[Git 别名配置](B-git-aliases.md) · **下一篇**：[推荐学习资源](D-resources.md) · [返回主线目录](../README.md)

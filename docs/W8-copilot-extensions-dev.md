@@ -1,5 +1,9 @@
 # GitHub Copilot Extensions 开发
 
+> **层次**：进阶支线（选读） · 读完主线相关章节再查
+>
+> **怎么读**：这一篇是查阅型内容，遇到问题按标题定位，不必从头读到尾。
+
 ## 什么是 Copilot Extension？
 
 Copilot Extension 让你可以构建自定义的 AI 助手，集成到 Copilot 的工作流中。
@@ -227,5 +231,5 @@ CMD ["python", "app.py"]
 - [Webhook 开发](https://docs.github.com/en/webhooks)
 
 ---
-
-**上一篇：[GitHub Copilot 进阶功能](W7-copilot-advanced.md) | 下一篇：[GitHub Actions 高级用法](W9-actions-advanced.md)**
+<!-- side-nav -->
+**上一篇**：[GitHub Copilot 进阶功能](W7-copilot-advanced.md) · **下一篇**：[GitHub Actions 高级用法](W9-actions-advanced.md) · [返回主线目录](../README.md)

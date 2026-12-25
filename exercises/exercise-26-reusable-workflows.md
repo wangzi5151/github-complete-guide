@@ -1,8 +1,10 @@
 # 练习 26：创建可复用 GitHub Actions 工作流
 
+> **对应章节**：[GitHub Actions 高级用法](../docs/W9-actions-advanced.md) · **建议时机**：读完这一章再做
+
 ## 学习目标
 
-完成本练习后，你将能够：
+做完这个练习，你应该能：
 
 - 理解可复用工作流（Reusable Workflows）的概念和优势
 - 创建使用 `workflow_call` 触发的可复用工作流
@@ -722,3 +724,8 @@ done
 5. ✅ 使用高级特性如矩阵策略和条件执行
 
 可复用工作流是实现 CI/CD 标准化和自动化的强大工具，建议在团队中推广使用以提高开发效率和代码质量。
+
+---
+
+<!-- ex-nav -->
+**上一个练习**：[练习 25：Git Submodules 实战](exercise-25-submodules.md) · **下一个练习**：[练习 27：使用 GitHub Models 测试 AI 模型](exercise-27-github-models.md)

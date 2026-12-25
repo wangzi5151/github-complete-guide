@@ -1,8 +1,10 @@
 # 练习 29：Git LFS 大文件管理实战
 
+> **对应章节**：[大文件：一张 142 MB 的图，足够把你的仓库卡死](../docs/27-git-lfs.md) · **建议时机**：读完这一章再做
+
 ## 学习目标
 
-完成本练习后，你将能够：
+做完这个练习，你应该能：
 
 - 理解 Git LFS（Large File Storage）的工作原理
 - 配置 Git LFS 跟踪大文件
@@ -1145,3 +1147,8 @@ Git LFS 不支持二进制文件的增量差异，每次修改都会存储完整
 6. ✅ 优化 LFS 存储使用
 
 Git LFS 是管理大型二进制文件的重要工具，建议在项目早期就配置好 LFS，避免后期迁移的麻烦。
+
+---
+
+<!-- ex-nav -->
+**上一个练习**：[练习 28：配置 GitHub 安全扫描](exercise-28-security-scanning.md) · **下一个练习**：[练习 30：Terraform + GitHub Actions 基础设施自动化](exercise-30-terraform-github.md)

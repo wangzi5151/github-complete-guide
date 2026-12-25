@@ -1,5 +1,9 @@
 # Feature Flags
 
+> **Layer**: Advanced branch (optional) · read after the related main-line chapter
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 ## What are Feature Flags?
 
 Feature Flags is a technology that controls feature enable/disable at runtime, allowing you to progressively release new features.
@@ -186,3 +190,8 @@ function Dashboard() {
 - [Feature Flags Documentation](https://docs.launchdarkly.com)
 - [Flagsmith Documentation](https://docs.flagsmith.com)
 - [Unleash Documentation](https://docs.getunleash.io)
+
+---
+
+<!-- side-nav -->
+**Previous**: [Database CI/CD Workflow](W19-database-cicd.md) · **Next**: [GitHub REST/GraphQL API in Practice](W21-api-advanced.md) · [Back to main README](../README.md)

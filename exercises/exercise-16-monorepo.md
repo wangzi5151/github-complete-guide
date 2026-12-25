@@ -1,5 +1,7 @@
 # 练习 16：Monorepo 管理实战
 
+> **对应章节**：[Monorepo 管理](../docs/W12-monorepo.md) · **建议时机**：读完这一章再做
+
 ## 学习目标
 
 - 使用 pnpm workspaces
@@ -111,3 +113,8 @@ jobs:
 - 安全扫描
 - 发布管理
 - Monorepo 管理
+
+---
+
+<!-- ex-nav -->
+**上一个练习**：[练习 15：发布管理实战](exercise-15-release-management.md) · **下一个练习**：[练习 17：国内环境配置实战](exercise-17-china-setup.md)

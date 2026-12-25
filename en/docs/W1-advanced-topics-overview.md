@@ -1,5 +1,10 @@
 # W Series Overview: Where to Start with Advanced Topics
 
+> **Layer**: Advanced branch (optional) · read after the related main-line chapter
+>
+> **How to read**: an overview of the W series; find a topic by theme. Each article stands alone as optional reference, no need to read in order.
+
+
 The W series covers advanced topics. Read it after the 00–29 core tutorials.
 Each article stands alone and solves one specific scenario, so you can jump
 to whatever you need instead of reading in order.
@@ -89,3 +94,8 @@ the core part, many concepts in the W series will not connect.
 
 The W series starts at W2; W1 is this overview. W-education (education resources)
 is unnumbered and sits outside the sequence.
+
+---
+
+<!-- w1-nav -->
+**Previous**: [Chapter 29: APIs and Webhooks](29-api-webhooks.md) · **Next**: [GitHub Codespaces](W2-github-codespaces.md) · [Back to main README](../README.md)

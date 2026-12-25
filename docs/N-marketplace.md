@@ -1,5 +1,9 @@
 # GitHub 市场 (Marketplace)
 
+> **层次**：工具参考（查阅） · 不属于 00–29 主线，按需查阅
+>
+> **怎么读**：这一篇是查阅型内容，遇到问题按标题定位，不必从头读到尾。
+
 ## 什么是 GitHub Marketplace？
 
 GitHub Marketplace 是一个平台，让你可以发现和使用各种工具来增强 GitHub 的功能。
@@ -122,3 +126,8 @@ GitHub Marketplace 是一个平台，让你可以发现和使用各种工具来�
 - [GitHub Marketplace 官方文档](https://docs.github.com/en/marketplace)
 - [创建 GitHub Actions](https://docs.github.com/en/actions/creating-actions)
 - [创建 GitHub App](https://docs.github.com/en/apps/creating-github-apps)
+
+---
+
+<!-- side-nav -->
+**上一篇**：[常见错误排查指南](M-troubleshooting.md) · **下一篇**：[GitHub 安全最佳实践](O-security-best-practices.md) · [返回主线目录](../README.md)

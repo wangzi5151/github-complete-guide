@@ -1,5 +1,7 @@
 # Exercise 35: GitHub Team Collaboration
 
+> **Related chapter**: [Team Collaboration: Permissions, Branch Protection, and CODEOWNERS](../docs/23-team-collaboration.md) · **When to do it**: after that chapter
+
 ## Objective
 
 Learn how to use GitHub for efficient team collaboration, including branching strategies, code reviews, project management, and more.
@@ -474,3 +476,8 @@ Add any other information about the issue.
 ---
 
 **Previous: [Exercise 34: GitHub Security Best Practices](exercise-34-github-security-best-practices.md) | Next: [GitHub Advanced Features Guide](../docs/00-advanced-features-guide.md)**
+
+---
+
+<!-- ex-nav -->
+**Previous exercise**: [Exercise 34: GitHub Security Best Practices](exercise-34-github-security-best-practices.md) · **Next exercise**: [Exercise 36: Public Acceptance Testing for a GitHub Pages Detail Page](exercise-36-pages-public-acceptance.md)

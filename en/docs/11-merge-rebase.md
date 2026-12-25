@@ -1,343 +1,236 @@
-# Merge and Rebase
+# Merge and Rebase: Bring Dark Mode Back into `my-site`
 
-> Integrating changes across branches is a core collaboration skill. This guide covers Merge, Rebase, Cherry-pick and Revert — and when to use each.
+> **Layer**: Core main line (required) · Chapter 11 / 30 · Project: `my-site`
+>
+> **What this solves**: Merge a feature branch into `main`, and understand what `merge` and `rebase` each do to history.
+>
+> **Continues from**: `feature/dark-mode` has one commit; `main` has not moved. This chapter joins the two lines.
+>
+> **Previous**: [Branching: Add Dark Mode to `my-site` Without Touching Main](10-branching.md)
 
-## What Are Merge and Rebase?
+## The simplest merge: fast-forward
 
-- **Merge**: combines changes from two branches, preserving the real branch history.
-- **Rebase**: replays your branch's commits on top of another branch for a linear history.
-- **Cherry-pick**: copies a single commit onto the current branch.
-- **Revert**: creates a new "reverse commit" to undo a previous change.
-
-```
-Merge result (forked)           Rebase result (linear)
-A---B---C         main          A---B---C         main
-     \         /                       \
-      D---E---M                        D'---E'   feature
-```
-
-## Merging on GitHub
-
-### Method 1: Via Pull Request (Recommended)
-
-**Step 1: Create a PR**
-1. Push your feature branch
-2. Click **Compare & pull request**
-
-**Step 2: Review**
-1. View the diff
-2. Add comments
-3. Click **Approve**
-
-**Step 3: Merge**
-1. Find the merge button at the bottom of the PR
-2. Choose a merge method
-3. Click **Merge pull request** → **Confirm merge**
-
-```
-┌─────────────────────────────────────────────┐
-│  Merge pull request                          │
-│                                             │
-│  All checks have passed                      │
-│  ┌─────────────────────────────────────┐    │
-│  │  ○ Create a merge commit            │    │
-│  │  ○ Squash and merge                 │    │
-│  │  ○ Rebase and merge                 │    │
-│  └─────────────────────────────────────┘    │
-│        [Merge pull request]                 │
-│  ┌─────────────────────────────────────┐    │
-│  │  ▸ Auto-merge (optional)            │    │
-│  └─────────────────────────────────────┘    │
-└─────────────────────────────────────────────┘
-```
-
-**Merge methods:**
-
-| Method | Result | Use case |
-|--------|--------|----------|
-| **Create a merge commit** | Adds a merge commit, full history | Default, recommended for teams |
-| **Squash and merge** | All commits squashed into one | Feature branches with many small commits |
-| **Rebase and merge** | Commits replayed on main, linear | Clean history fans |
-
-> 💡 **Auto-merge**: once enabled, GitHub merges the PR automatically when all required checks pass.
-
-### Method 2: Direct Merge (Not Recommended)
-
-⚠️ Direct pushes to the main branch are usually blocked by branch protection rules / Rulesets. Use PRs. See [GitHub Rulesets](W5-github-rulesets.md).
-
-## Merging in the Terminal
-
-### Fast-forward Merge
-
-When the target branch has no new commits:
+Switch to the branch that receives work, then merge:
 
 ```bash
-git checkout main
-git merge feature
+git switch main
+git merge feature/dark-mode
 ```
 
+If main has no new commits since the branch started:
+
 ```
-Before:
-main:    A --- B --- C
-                      \
-feature:               D --- E
-
-After (fast-forward, no new commit):
-main:    A --- B --- C --- D --- E
+Updating 9c1d2e3..4f5e6d7
+Fast-forward
+ index.html | 12 ++++++++++++
+ style.css  | 10 ++++++++++
+ 2 files changed, 22 insertions(+)
 ```
 
-### Three-way Merge
-
-When both branches have new commits, Git creates a merge commit:
+`Fast-forward` means main simply moves forward to the branch's commit; no merge commit is created and history stays linear. Delete the branch:
 
 ```bash
-git checkout main
-git merge feature
+git branch -d feature/dark-mode
+# Deleted branch feature/dark-mode (was 4f5e6d7).
 ```
 
-```
-Before:
-main:    A --- B --- C --- F
-                      \
-feature:               D --- E
+## Both lines moved: a three-way merge
 
-After:
-main:    A --- B --- C --- F --- M (merge commit)
-                      \         /
-feature:               D --- E
-```
-
-### Disable Fast-forward
+Create a branch for an About section:
 
 ```bash
-git merge --no-ff feature
+git switch -c feature/about
 ```
 
-### Merge Strategies
+Before `</body>` in `index.html`, add:
 
-```bash
-# On conflict, always take the current branch's version
-git merge -X ours feature
-# Always take the merged branch's version
-git merge -X theirs feature
+```html
+<section id="about">
+  <h2>About</h2>
+  <p>The first site I built while learning GitHub.</p>
+</section>
 ```
 
-### Visualize Merge History
+Commit:
 
 ```bash
-git log --oneline --graph --all
+git add index.html
+git commit -m "feat: add about section"
 ```
 
-## Rebase
-
-### Basic Rebase
+Switch back to main and change something else to force divergence:
 
 ```bash
-git checkout feature
+git switch main
+```
+
+Append to `style.css`:
+
+```css
+footer {
+  margin-top: 3rem;
+  color: #6e7781;
+  font-size: 0.9rem;
+}
+```
+
+Commit:
+
+```bash
+git add style.css
+git commit -m "style: add footer styles"
+```
+
+Now each branch has a new commit. Merge:
+
+```bash
+git merge feature/about
+```
+
+Output:
+
+```
+Merge made by the 'ort' strategy.
+ index.html | 6 ++++++
+ 1 file changed, 6 insertions(+)
+```
+
+No `Fast-forward` this time. Git creates a merge commit with two parents:
+
+```bash
+git log --oneline --graph --decorate --all
+```
+
+```
+*   a1b2c3d (HEAD -> main) Merge branch 'feature/about'
+|\
+| * 8f9e0d1 (feature/about) feat: add about section
+* | 5c6d7e8 style: add footer styles
+|/
+* 4f5e6d7 feat: add dark mode toggle
+...
+```
+
+The "three" in three-way merge are: main's tip, the branch tip, and their common ancestor. Git compares all three and combines both sides. Different files merged automatically.
+
+To force a merge commit even when fast-forward is possible:
+
+```bash
+git merge --no-ff feature/about -m "Merge branch 'feature/about'"
+```
+
+Whether a team requires `--no-ff` is a convention; defaults are fine for small projects.
+
+## Rebase: move a branch on top of the latest main
+
+Different situation: you started `feature/about`, are halfway done, and a teammate pushed two commits to main. You can merge, or rebase.
+
+Merge creates a merge commit and keeps the fork in history. Rebase lifts your commits off, then replays them on top of main's latest commit, producing a straight line:
+
+```bash
+git switch feature/about
 git rebase main
 ```
 
-### Interactive Rebase
+Output:
+
+```
+Successfully rebased and updated refs/heads/feature/about.
+```
+
+Switch to main and the merge is now a fast-forward:
 
 ```bash
-git rebase -i HEAD~3
+git switch main
+git merge feature/about
+# Fast-forward
 ```
 
-| Command | Effect |
-|---------|--------|
-| `pick` | keep (default) |
-| `reword` | edit message |
-| `edit` | stop to amend |
-| `squash` | squash into previous |
-| `fixup` | squash, discard message |
-| `drop` | remove |
+How to choose:
 
-```
-pick abc1234 feat: add button style
-squash def5678 feat: implement button
-squash ghi9012 fix: fix style bug
-```
+| | merge | rebase |
+|---|---|---|
+| History shape | keeps forks and merge commits | straight line |
+| Rewrites commits? | no, adds a merge commit | yes, hashes change |
+| Conflicts | resolved once at merge | may need resolving per commit |
+| Good for | integrating into main, shared branches | cleaning a local branch, catching up |
+| Bad for | teams that require linear history | **branches others already work on** |
 
-> Hands-on practice: [Exercise 10: Interactive Rebase](../exercises/exercise-10-interactive-rebase.md).
+That last row is a rule: **do not rebase a branch other people build on**. Rebase changes hashes; the next pull gives them two histories and baffling conflicts. Your own unpushed branch: rebase freely. `main`, `develop`, someone else's PR branch: leave it alone.
 
-### rebase --onto
+## If merge or rebase goes wrong
 
-Move a branch onto a new base:
+Conflicts get full treatment next chapter. Two escape hatches:
 
 ```bash
-git rebase --onto main dev feature
+git merge --abort    # abandon this merge, back to before it started
+git rebase --abort   # abandon this rebase, back to before it started
 ```
 
-### Aborting / Continuing
+Whenever state is unclear, `git status` says whether you are mid-merge or mid-rebase and what to do next. Aborting back to a clean tree is safer than guessing.
+
+## Common errors
+
+**`merge: feature/about - not something we can merge`**: typo, or the branch exists only on the remote and has not been fetched. Check `git branch -a`.
+
+**`fatal: Not possible to fast-forward, aborting.`**: `pull.ff only` or `--ff-only` is set, and history diverged. Read `git log --graph --all`, then choose merge or rebase.
+
+**`error: Your local changes ... would be overwritten by merge`**: commit or stash first.
+
+**`CONFLICT (content): Merge conflict in ...`**: you are now in a conflicted merge. Chapter 12 fixes it; for now `git merge --abort`.
+
+## Where beginners get burned
+
+- **Merging main into a feature branch repeatedly**: it works, but muddies history. Usually merge the feature into main, or rebase the feature onto main.
+- **Rebasing a pushed shared branch**: other clones diverge. Tell the team first if it is truly necessary.
+- **Merging without reading the diff**: run `git diff main feature/about`, especially on someone else's PR.
+- **Deleting conflict markers blindly**: loses one side. Chapter 12 shows how to preserve both intents.
+- **Hoarding merged branches**: `git branch --merged` lists ones safe to delete.
+
+## Previewing a merge and squash merges
+
+To see the result before creating a merge commit:
 
 ```bash
-git rebase --continue
-git rebase --skip
-git rebase --abort
+git merge --no-commit --no-ff feature/about
+git status
+git diff --staged
 ```
 
-## Cherry-pick
+If it looks right, `git commit`; otherwise `git merge --abort`. Useful when integrating someone else's PR or a large branch.
 
-Copy a single commit onto the current branch:
+If the branch has a pile of "try again" commits, squash at merge time:
 
 ```bash
-git checkout main
-git cherry-pick abc1234
+git merge --squash feature/about
+git commit -m "feat: add about section"
 ```
 
-**Typical use:** urgently apply one bugfix commit to main while other feature work is incomplete.
+`--squash` stages the combined diff instead of writing a merge commit with two parents. It does not record the branch relationship, so `git branch -d` may warn "not fully merged"; use `-D` or keep the branch if you need the trail.
 
-```bash
-git cherry-pick abc1234 def5678   # multiple commits
-git cherry-pick A..B              # a contiguous range (excluding A)
-```
+Another overlooked step: `git fetch origin` before merging, so you are looking at current main. Merging a stale local branch can hide conflicts until after the fact.
 
-On conflict: resolve → `git add .` → `git cherry-pick --continue`; or `git cherry-pick --abort`.
+## Three-minute self-check
 
-## Revert
+- Switch to the receiving branch (usually main) first, then `git merge BRANCH`.
+- No divergence means fast-forward; divergence creates a merge commit.
+- Rebase rewrites commit hashes; use it only on your own unshared branches.
+- Unsure of state? `git merge --abort` or `git rebase --abort` returns to before the operation.
+- After merging, `git branch -d` cleans up; `git branch --merged` lists candidates.
 
-Undo committed/merged changes without rewriting history:
+## Two common questions
 
-```bash
-git revert abc1234        # creates a "reverse commit"
-```
+**How do I undo a merge?** Before committing: `git merge --abort`. After committing: `git revert -m 1 <merge-hash>`, which adds an inverse commit. Do not reset pushed main.
 
-| Operation | Rewrites history? | Use for |
-|-----------|-------------------|---------|
-| `git revert` | No (new commit) | Pushed/public commits ✅ |
-| `git reset` | Yes (deletes commits) | Local, unpushed commits |
+**Why did the commit hash change after rebase?** Rebase creates new commit objects (new parent, timestamps), so hashes change. That is why it is only for branches nobody else uses.
 
-> ⚠️ For pushed commits, always use `revert`, never `reset` + force push.
+## Two things to remember
 
-## Keeping a Feature Branch Up to Date
+1. Switch to the receiving branch first; merge fast-forwards when it can, otherwise creates a merge commit.
+2. Rebase straightens history but rewrites hashes; use it on your own branches only.
 
-```bash
-# Option 1: rebase (linear, recommended for personal branches)
-git checkout feature
-git fetch origin
-git rebase origin/main
+## Next chapter
 
-# Option 2: merge (preserves history)
-git merge origin/main
+[Chapter 12: Two people edited the same line — resolving conflicts →](12-resolve-conflicts.md)
 
-# Pull with rebase (= fetch + rebase)
-git pull --rebase
-```
-
-Make `pull --rebase` the default:
-
-```bash
-git config --global pull.rebase true
-```
-
-## Merge vs Rebase
-
-| Aspect | Merge | Rebase |
-|--------|-------|--------|
-| History | Preserves forks | Linear |
-| Commit hashes | Preserved | New hashes |
-| Complexity | Simple | More steps |
-| Conflicts | Resolved once | May repeat per commit |
-| Traceability | Good | Weaker |
-| Use case | Public branches, teams | Personal/feature branches |
-
-## Best Practices
-
-```bash
-# Feature → main: merge, preserve history
-git checkout main
-git merge --no-ff feature
-
-# Update feature branch: rebase, stay clean
-git checkout feature
-git rebase main
-```
-
-**Golden rule: never rebase commits that have been pushed and that others may have built work on.**
-
-If you've rebased a pushed branch and must update the remote:
-
-```bash
-git push --force-with-lease    # safer than --force
-```
-
-## Canceling
-
-```bash
-git merge --abort
-git rebase --abort
-```
-
-## Resolving Conflicts
-
-**Step 1:** see conflicted files
-
-```bash
-git status          # shows "both modified"
-```
-
-**Step 2:** edit conflicted files — look for markers:
-
-```
-<<<<<<< HEAD
-current branch's content
-=======
-merged branch's content
->>>>>>> feature
-```
-
-**Step 3:** keep the correct content and remove markers.
-
-**Step 4:** mark resolved:
-
-```bash
-git add filename
-git commit                 # when merging
-# or
-git rebase --continue      # when rebasing
-```
-
-> Full conflict-resolution walkthrough: [Resolve Conflicts](12-resolve-conflicts.md).
-
----
-
-## Practice
-
-**Task 1: create a branch**
-```bash
-git checkout main
-git checkout -b feature-test
-echo "feature code" > feature.txt
-git add feature.txt
-git commit -m "feat: add feature"
-```
-
-**Task 2: back to main and change**
-```bash
-git checkout main
-echo "main change" >> main.txt
-git add main.txt
-git commit -m "fix: change main"
-```
-
-**Task 3: merge**
-```bash
-git merge feature-test
-```
-
-**Task 4: cherry-pick and revert**
-```bash
-echo x > tmp.txt && git add tmp.txt && git commit -m "wip: temp"
-git checkout -b hotfix main
-git cherry-pick <temp-commit-hash>
-git revert HEAD
-```
-
-**Verify:**
-- `git log --oneline --graph` shows the merged history
-- File contents are correct
-
-## Next Steps
-
-- [Resolve Conflicts →](12-resolve-conflicts.md)
-- [Undo Operations →](13-undo.md)
+**Exercise**: [Exercise 2: Branch and merge practice](../exercises/exercise-2-branch-merge.md) (Ready to do now; Exercise 4 covers conflicts after the next chapter.)

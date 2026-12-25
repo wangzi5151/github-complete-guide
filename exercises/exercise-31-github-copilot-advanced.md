@@ -1,5 +1,7 @@
 # 练习 31：GitHub Copilot 高级使用
 
+> **对应章节**：[GitHub Copilot 进阶功能](../docs/W7-copilot-advanced.md) · **建议时机**：读完这一章再做
+
 ## 目标
 
 学习 GitHub Copilot 的高级功能，包括 Copilot Chat、Copilot CLI、Copilot Extensions 等。
@@ -302,3 +304,8 @@ Copilot 可以帮助你调试代码。
 ---
 
 **上一篇：[练习 30：Terraform + GitHub Actions 基础设施自动化](exercise-30-terraform-github.md) | 下一篇：[练习 32：GitHub Actions 矩阵策略](exercise-32-github-actions-matrix.md)**
+
+---
+
+<!-- ex-nav -->
+**上一个练习**：[练习 30：Terraform + GitHub Actions 基础设施自动化](exercise-30-terraform-github.md) · **下一个练习**：[练习 32：GitHub Actions 矩阵策略](exercise-32-github-actions-matrix.md)

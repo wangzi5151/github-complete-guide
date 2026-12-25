@@ -1,5 +1,7 @@
 # 练习 13：Docker 部署实战
 
+> **对应章节**：[Docker + GitHub Actions 容器化工作流](../docs/W17-docker-actions.md) · **建议时机**：读完这一章再做
+
 ## 学习目标
 
 - 编写 Dockerfile
@@ -89,3 +91,8 @@ jobs:
 ## 下一步
 
 继续 [练习 14：安全扫描实战](exercise-14-security-scan.md)
+
+---
+
+<!-- ex-nav -->
+**上一个练习**：[练习 12：CI/CD 流水线实战](exercise-12-cicd-pipeline.md) · **下一个练习**：[练习 14：安全扫描实战](exercise-14-security-scan.md)

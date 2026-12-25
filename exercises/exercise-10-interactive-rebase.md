@@ -1,5 +1,7 @@
 # 练习 10：Interactive Rebase 实战
 
+> **对应章节**：[合并与变基：把深色模式接回 `my-site` 主线](../docs/11-merge-rebase.md) · **建议时机**：读完这一章再做
+
 ## 学习目标
 
 - 掌握 `git rebase -i` 的使用
@@ -207,4 +209,9 @@ A: 解决冲突后使用 `git add` 标记已解决，然后使用 `git rebase --
 
 ## 下一步
 
-完成本练习后，请继续进行 [练习 11：GitHub CLI 深入使用](exercise-11-github-cli.md)
+做完后继续做 [练习 11：GitHub CLI 深入使用](exercise-11-github-cli.md)
+
+---
+
+<!-- ex-nav -->
+**上一个练习**：[练习 9：Git Stash 实战](exercise-9-stash.md) · **下一个练习**：[练习 11：GitHub CLI 深入使用](exercise-11-github-cli.md)

@@ -1,5 +1,9 @@
 # GitHub Copilot Introduction
 
+> **Layer**: Reference (lookup) · outside the 00–29 main line
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 > GitHub Copilot has evolved from a "code completion tool" into an **AI coding agent**: completion, chat, multi-file edits, automatic bug fixing, running commands — covering nearly the whole development loop. This guide gives you the big picture.
 
 ## What is GitHub Copilot?
@@ -197,3 +201,8 @@ Create `.github/copilot-instructions.md` in the repo root to constrain Copilot g
 - [GitHub Copilot Complete Guide →](X1-github-copilot-complete-guide.md)
 - [Copilot Advanced →](W7-copilot-advanced.md)
 - [Copilot Workspace and AI Agents →](X14-github-copilot-workspace-agents.md)
+
+---
+
+<!-- side-nav -->
+**Previous**: [Git Visualization Guide (Illustrated)](G-visual-guide.md) · **Next**: [GitHub Discussions Introduction](I-github-discussions.md) · [Back to main README](../README.md)

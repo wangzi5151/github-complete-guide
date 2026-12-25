@@ -1,5 +1,9 @@
 # Recommended Learning Resources
 
+> **Layer**: Reference (lookup) · outside the 00–29 main line
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 ## Official Resources
 
 | Resource | Link | Description |
@@ -78,3 +82,8 @@
 2. Contribute to open source projects
 3. Share knowledge (write blogs/tutorials)
 4. Explore CI/CD and DevOps
+
+---
+
+<!-- side-nav -->
+**Previous**: [Frequently Asked Questions](C-faq.md) · **Next**: [Git and GitHub Glossary](E-glossary.md) · [Back to main README](../README.md)

@@ -1,5 +1,7 @@
 # Exercise 14: Security Scan Practice
 
+> **Related chapter**: [Security and Permissions: Deleting the File Is Too Late](../docs/28-security-permissions.md) · **When to do it**: after that chapter
+
 ## Learning Objectives
 
 - Configure CodeQL code scanning
@@ -109,3 +111,8 @@ jobs:
 ## Next Steps
 
 Continue to [Exercise 15: Release Management Practice](exercise-15-release-management.md)
+
+---
+
+<!-- ex-nav -->
+**Previous exercise**: [Exercise 13: Docker Deployment in Practice](exercise-13-docker-deploy.md) · **Next exercise**: [Exercise 15: Release Management in Practice](exercise-15-release-management.md)

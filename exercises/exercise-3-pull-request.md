@@ -1,5 +1,7 @@
 # 练习 3：Pull Request 工作流
 
+> **对应章节**：[Pull Request：把 #1 修好，并让改动安全进主线](../docs/17-pull-requests.md) · **建议时机**：读完这一章再做
+
 ## 目标
 
 掌握使用 Pull Request 进行协作开发的完整流程。
@@ -162,3 +164,8 @@ git branch -d feature/add-todo
 ## 下一步
 
 [练习 4：修复 Merge Conflict →](exercise-4-fix-conflict.md)
+
+---
+
+<!-- ex-nav -->
+**上一个练习**：[练习 2：分支与合并练习](exercise-2-branch-merge.md) · **下一个练习**：[练习 4：修复 Merge Conflict](exercise-4-fix-conflict.md)

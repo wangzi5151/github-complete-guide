@@ -1,461 +1,190 @@
-# Create and Clone Repositories Complete Guide
+# Creating a Repository: From an Empty Folder to Day One of `my-site`
 
-> This chapter is an in-depth tutorial on Git repository creation and cloning, covering various ways and advanced techniques for creating local repositories from scratch and cloning remote repositories. Whether you are a beginner or an experienced developer, you can find practical operation guides here.
+> **Layer**: Core main line (required) · Chapter 07 / 30 · Project: `my-site`
+>
+> **What this solves**: Turn an empty folder into a repository with `git init`, and copy an existing repo with `git clone`.
+>
+> **Continues from**: You know what Git stores. Now create `my-site` and learn the difference between starting fresh and cloning.
+>
+> **Previous**: [What Git Actually Stores: Three Trees, Four Objects, and a Pile of Pointers](06-how-git-works.md)
 
----
-
-## Table of Contents
-
-- [git init Details](#git-init-details)
-- [git clone Details](#git-clone-details)
-- [Clone Method Comparison](#clone-method-comparison)
-- [Shallow Clone and Partial Clone](#shallow-clone-and-partial-clone)
-- [Clone Specific Branch](#clone-specific-branch)
-- [Submodule Clone](#submodule-clone)
-- [Git Mirror Repository](#git-mirror-repository)
-- [China Acceleration Solutions](#china-acceleration-solutions)
-- [Large Repository Optimization](#large-repository-optimization)
-- [Repository Migration and Import](#repository-migration-and-import)
-- [Bare Repository and Mirror](#bare-repository-and-mirror)
-- [Common Clone Issues](#common-clone-issues)
-- [Practice: Create Your First Repository](#practice-create-your-first-repository)
-
----
-
-## git init Details
-
-### What is git init
-
-`git init` is one of the most basic commands in Git. Its purpose is to create a new Git repository in the current directory. After executing this command, Git will generate a hidden directory named `.git` in the current directory, which contains all metadata and configuration information needed for version control.
-
-The internal structure of `.git` directory:
-
-```
-.git/
-├── HEAD              # Pointer to current branch
-├── config            # Repository level configuration file
-├── description       # Repository description (for GitWeb)
-├── hooks/            # Git hook scripts directory
-├── info/             # Global exclude file information
-├── objects/          # Store all data objects (commits, trees, blobs)
-│   ├── info/
-│   └── pack/
-├── refs/             # Store branch and tag pointers
-│   ├── heads/        # Local branches
-│   └── tags/         # Tags
-└── logs/             # Reference logs
-```
-
-### Basic Usage
+Pick a folder for code (create one if needed):
 
 ```bash
-# Initialize Git repository in current directory
-git init
-
-# Create new directory and initialize
-git init my-project
-
-# Initialize empty Git repository (without template files in .git directory)
-git init --bare my-project.git
-```
-
-### Various Parameters of git init
-
-```bash
-# Specify initial branch name (Git 2.28+)
-git init -b main
-git init --initial-branch=main
-
-# Use specified template directory
-git init --template=/path/to/template
-
-# Initialize repository as shared repository
-git init --shared=group
-
-# Re-initialize in existing directory (safe operation, won't overwrite existing data)
+mkdir -p ~/code && cd ~/code
+mkdir my-site && cd my-site
 git init
 ```
 
----
+Output looks like:
 
-## git clone Details
+```
+Initialized empty Git repository in /Users/you/code/my-site/.git/
+```
 
-### What is git clone
-
-`git clone` is used to create a local copy of a remote repository. It not only downloads all files, but also downloads the entire commit history, branches, tags, and all Git metadata.
-
-### Basic Usage
+If `.git` exists, it worked. The repo has no commits yet, so:
 
 ```bash
-# Clone via HTTPS
-git clone https://github.com/user/repo.git
-
-# Clone via SSH
-git clone git@github.com:user/repo.git
-
-# Clone to specified directory
-git clone https://github.com/user/repo.git my-folder
-
-# Clone using GitHub CLI
-gh repo clone user/repo
+git log
+# fatal: your current branch 'main' does not have any commits yet
 ```
 
-### Clone Process
-
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                    Git Clone Process                             │
-├─────────────────────────────────────────────────────────────────┤
-│                                                                 │
-│  1. Connect to remote server                                    │
-│  2. Download all objects (commits, trees, blobs)                │
-│  3. Create .git directory                                       │
-│  4. Checkout working directory (latest version)                 │
-│  5. Set remote tracking branches                                │
-│  6. Set HEAD to default branch                                  │
-│                                                                 │
-└─────────────────────────────────────────────────────────────────┘
-```
-
----
-
-## Clone Method Comparison
-
-### HTTPS vs SSH vs GitHub CLI
-
-| Feature | HTTPS | SSH | GitHub CLI |
-|---------|-------|-----|------------|
-| Setup | Easy | Medium | Easy |
-| Authentication | Token/Password | SSH Key | Token |
-| Security | Good | Best | Good |
-| Speed | Fast | Fast | Fast |
-| Behind Firewall | Yes | Sometimes | Yes |
-
-### HTTPS Clone
+That is normal. `git status` shows the branch and whether files are tracked:
 
 ```bash
-# Clone via HTTPS
-git clone https://github.com/user/repo.git
-
-# Configure credential storage
-git config --global credential.helper store
+git status
+# On branch main
+# No commits yet
+# nothing to commit (create/copy files and use "git add" to track)
 ```
 
-### SSH Clone
+If your default branch says `master`, check `init.defaultBranch` from Chapter 05, or run `git init -b main`.
+
+## Create the first files for `my-site`
+
+A minimal homepage:
 
 ```bash
-# Clone via SSH
-git clone git@github.com:user/repo.git
-
-# Test SSH connection
-ssh -T git@github.com
+cat > index.html <<'EOF'
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My site</title>
+</head>
+<body>
+  <h1>Hello from my-site</h1>
+  <p>This site grows chapter by chapter.</p>
+</body>
+</html>
+EOF
 ```
 
-### GitHub CLI Clone
+Check status:
 
 ```bash
-# Install GitHub CLI
-brew install gh  # macOS
-winget install GitHub.cli  # Windows
-
-# Login
-gh auth login
-
-# Clone
-gh repo clone user/repo
-```
-
----
-
-## Shallow Clone and Partial Clone
-
-### Shallow Clone
-
-Shallow clone downloads only the latest commits, not the entire history.
-
-```bash
-# Clone with depth1
-git clone --depth 1 https://github.com/user/repo.git
-
-# Clone with depth10
-git clone --depth 10 https://github.com/user/repo.git
-```
-
-**Use Cases:**
-- CI/CD environments
-- Quick testing
-- Large repositories with long history
-
-### Partial Clone
-
-Partial clone downloads only needed objects.
-
-```bash
-# Clone without blobs (download on demand)
-git clone --filter=blob:none https://github.com/user/repo.git
-
-# Clone without trees
-git clone --filter=tree:0 https://github.com/user/repo.git
-```
-
----
-
-## Clone Specific Branch
-
-```bash
-# Clone specific branch
-git clone -b feature https://github.com/user/repo.git
-
-# Clone and track specific branch
-git clone -b feature --single-branch https://github.com/user/repo.git
-```
-
----
-
-## Submodule Clone
-
-```bash
-# Clone with submodules
-git clone --recurse-submodules https://github.com/user/repo.git
-
-# Initialize submodules after clone
-git submodule init
-git submodule update
-```
-
----
-
-## Git Mirror Repository
-
-```bash
-# Create bare mirror
-git clone --mirror https://github.com/user/repo.git
-
-# Push mirror to new remote
-cd repo.git
-git push --mirror https://github.com/new-user/new-repo.git
-```
-
----
-
-## China Acceleration Solutions
-
-### Using Proxy
-
-```bash
-# Configure HTTP proxy
-git config --global http.proxy http://127.0.0.1:7890
-git config --global https.proxy http://127.0.0.1:7890
-
-# Configure SOCKS5 proxy
-git config --global http.proxy socks5://127.0.0.1:7890
-git config --global https.proxy socks5://127.0.0.1:7890
-```
-
-### Using Mirror
-
-```bash
-# Clone from Gitee mirror
-git clone https://gitee.com/mirrors/repo.git
-
-# Using ghproxy
-git clone https://ghproxy.com/https://github.com/user/repo.git
-```
-
-### Configure SSH Acceleration
-
-```bash
-# Edit ~/.ssh/config
-Host github.com
-    HostName github.com
-    User git
-    IdentityFile ~/.ssh/id_ed25519
-    ProxyCommand nc -v -x 127.0.0.1:7890 %h %p
-```
-
----
-
-## Large Repository Optimization
-
-### Git LFS
-
-```bash
-# Install Git LFS
-git lfs install
-
-# Track large files
-git lfs track "*.psd"
-git lfs track "*.zip"
-git lfs track "*.mp4"
-
-# Clone with LFS
-git lfs clone https://github.com/user/repo.git
-```
-
-### Sparse Checkout
-
-```bash
-# Enable sparse checkout
-git clone --sparse https://github.com/user/repo.git
-cd repo
-git sparse-checkout init
-git sparse-checkout set dir1 dir2
-```
-
----
-
-## Repository Migration and Import
-
-### Import Existing Project
-
-```bash
-# Navigate to project directory
-cd my-project
-
-# Initialize Git
-git init
-
-# Add all files
-git add .
-
-# Initial commit
-git commit -m "Initial commit"
-
-# Add remote
-git remote add origin https://github.com/user/repo.git
-
-# Push
-git push -u origin main
-```
-
-### Import from Other VCS
-
-```bash
-# Import from SVN
-git svn clone https://svn.example.com/repo
-
-# Import from Mercurial
-hg fast-export --import-marks=.git/hg-export.marks | git fast-import
-```
-
----
-
-## Bare Repository and Mirror
-
-### Bare Repository
-
-A bare repository has no working directory, only the .git contents.
-
-```bash
-# Create bare repository
-git init --bare my-repo.git
-
-# Use cases:
-# - Central server repository
-# - Shared repository
-# - CI/CD triggers
-```
-
-### Mirror Repository
-
-```bash
-# Clone as mirror
-git clone --mirror https://github.com/user/repo.git
-
-# Push mirror
-git push --mirror https://github.com/new-user/new-repo.git
-```
-
----
-
-## Common Clone Issues
-
-### Q: Clone timeout?
-
-**Solution:**
-```bash
-# Increase buffer size
-git config --global http.postBuffer 524288000
-
-# Configure proxy
-git config --global http.proxy http://127.0.0.1:7890
-
-# Use shallow clone
-git clone --depth 1 https://github.com/user/repo.git
-```
-
-### Q: Permission denied?
-
-**Solution:**
-```bash
-# Check SSH key
-ssh -T git@github.com
-
-# Check credential
-git config --list | grep credential
-```
-
-### Q: Repository too large?
-
-**Solution:**
-```bash
-# Shallow clone
-git clone --depth 1 https://github.com/user/repo.git
-
-# Partial clone
-git clone --filter=blob:none https://github.com/user/repo.git
-
-# Sparse checkout
-git clone --sparse https://github.com/user/repo.git
-```
-
----
-
-## Practice: Create Your First Repository
-
-### Step 1: Create Repository on GitHub
-
-1. Login to GitHub
-2. Click **+** in top right corner
-3. Select **New repository**
-4. Enter repository name
-5. Select **Public** or **Private**
-6. Check **Add a README file**
-7. Click **Create repository**
-
-### Step 2: Clone Repository
-
-```bash
-# Clone repository
-git clone https://github.com/your-username/my-first-repo.git
-
-# Enter directory
-cd my-first-repo
-```
-
-### Step 3: Edit Files
-
-```bash
-# Create new file
-echo "# My Project" > README.md
-
-# View status
 git status
 ```
 
-### Step 4: Commit Changes
+```
+On branch main
 
-```bash
-# Add files
-git add .
+No commits yet
 
-# Commit
-git commit -m "Initial commit"
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        index.html
 
-# Push
-git push origin main
+nothing added to commit but untracked files present (use "git add" to track)
 ```
 
----
+`Untracked files` means Git sees the file but has not started tracking it. Chapter 08 runs `git add` and makes the first commit.
 
-**Next: [Stage and Commit →](08-add-commit.md)**
+Look at what Git keeps inside:
+
+```bash
+ls -la
+ls -la .git
+```
+
+`.git` contains at least `HEAD`, `config`, `description`, `hooks/`, `info/`, `objects/`, `refs/`. You rarely edit it by hand, but knowing history lives there explains why backups must include `.git`.
+
+## `git init` vs `git clone`
+
+| | `git init` | `git clone <url>` |
+|---|---|---|
+| Purpose | Turn an empty folder into a new repo | Copy an existing repo |
+| History | Starts at zero | Copies every commit, branch, and tag |
+| Remote | No `origin`; add it manually | Sets `origin` to the source URL |
+| Typical use | Starting your own project | Joining a project or moving to a new machine |
+
+`my-site` starts from zero, so use `init`. In Chapter 14 we create the GitHub remote and connect it. For now, see how `clone` feels. Clone a public repo into a temporary folder:
+
+```bash
+cd ~/code
+git clone https://github.com/octocat/Hello-World.git hello-world-demo
+```
+
+Output:
+
+```
+Cloning into 'hello-world-demo'...
+remote: Enumerating objects: 13, done.
+remote: Total 13 (delta 2), reused 13 (delta 2), pack-reused 0
+Receiving objects: 100% (13/13), done.
+Resolving deltas: 100% (2/2), done.
+```
+
+Step inside:
+
+```bash
+cd hello-world-demo
+git log --oneline
+git remote -v
+git branch -a
+```
+
+You see full history, `origin` pointing at the GitHub URL, and branches including `main` and `origin/main`. Chapter 14 explains these in detail. Delete the temp folder when done; do not change it.
+
+Cloning with an SSH URL (`git@github.com:...`) requires the key from Chapter 04. For a public repo without SSH configured, HTTPS is simpler.
+
+## Common errors
+
+**`fatal: not a git repository (or any of the parent directories): .git`**: you are outside the repo. Check `pwd` and `cd` into the folder containing `.git`.
+
+**`fatal: destination path 'my-site' already exists and is not an empty directory`**: clone target exists. Choose another name, or check what is inside before deleting anything.
+
+**`warning: initializing an empty Git repository in the wrong directory`**: you ran `git init` inside another repo's subfolder. Check `git rev-parse --show-toplevel`; keep one `.git` per project.
+
+**`hint: Using 'master' as the name for the initial branch`**: older Git default. Set `init.defaultBranch main`, or rename with `git branch -m main`.
+
+**Running `git init` on your Desktop or home directory**: every file becomes part of the repo and `git status` takes forever. Always create a dedicated project folder first.
+
+## Where beginners get burned
+
+- **Initing on the Desktop**: suddenly thousands of files are untracked. Delete that `.git` — but verify the path first.
+- **Expecting `git init` to commit files**: it only creates `.git`. The first commit is next chapter.
+- **Sending the `.git` folder to someone**: they get full history, including old passwords or large blobs you wanted gone. Share via push/clone.
+- **Nesting repos**: the outer repo treats the inner folder as ordinary files; operations interfere. Submodules have a proper way, covered in W4.
+
+## Removing a repo, bare repos, and shallow clones
+
+**Turn a repo back into a plain folder**: delete `.git`. Working files remain, but history, branches, and tags are gone. Check `pwd` first; do not delete the wrong `.git` on your Desktop.
+
+**Bare repository**: `git init --bare project.git` has no working tree, only history, useful as a server-side repo or backup. Normal projects do not need one; GitHub already provides it.
+
+**Shallow clone**: `git clone --depth 1 <url>` fetches only the latest commit. Fast and small, good for reading code or temporary CI builds; you lose full history and cannot rebase far back. Fetch the rest with `git fetch --unshallow`.
+
+**Cloning into an existing folder**: `git clone` expects an empty target; if files exist, confirm no conflict or clone into a new folder and copy what you need. Never overwrite existing files blindly.
+
+## Three-minute self-check
+
+- `git init` only creates `.git`; it does not commit anything.
+- `git clone` copies full history and sets the source as `origin`.
+- Clone targets must be empty; otherwise "already exists and is not an empty directory".
+- One `.git` per project; do not `init` inside a repo subfolder.
+- Never `init` on the Desktop or home directory; `git status` will scan thousands of files.
+
+## Two common questions
+
+**After `git init` there is no `main` branch yet — normal?** With no commits, the branch is an unborn HEAD. `git status` says `On branch main`; `git log` says there are no commits. The branch appears after the first commit in Chapter 08.
+
+**SSH or HTTPS for cloning?** Use SSH after Chapter 04; without it, or when only HTTPS passes the network, use HTTPS + token. Public repos clone anonymously over HTTPS, but pushing still needs credentials.
+
+## One last piece of advice
+
+After cloning someone else's repo, check `git remote -v` and `git branch -a` to confirm whether the default branch is `main` or `master` and that the URL is right. Never run `git init` inside a clone or delete files from `.git` to "clean space". If the repo is huge, run `git count-objects -v` to see whether history or working files dominate, then choose shallow clone or sparse checkout.
+
+To read an open source project without contributing, a shallow clone plus `--filter=blob:none` saves space. For contributing or inspecting full history, a complete clone is safer. Do not cut corners on practice repos; incomplete clones cause many confusing errors.
+
+## Two things to remember
+
+1. `git init` creates an empty repository; `git clone` copies an existing one and configures `origin`.
+2. Keep one `.git` per project, and never `init` on the Desktop or in your home directory.
+
+## Next chapter
+
+[Chapter 08: Staging and committing — the first commit of `my-site` →](08-add-commit.md)
+
+**Exercise**: [Exercise 1: Create your first repository](../exercises/exercise-1-create-repo.md) (Not yet; wait until the push in Chapter 14.)

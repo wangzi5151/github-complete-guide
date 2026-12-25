@@ -1,5 +1,9 @@
 # 大型开源项目 GitHub 管理案例分析
 
+> **层次**：进阶支线（选读） · 读完主线相关章节再查
+>
+> **怎么读**：这一篇是查阅型内容，遇到问题按标题定位，不必从头读到尾。
+
 > **目标读者**：希望深入了解顶级开源项目治理模式与协作流程的开发者、技术管理者  
 > **预计学习时间**：3-4 小时  
 > **前置知识**：Git 基础操作、GitHub 基本功能、Pull Request 工作流
@@ -1532,7 +1536,7 @@ class MyDetector(BaseModule):
 
 ---
 
-## 总结
+## 这一篇要记住的
 
 ### 核心要点回顾
 
@@ -1564,3 +1568,8 @@ class MyDetector(BaseModule):
 > - 最后更新：2024 年
 > - 版本：v1.0
 > - 作者：GitHub 新手指南编写组
+
+---
+
+<!-- side-nav -->
+**上一篇**：[Git 性能优化完全指南](X12-git-performance-optimization.md) · **下一篇**：[GitHub Copilot Workspace 与 AI Agent 开发](X14-github-copilot-workspace-agents.md) · [返回主线目录](../README.md)

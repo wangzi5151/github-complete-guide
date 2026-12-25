@@ -1,5 +1,7 @@
 # 练习 33：GitHub API 集成
 
+> **对应章节**：[API 与 Webhook：让 `my-site` 和外部世界接上](../docs/29-api-webhooks.md) · **建议时机**：读完这一章再做
+
 ## 目标
 
 学习如何使用 GitHub API 来自动化和扩展 GitHub 功能。
@@ -618,3 +620,8 @@ def get_active_contributors(commits, prs, issues):
 ---
 
 **上一篇：[练习 32：GitHub Actions 矩阵策略](exercise-32-github-actions-matrix.md) | 下一篇：[练习 34：GitHub 安全最佳实践](exercise-34-github-security-best-practices.md)**
+
+---
+
+<!-- ex-nav -->
+**上一个练习**：[练习 32：GitHub Actions 矩阵策略](exercise-32-github-actions-matrix.md) · **下一个练习**：[练习 34：GitHub 安全最佳实践](exercise-34-github-security-best-practices.md)

@@ -1,8 +1,10 @@
 # 练习 23：使用 GitHub Codespaces 开发
 
+> **对应章节**：[GitHub Codespaces 完全指南](../docs/W2-github-codespaces.md) · **建议时机**：读完这一章再做
+
 ## 学习目标
 
-通过本次练习，你将掌握以下技能：
+做完这个练习，你应该能：
 
 - 理解 GitHub Codespaces 的工作原理
 - 创建和配置 Codespace
@@ -601,6 +603,11 @@ GitHub 为免费用户每月提供一定的免费额度（目前是120核心小�
 
 Codespace 中的数据在 Codespace 存在期间会保留。如果 Codespace 被删除，未推送的代码会丢失。建议经常推送代码到远程仓库。
 
-## 总结
+## 做完检查
 
-通过本次练习，你学会了如何使用 GitHub Codespaces 进行云端开发。Codespaces 提供了一致、便捷的开发环境，特别适合团队协作和开源贡献。通过 devcontainer 配置，你可以将开发环境代码化，确保每个团队成员使用相同的环境。在实际工作中，建议将 devcontainer 配置纳入版本控制，与项目代码一起维护和更新。这样，当项目的技术栈或依赖发生变化时，开发环境也会自动更新，避免了环境不一致导致的各种问题。同时，合理利用 Codespaces 的预构建功能可以大幅缩短环境启动时间，提升团队的开发效率。随着云端开发技术的不断成熟，GitHub Codespaces 将成为越来越多开发团队的首选开发环境方案。掌握这项技能，将为你的职业发展带来新的机遇。
+关掉 Codespaces，再从仓库重新打开一次，确认环境和依赖能恢复；把 `.devcontainer` 配置提交进仓库，换一台机器也能用。
+
+---
+
+<!-- ex-nav -->
+**上一个练习**：[练习 22：配置 Dependabot 自动依赖更新](exercise-22-dependabot-setup.md) · **下一个练习**：[练习 24：创建 Issue 表单和 PR 模板](exercise-24-issue-forms.md)

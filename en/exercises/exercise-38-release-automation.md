@@ -1,5 +1,7 @@
 # Exercise 38: Automate GitHub Releases with Actions
 
+> **Related chapter**: [Tags and Releases: Stamp `my-site` v1.0.0](../docs/25-tags-releases.md) · **When to do it**: after that chapter
+
 ## Goal
 
 Use a version tag to trigger GitHub Actions, create a GitHub Release, and attach a checksum for the source archive.
@@ -81,3 +83,8 @@ If `sha256sum` is unavailable, macOS can use `shasum -a 256 -c REPOSITORY-v1.0.0
 ## Notes
 
 Create tags only from reviewed commits. Do not overwrite a published tag; use a new patch version, such as `v1.0.1`, to correct a release.
+
+---
+
+<!-- ex-nav -->
+**Previous exercise**: [Exercise 37: Dependabot Updates with Safe Auto-Merge](exercise-37-dependabot-automerge.md) · **Next exercise**: [Exercise 39: Complete the RepoPulse Open Source Capstone](exercise-39-open-source-capstone.md)

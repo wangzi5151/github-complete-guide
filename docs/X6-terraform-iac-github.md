@@ -1,5 +1,9 @@
 # Terraform IaC + GitHub 实践指南
 
+> **层次**：进阶支线（选读） · 读完主线相关章节再查
+>
+> **怎么读**：这一篇是查阅型内容，遇到问题按标题定位，不必从头读到尾。
+
 > 本教程面向中国开发者，系统讲解如何使用 Terraform 实现基础设施即代码（IaC），并与 GitHub Actions 深度集成，实现基础设施的自动化管理。
 
 ---
@@ -2413,7 +2417,7 @@ Thumbs.db
 
 ---
 
-## 总结
+## 这一篇要记住的
 
 本教程详细介绍了 Terraform IaC 与 GitHub 集成的完整实践方案，涵盖了：
 
@@ -2432,3 +2436,8 @@ Thumbs.db
 - **最佳实践**：代码组织、命名规范、安全、成本优化
 
 通过这些实践，中国开发者可以构建高效、安全、可维护的基础设施即代码体系。
+
+---
+
+<!-- side-nav -->
+**上一篇**：[Kubernetes + GitHub Actions 实战指南](X5-kubernetes-github-actions.md) · **下一篇**：[开源协议完全指南](X7-open-source-licenses-guide.md) · [返回主线目录](../README.md)

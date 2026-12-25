@@ -1,5 +1,9 @@
 # GitHub + Azure DevOps Integration
 
+> **Layer**: Advanced branch (optional) · read after the related main-line chapter
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 ## Why Integrate Azure DevOps?
 
 Azure DevOps is Microsoft's enterprise-level DevOps platform, deeply integrated with GitHub, providing complete ALM (Application Lifecycle Management).
@@ -217,3 +221,8 @@ npm publish
 - [Azure DevOps Documentation](https://docs.microsoft.com/en-us/azure/devops/)
 - [GitHub Actions for Azure](https://github.com/Azure/actions)
 - [Azure GitHub Integration](https://docs.microsoft.com/en-us/azure/developer/github/)
+
+---
+
+<!-- side-nav -->
+**Previous**: [Open Source Project Commercialization](W22-open-source-business.md) · **Next**: [GitHub Copilot Enterprise Training Guide](W24-copilot-training.md) · [Back to main README](../README.md)

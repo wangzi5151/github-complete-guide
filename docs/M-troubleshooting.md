@@ -1,5 +1,9 @@
 # 常见错误排查指南
 
+> **层次**：工具参考（查阅） · 不属于 00–29 主线，按需查阅
+>
+> **怎么读**：这一篇是查阅型内容，遇到问题按标题定位，不必从头读到尾。
+
 ## Git 错误
 
 ### 1. "Permission denied (publickey)"
@@ -291,3 +295,8 @@ git --version
 2. **Stack Overflow**：https://stackoverflow.com/questions/tagged/git
 3. **GitHub Community**：https://github.com/community
 4. **Git 官方文档**：https://git-scm.com/doc
+
+---
+
+<!-- side-nav -->
+**上一篇**：[GitHub Sponsors 介绍](L-github-sponsors.md) · **下一篇**：[GitHub 市场 (Marketplace)](N-marketplace.md) · [返回主线目录](../README.md)

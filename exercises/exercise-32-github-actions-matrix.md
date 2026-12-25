@@ -1,5 +1,7 @@
 # 练习 32：GitHub Actions 矩阵策略
 
+> **对应章节**：[GitHub Actions：让机器每次替你检查 `my-site`](../docs/19-github-actions.md) · **建议时机**：读完这一章再做
+
 ## 目标
 
 学习如何使用 GitHub Actions 矩阵策略来并行测试多个配置。
@@ -405,3 +407,8 @@ jobs:
 ---
 
 **上一篇：[练习 31：GitHub Copilot 高级使用](exercise-31-github-copilot-advanced.md) | 下一篇：[练习 33：GitHub API 集成](exercise-33-github-api-integration.md)**
+
+---
+
+<!-- ex-nav -->
+**上一个练习**：[练习 31：GitHub Copilot 高级使用](exercise-31-github-copilot-advanced.md) · **下一个练习**：[练习 33：GitHub API 集成](exercise-33-github-api-integration.md)

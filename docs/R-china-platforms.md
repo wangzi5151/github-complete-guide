@@ -1,5 +1,9 @@
 # 国内 Git 托管平台
 
+> **层次**：工具参考（查阅） · 不属于 00–29 主线，按需查阅
+>
+> **怎么读**：这一篇是查阅型内容，遇到问题按标题定位，不必从头读到尾。
+
 ## 平台对比
 
 | 平台 | 地址 | 特点 | 免费私有仓库 |
@@ -203,3 +207,8 @@ jobs:
 - [Gitee 官网](https://gitee.com)
 - [GitCode 官网](https://gitcode.com)
 - [CODING 官网](https://coding.net)
+
+---
+
+<!-- side-nav -->
+**上一篇**：[GitHub 国内加速指南](Q-china-acceleration.md) · **下一篇**：[中国开发者常见问题](S-china-faq.md) · [返回主线目录](../README.md)

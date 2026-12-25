@@ -1,227 +1,104 @@
-# Chapter 1: What are Git and GitHub
+# From a Pile of "Final" Files: What Version Control Actually Solves
 
-## 1.1 Version Control Overview
+> **Layer**: Core main line (required) · Chapter 00 / 30 · Project: `my-site`
+>
+> **What this solves**: Why you need version control, and what Git and GitHub each do.
+>
+> **Continues from**: This is the starting point. The next 29 chapters build the same project, `my-site`, from an empty folder to a release.
+>
+> **Previous**: [Preface](00-preface.md)
 
-### What is Version Control?
-
-Version control is a system that records changes to one or more files over time, so you can recall specific versions later. Simply put, it helps you record every change to a file, making it easy to view history, revert to a specific version, or collaborate with multiple people.
-
-**For example:**
-
-Suppose you are writing a paper, you might encounter this situation:
-
-```
-Paper_FirstDraft.docx
-Paper_Revision1.docx
-Paper_Revision2.docx
-Paper_FinalVersion.docx
-Paper_FinalVersion_ReallyFinal.docx
-Paper_NeverRevisingAgain.docx
-```
-
-This approach is very messy and error-prone. With a version control system, you can:
-
-1. Keep only one file
-2. Record a version for each change
-3. View historical versions anytime
-4. Easily revert to any version
-5. Multiple people edit the same file simultaneously
-
-### Why Version Control?
-
-| Scenario | Without Version Control | With Version Control |
-|----------|------------------------|---------------------|
-| Personal Project | More and more files, messy naming | Automatic version management, clear |
-| Team Collaboration | File conflicts, overwriting others' code | Automatic merging, preserving change history |
-| Reverting Changes | Manual copy and paste | One-click revert to any version |
-| Tracing Issues | Don't know who changed what | Complete change history |
-| Multi-person Development | Files locked, cannot parallel | Parallel development, intelligent merging |
-
-### Types of Version Control Systems
-
-**1. Local Version Control Systems**
-
-The simplest version control method, using a database to record file changes.
+Start with a folder most of us have seen:
 
 ```
-Pros: Simple
-Cons: Can only be used locally, cannot collaborate
-Representative: RCS
+thesis_draft.docx
+thesis_revision_1.docx
+thesis_revision_2.docx
+thesis_final.docx
+thesis_final_really_final.docx
+thesis_advisor_wants_more_changes.docx
 ```
 
-**2. Centralized Version Control Systems**
+You want "the introduction from last Wednesday, before it got broken" and your only tool is guessing from filenames. Two people editing the same chapter means emailing files back and forth until nobody knows whose copy won. Version control exists for exactly this: every change leaves a snapshot with a message, you can jump back to any snapshot, and several people can work in parallel.
 
-Has a central server, all clients connect to the server to get the latest code.
+## A commit is a save point
 
-```
-Pros: Can collaborate with multiple people
-Cons: Single point of failure, needs network
-Representative: SVN, CVS
-```
+A Git commit is more than the current file contents. It stores a snapshot plus four pieces of context:
 
-**3. Distributed Version Control Systems**
+- who made it (name and email)
+- when it was made
+- a message (for example `fix: keep mobile navigation from covering content`)
+- which commit came before it (the parent)
 
-Everyone has a complete copy of the code repository, can perform all operations locally.
+Those commits form a history. `git log` shows it, and you can return to any point. Think of save points in a game — except Git also gives you branches, so you can try a risky change on a separate timeline, delete it if it goes badly, and leave the main timeline untouched.
 
-```
-Pros: Works offline, no central server needed, fast
-Cons: Takes up storage space
-Representative: Git, Mercurial
-```
+Version control has gone through three rough generations: local-only systems such as RCS, centralized systems such as SVN and CVS where everyone depends on one server, and distributed systems where every clone has the full history and works offline. Git belongs to the third generation. Linus Torvalds wrote it in 2005 to manage the Linux kernel, and it later became the default.
 
-## 1.2 Git Introduction
+## Git and GitHub are not the same thing
 
-### What is Git?
+The names look alike, but the jobs differ:
 
-Git is currently the world's most advanced distributed version control system, created by Linus Torvalds (father of Linux) in 2005.
+| | Git | GitHub |
+|---|---|---|
+| What it is | Version control software installed on your computer | A hosting and collaboration platform for Git repositories |
+| Responsibility | Commits, branches, merges, undo | Remote repositories, Issues, PRs, Actions, permissions |
+| Works offline? | Yes, almost everything is local | No, it needs a network |
+| Who makes it | Maintained as open source | A company owned by Microsoft |
 
-**Git's Features:**
+You can use Git alone for years without touching GitHub. The reverse does not work: repositories on GitHub are Git underneath. One way to picture it: Git is the memory card in your camera, GitHub is the shared album where you and other people edit together. Changes on your laptop do not appear on GitHub by themselves — you need `git add`, `git commit`, and then `git push`. Pulling other people's work requires `git pull`. We will walk that path in Chapters 07, 08, and 14.
 
-1. **Fast**: Most operations complete locally, extremely fast
-2. **Distributed**: Everyone has a complete repository copy
-3. **Data Integrity**: All data is SHA-1 hash verified
-4. **Branch Support**: Creating and switching branches is very fast
-5. **Non-linear Development**: Powerful branching and merging capabilities
+## The project we will build: `my-site`
 
-### Git's Origin Story
-
-In 2005, Linus Torvalds needed a version control system to manage Linux kernel development. The BitKeeper being used at the time stopped free licensing, so Linus spent about two weeks writing the first version of Git in C.
-
-The name "Git" comes from British slang meaning "unpleasant person" - Linus thought the name was amusing.
-
-### How Git Works
-
-Git manages files through snapshots:
+Starting in the next chapter we build one small project: a static personal homepage called `my-site`. It is small enough that business logic never gets in the way, but complete enough to exercise the GitHub workflow you will actually use. By the end it looks roughly like this:
 
 ```
-First commit: Complete snapshot
-Second commit: Only saves changed parts
-Third commit: Only saves changed parts
+my-site/
+├── index.html
+├── style.css
+├── README.md
+├── scripts/check-links.mjs
+└── .github/workflows/ci.yml
 ```
 
-**Relationship between Working Directory, Staging Area, and Repository:**
+The route through the main line:
 
-```
-Working Directory
-    ↓ git add
-Staging Area
-    ↓ git commit
-Repository
-```
+1. Chapters 00–05: concepts, account, local setup.
+2. Chapters 06–13: build `my-site` locally; commit, branch, merge, resolve a conflict, undo.
+3. Chapters 14–18: push to GitHub; use an Issue and a Pull Request for one real change.
+4. Chapters 19–25: add CI, turn on Pages, create a project board, publish v1.0.0.
+5. Chapters 26–29: day-to-day tooling, large files, security, and the API.
 
-## 1.3 GitHub Introduction
+Each chapter solves one problem and continues from the previous chapter's result. You do not need to read everything first — type along. Every chapter ends with where to go next and which exercise checks the skill.
 
-### What is GitHub?
+## Why cloud drives and chat logs are not enough
 
-GitHub is a code hosting platform based on Git, providing a web interface for developers to easily manage code and collaborate.
+People ask: if I sync a folder to a cloud drive, doesn't it keep history too? Cloud-drive history usually snapshots whole files by time; it cannot answer "who changed this line and why". Chat logs are worse: five versions fly past, you cannot tell which is final, and you cannot see the difference between two edits.
 
-**GitHub is not just a code repository, it also includes:**
+Version control adds exactly what collaboration needs:
 
-- **Issues**: Issue tracking system
-- **Pull Requests**: Code merge requests
-- **Actions**: Automated workflows
-- **Projects**: Project management boards
-- **Discussions**: Community discussions
-- **Packages**: Package management
-- **Pages**: Static website hosting
-- **Copilot**: AI programming assistant
+- **Commits with messages**: every change carries a reason; `git log --grep` finds it.
+- **Comparable diffs**: `git diff` works line by line, not "these two files differ".
+- **Parallel branches**: two people work separately and merge later instead of waiting.
 
-### Git vs GitHub
+Another common mistake is "we will adopt version control when the project gets big". The opposite is true. While the project is small, history is simple and committing after each small task is easiest; by the time ten people edit at once, retrofitting history is too late.
 
-```
-Git (Version Control Tool)  ≠  GitHub (Hosting Platform)
-    ↓                              ↓
-  Local Use                    Cloud Service
-  Command Line Operations      Web Interface + API
-  Manage Code History          Collaboration + Social Features
-```
+## Three things not to misread
 
-**Simply put:**
-- **Git** is software installed on your computer for managing code versions
-- **GitHub** is a website that uses Git as its underlying tool, providing collaboration and social features
+1. **Git is not automatic backup**: if you never commit, it records nothing. A dead disk still takes the local repo with it.
+2. **Commit is not upload**: `git commit` writes local history; `git push` syncs to GitHub.
+3. **A branch is not a folder copy**: it is a pointer to a commit. Creating and deleting are cheap; do not fear branching.
 
-### Why Choose GitHub?
+## How to judge commit size
 
-1. **Industry Standard**: Over 100 million developers use it
-2. **Free Plan**: Personal repositories are completely free
-3. **Rich Ecosystem**: Numerous integrations and plugins
-4. **Learning Resources**: Massive open source projects to learn from
-5. **Resume Booster**: An active GitHub profile proves technical ability
-6. **AI Features**: Built-in Copilot AI programming assistant
+A practical rule: if reverting the commit leaves the project buildable, the page openable, and tests passing, the commit is small enough. If it mixes "style change" and "login fix", it is too big. Smaller is not always better; each commit should be explainable and revertible on its own. Chapter 08 shows how to split a change on `my-site` into meaningful commits.
 
-### GitHub's Business Model
+## Two things to remember
 
-| Plan | Price | Features |
-|------|-------|----------|
-| Free | Free | Unlimited public/private repos, 2000 minutes Actions |
-| Pro | $4/month | More storage, advanced features |
-| Team | $4/user/month | Team collaboration, permission management |
-| Enterprise | $21/user/month | Enterprise security, compliance, support |
+1. Version control is not just backup; it is history that has messages, can be revisited, and can branch.
+2. Git manages history locally; GitHub hosts it and adds collaboration. `push` and `pull` connect the two.
 
-## 1.4 Other Version Control Platforms
+## Next chapter
 
-| Platform | Features |
-|----------|----------|
-| **GitLab** | Better self-hosting support, built-in CI/CD |
-| **Bitbucket** | Atlassian ecosystem integration |
-| **Gitee** | Faster access in China, good Chinese support |
-| **Coding** | Tencent Cloud DevOps |
-| **Azure DevOps** | Microsoft Enterprise DevOps |
+[Chapter 01: What GitHub is and what you do on it →](01-what-is-github.md)
 
-## 1.5 Learning Roadmap
-
-```
-Beginner Stage (1-2 weeks)
-├── Install Git
-├── Configure GitHub
-├── Basic Git commands
-└── Create first repository
-
-Foundation Stage (2-4 weeks)
-├── Branch management
-├── Merge and rebase
-├── Resolve conflicts
-└── Pull Request workflow
-
-Advanced Stage (1-2 months)
-├── GitHub Actions
-├── Project management
-├── Team collaboration
-└── Open source contribution
-
-Expert Stage (Continuous learning)
-├── Advanced Git techniques
-├── DevOps practices
-├── Enterprise applications
-└── AI-assisted development
-```
-
-## 1.6 Common Misconceptions
-
-**Misconception 1: Git can only use the command line**
-Fact: Git has many graphical tools, such as GitHub Desktop, GitKraken, VS Code integration, etc.
-
-**Misconception 2: Git is too hard to learn**
-Fact: Git's basic commands can be learned in just a few hours, advanced features can be learned gradually.
-
-**Misconception 3: GitHub can only host code**
-Fact: GitHub can host any file, including documents, images, data, etc.
-
-**Misconception 4: Only open source projects need GitHub**
-Fact: Many companies also use GitHub internally for project management.
-
-**Misconception 5: Git takes up a lot of space**
-Fact: Git uses incremental storage, only saving changed parts, very space-efficient.
-
-## 1.7 Chapter Summary
-
-This chapter introduces the basic concepts of version control, Git and GitHub introductions, and the learning roadmap.
-
-**Key Takeaways:**
-- Version control is an important tool for managing code changes
-- Git is currently the most popular distributed version control system
-- GitHub is a code hosting platform based on Git
-- Learning GitHub requires a step-by-step approach
-
-**Next Step:**
-[Install and Configure Git →](02-install-git.md)
+**Exercise**: [Exercise 1: Create your first repository](../exercises/exercise-1-create-repo.md) (Bookmark it. Do it after Chapter 14, when the local repository exists.)

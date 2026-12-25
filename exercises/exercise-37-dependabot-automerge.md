@@ -1,5 +1,7 @@
 # 练习 37：配置 Dependabot 并安全合并补丁更新
 
+> **对应章节**：[安全与权限：密钥泄露之后，删文件已经晚了](../docs/28-security-permissions.md) · **建议时机**：读完这一章再做
+
 ## 目标
 
 让 Dependabot 定期检查依赖更新，通过 CI 验证补丁版本更新，并在检查通过后自动合并。
@@ -91,3 +93,8 @@ git push
 ## 安全提示
 
 自动合并依赖升级前，先确保 CI 覆盖构建和关键测试。不要对所有依赖更新无条件自动合并。
+
+---
+
+<!-- ex-nav -->
+**上一个练习**：[练习 36：GitHub Pages 静态详情页公网验收](exercise-36-pages-public-acceptance.md) · **下一个练习**：[练习 38：用 GitHub Actions 自动生成版本发布](exercise-38-release-automation.md)

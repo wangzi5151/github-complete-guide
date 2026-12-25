@@ -1,5 +1,7 @@
 # 练习 6：参与开源项目
 
+> **对应章节**：[Fork 与开源贡献：给别人的项目提一个能被接受的 PR](../docs/22-fork-contribute.md) · **建议时机**：读完这一章再做
+
 ## 目标
 
 学习如何 Fork 项目、创建 PR 和参与开源贡献。
@@ -160,3 +162,8 @@ git push
 - [First Timers Only](https://www.firsttimersonly.com/)
 - [Good First Issues](https://goodfirstissue.dev/)
 - [Up For Grabs](https://up-for-grabs.net/)
+
+---
+
+<!-- ex-nav -->
+**上一个练习**：[练习 5：使用 GitHub Pages 部署网站](exercise-5-github-pages.md) · **下一个练习**：[练习 7：使用 GitHub Actions](exercise-7-github-actions.md)

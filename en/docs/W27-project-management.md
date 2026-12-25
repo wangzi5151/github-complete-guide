@@ -1,5 +1,9 @@
 # GitHub Project Management
 
+> **Layer**: Advanced branch (optional) · read after the related main-line chapter
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 ## GitHub Projects
 
 ### Project Views
@@ -247,3 +251,8 @@ jobs:
 - [GitHub Projects Documentation](https://docs.github.com/en/issues/organizing-your-work-with-project-boards)
 - [Issue Management](https://docs.github.com/en/issues/tracking-your-work-with-issues)
 - [Release Management](https://docs.github.com/en/repositories/releasing-projects-on-github)
+
+---
+
+<!-- side-nav -->
+**Previous**: [GitHub Team Collaboration Standards](W26-team-collaboration.md) · **Next**: [GitHub Performance Optimization](W28-performance.md) · [Back to main README](../README.md)

@@ -1,5 +1,7 @@
 # 练习 2：分支与合并练习
 
+> **对应章节**：[开分支：给 `my-site` 加深色模式，又不动主线](../docs/10-branching.md) · **建议时机**：读完这一章再做
+
 ## 目标
 
 掌握 Git 分支创建、切换、合并和删除操作。
@@ -118,3 +120,8 @@ git push -u origin main
 ## 下一步
 
 [练习 3：Pull Request 工作流 →](exercise-3-pull-request.md)
+
+---
+
+<!-- ex-nav -->
+**上一个练习**：[练习 1：创建你的第一个仓库](exercise-1-create-repo.md) · **下一个练习**：[练习 3：Pull Request 工作流](exercise-3-pull-request.md)

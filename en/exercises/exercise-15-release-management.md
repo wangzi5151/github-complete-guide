@@ -1,5 +1,7 @@
 # Exercise 15: Release Management in Practice
 
+> **Related chapter**: [Tags and Releases: Stamp `my-site` v1.0.0](../docs/25-tags-releases.md) · **When to do it**: after that chapter
+
 ## Learning Objectives
 
 - Use semantic versioning
@@ -84,3 +86,8 @@ changelog:
 ## Next Steps
 
 Continue to [Exercise 16: Monorepo Management in Practice](exercise-16-monorepo.md)
+
+---
+
+<!-- ex-nav -->
+**Previous exercise**: [Exercise 14: Security Scan Practice](exercise-14-security-scan.md) · **Next exercise**: [Exercise 16: Monorepo Management in Practice](exercise-16-monorepo.md)

@@ -1,5 +1,9 @@
 # GitHub Team Collaboration Standards
 
+> **Layer**: Advanced branch (optional) · read after the related main-line chapter
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 ## Collaboration Process
 
 ### Standard Workflow
@@ -231,3 +235,8 @@ Team Structure:
 - [GitHub Collaboration Documentation](https://docs.github.com/en/collaborating)
 - [Team Management Best Practices](https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories)
 - [Code Review Guide](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews)
+
+---
+
+<!-- side-nav -->
+**Previous**: [GitHub Enterprise Governance](W25-enterprise-governance.md) · **Next**: [GitHub Project Management](W27-project-management.md) · [Back to main README](../README.md)

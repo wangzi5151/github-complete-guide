@@ -1,5 +1,9 @@
 # GitHub 开源指南
 
+> **层次**：进阶支线（选读） · 读完主线相关章节再查
+>
+> **怎么读**：这一篇是查阅型内容，遇到问题按标题定位，不必从头读到尾。
+
 ## 为什么参与开源？
 
 | 好处 | 说明 |
@@ -199,5 +203,5 @@ A:
 - [First Contributions](https://firstcontributions.github.io/)
 
 ---
-
-**上一篇：[性能优化](W28-performance.md) | 下一篇：[GitHub 认证考试](W30-certification.md)**
+<!-- side-nav -->
+**上一篇**：[GitHub 性能优化](W28-performance.md) · **下一篇**：[GitHub 认证考试指南](W30-certification.md) · [返回主线目录](../README.md)

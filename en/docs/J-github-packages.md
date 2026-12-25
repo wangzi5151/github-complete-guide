@@ -1,5 +1,9 @@
 # GitHub Packages Introduction
 
+> **Layer**: Reference (lookup) · outside the 00–29 main line
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 ## What is GitHub Packages?
 
 GitHub Packages is a package management service that allows you to securely publish and consume software packages. It is deeply integrated with the GitHub ecosystem.
@@ -221,3 +225,8 @@ git push origin v1.0.0
 
 - [GitHub Packages Official Documentation](https://docs.github.com/en/packages)
 - [Publish Packages with GitHub Packages](https://docs.github.com/en/packages/working-with-a-github-packages-registry)
+
+---
+
+<!-- side-nav -->
+**Previous**: [GitHub Discussions Introduction](I-github-discussions.md) · **Next**: [GitHub Mobile Introduction](K-github-mobile.md) · [Back to main README](../README.md)

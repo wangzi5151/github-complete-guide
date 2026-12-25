@@ -1,5 +1,7 @@
 # Exercise 10: Interactive Rebase in Practice
 
+> **Related chapter**: [Merge and Rebase: Bring Dark Mode Back into `my-site`](../docs/11-merge-rebase.md) · **When to do it**: after that chapter
+
 ## Learning Objectives
 
 - Master the use of `git rebase -i`
@@ -208,3 +210,8 @@ A: After resolving conflicts, use `git add` to mark them as resolved, then use `
 ## Next Steps
 
 After completing this exercise, please continue to [Exercise 11: Advanced GitHub CLI Usage](exercise-11-github-cli.md)
+
+---
+
+<!-- ex-nav -->
+**Previous exercise**: [Exercise 9: Git Stash in Practice](exercise-9-stash.md) · **Next exercise**: [Exercise 11: Advanced GitHub CLI Usage](exercise-11-github-cli.md)

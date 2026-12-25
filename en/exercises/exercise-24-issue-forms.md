@@ -1,8 +1,10 @@
 # Exercise 24: Creating Issue Forms and PR Templates
 
+> **Related chapter**: [Issues: Turn "The Page Is Broken" into Work Someone Can Do](../docs/16-issues.md) · **When to do it**: after that chapter
+
 ## Learning Objectives
 
-Through this exercise, you will master the following skills:
+After this exercise you should be able to:
 
 - Understand the value of Issue forms and PR templates
 - Create YAML-format Issue forms
@@ -860,6 +862,11 @@ Ensure the PR template file is in the correct location:
 - Single template: `.github/PULL_REQUEST_TEMPLATE.md`
 - Multiple templates: `.github/PULL_REQUEST_TEMPLATE/*.md`
 
-## Summary
+## Final check
 
-Through this exercise, you learned how to create structured Issue forms and PR templates. These tools can help you standardize your project's contribution workflow, improve team collaboration efficiency, and reduce communication costs. Automated label assignment further enhances the management efficiency of Issues and PRs. In real projects, it is recommended to customize these templates based on your team's actual needs and project characteristics. For example, user-facing projects may need more detailed Bug report forms, while developer-facing tool projects may need more feature request templates. As the project evolves, you may need to continuously adjust and optimize these templates to adapt to new requirements and workflows. Establishing comprehensive contribution guidelines, combined with Issue forms and PR templates, can greatly reduce the maintenance cost of open-source projects and attract more contributors to participate in project development. Continuously optimizing your project management process will help you build an efficient and friendly open-source community.
+Submit a real bug through the new form, then open a PR to see whether the template adds the checklist. If a field is annoying, remove it and test again.
+
+---
+
+<!-- ex-nav -->
+**Previous exercise**: [Exercise 23: Developing with GitHub Codespaces](exercise-23-codespaces-dev.md) · **Next exercise**: [Exercise 25: Git Submodules in Practice](exercise-25-submodules.md)

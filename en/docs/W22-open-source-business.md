@@ -1,5 +1,9 @@
 # Open Source Project Commercialization
 
+> **Layer**: Advanced branch (optional) · read after the related main-line chapter
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 ## Commercialization Models
 
 | Model | Description | Example |
@@ -210,3 +214,8 @@ url: https://your-domain.com
 - [GitHub Sponsors Documentation](https://docs.github.com/en/sponsors)
 - [Open Source Commercialization Guide](https://opensource.guide)
 - [GitHub Marketplace](https://github.com/marketplace)
+
+---
+
+<!-- side-nav -->
+**Previous**: [GitHub REST/GraphQL API in Practice](W21-api-advanced.md) · **Next**: [GitHub + Azure DevOps Integration](W23-azure-devops.md) · [Back to main README](../README.md)

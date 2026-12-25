@@ -1,90 +1,45 @@
-# Preface
+# Preface: How to Read This Guide
 
-## About This Book
+> **Layer**: Book guide (read first) · then go to Chapter 00
 
-This book is a complete GitHub guide for developers, from zero basics to advanced applications, covering Git version control, GitHub platform usage, team collaboration, DevOps practices, AI programming, enterprise applications, and more.
+This project has 110 tutorials and 39 exercises. You do not need to read all of them in order. Understand the three layers first and you save a lot of time.
 
-## Why Write This Book?
+## Three layers: main line, reference, advanced branch
 
-GitHub has become the world's largest code hosting platform, with over 100 million developers using it. For developers, mastering GitHub is not only a demonstration of technical ability, but also an essential skill for participating in the global open source community and enhancing career competitiveness.
+| Layer | Contains | How to use |
+|---|---|---|
+| **Core main line (required)** | Chapters 00–29, 30 chapters | Read in order, typing along |
+| **Reference (lookup)** | Letter series A–V and Z, plus the 00-* stage guides | Jump by heading when needed; no need to read through |
+| **Advanced branch (optional)** | W, X, and Y series | After the main line or when work requires it |
 
-However, GitHub learning resources have the following problems:
+The main line is not 30 unrelated manuals. From Chapter 00 to 29 we build one project: **`my-site`**, a static personal homepage. You will create a local repo, commit, branch, merge, resolve a conflict, undo, push to GitHub, write a README, open an Issue, submit a PR, review code, configure Actions, enable Pages, set up a Projects board, contribute to open source, configure team permissions, choose a workflow, tag and publish v1.0.0, use `gh`, handle large files, configure security, and call the API. Each chapter continues from the previous result.
 
-1. **Scattered Content**: Most tutorials only cover basic operations, lacking systematicity
-2. **Outdated Updates**: Many contents are based on old versions, not including latest features
-3. **Lacking Practice**: More theory, less practice
-4. **Language Barrier**: Official documentation is in English, difficult for beginners
+Each chapter opens with two things: what problem it solves and how it relates to the previous chapter. Each ends with the next chapter and a matching exercise. If you cannot tell within 30 seconds where a page sits in the main line, the navigation failed — open an Issue.
 
-This book aims to solve these problems, providing readers with a systematic, comprehensive, and practical GitHub learning guide.
+## Why this book exists
 
-## Features of This Book
+Chinese-language Git and GitHub material is plentiful, with three common flaws: commands without scenarios; outdated UI and pricing; or a translated official manual that still leaves you unable to work. This guide tries "problem first, solution second", with real error messages, real command output, and places beginners get burned. Where pricing, Actions versions, or UI paths are involved, it notes "at time of writing"; check the current GitHub page.
 
-### 1. Systematic and Complete
+## Who this is for
 
-From Git basics to GitHub advanced features, from personal development to enterprise collaboration, this book covers all aspects of the GitHub ecosystem.
+- Complete beginners to Git and GitHub;
+- Developers who know basic commands but never ran a full PR / Actions / release flow;
+- Maintainers writing team conventions and documentation;
+- Anyone who wants to contribute to open source but does not know how to open a first PR.
 
-### 2. Rich Illustrations
+If you already have experience, read the two opening lines and the "two things to remember" at the end of each chapter, then decide whether to read the middle. Use the reference material by lookup, not cover to cover.
 
-Every operation step is accompanied by detailed graphical interface explanations, making it easy for zero-basis beginners to get started.
+## Companion resources
 
-### 3. Practice-Oriented
+- [Learning roadmap (BEGINNER.md)](../BEGINNER.md): 30 chapters in five levels aligned with the main line.
+- [39 exercises](../exercises/): each says which chapter it belongs to and when to do it.
+- [Full directory (README.md)](../README.md): everything listed by layer.
+- Online: [GitHub Complete Guide](https://wangzi5151.github.io/github-complete-guide/) with search and reading progress.
 
-This book contains 20+ hands-on exercises, with practical tasks accompanying each chapter, helping readers master knowledge through practice.
+## One suggestion
 
-### 4. China Optimization
+Do not only read. Each chapter takes ten-odd minutes; open a terminal and type along. Encountering an error, read `git status` first, then the "where beginners get burned" section. Still stuck? Open an Issue with reproduction steps — that itself is the skill from Chapter 16.
 
-Specially designed for developers in China, providing domestic acceleration solutions, mirror configurations, localized tool recommendations, and more.
+## Next chapter
 
-### 5. Continuous Updates
-
-This book will be continuously updated as GitHub updates, ensuring readers always learn the latest features.
-
-## Who Should Read This Book?
-
-- **Programming Beginners**: Beginners who want to learn Git and GitHub
-- **Students**: Students who want to improve technical skills and prepare for job hunting
-- **New Professionals**: Developers who just started using GitHub at work
-- **Transitioning Developers**: Developers transitioning from other platforms to GitHub
-- **Technical Leaders**: Managers who want to establish team GitHub standards
-- **Open Source Enthusiasts**: Contributors who want to participate in open source communities
-
-## How to Use This Book?
-
-### Zero-Basis Readers
-
-It is recommended to read Parts 1 to 3 in order, completing all exercises.
-
-### Readers with Basics
-
-You can directly jump to chapters of interest, looking up the content you need.
-
-### As a Reference Manual
-
-This book can also be used as a GitHub usage manual, looking up relevant chapters when encountering problems.
-
-## Book Structure
-
-This book is divided into ten parts:
-
-1. **Getting Started**: Register accounts, install tools, configure environment
-2. **Git Core Commands**: Basic knowledge of version control
-3. **GitHub Core Features**: Repositories, Issues, PRs, Actions
-4. **Collaboration and Advanced**: Team collaboration, workflows, code review
-5. **GitHub Ecosystem**: Copilot, Packages, Pages, Projects
-6. **Security and DevOps**: Security practices, CI/CD, automation
-7. **Enterprise and Business**: Enterprise governance, team standards, commercial operations
-8. **China Developer Zone**: Acceleration solutions, domestic platforms, FAQs
-9. **Practical Cases**: Complete project practice
-10. **Hands-on Exercises**: 20+ hands-on exercises
-
-## Acknowledgments
-
-Thanks to all developers who contribute to the open source community, and thanks to GitHub for providing such an excellent platform.
-
-## Contact
-
-If you have any questions or suggestions, please raise them in the project's Issues.
-
----
-
-**Let's start our GitHub journey!**
+[Chapter 00: From a pile of "final" files — what version control actually solves →](00-what-is-version-control.md)

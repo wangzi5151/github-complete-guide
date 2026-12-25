@@ -1,5 +1,9 @@
 # Monorepo 管理
 
+> **层次**：进阶支线（选读） · 读完主线相关章节再查
+>
+> **怎么读**：这一篇是查阅型内容，遇到问题按标题定位，不必从头读到尾。
+
 ## 什么是 Monorepo？
 
 Monorepo 是一种将多个项目代码放在同一个仓库中的管理方式。
@@ -218,5 +222,5 @@ jobs:
 - [Nx 文档](https://nx.dev/docs)
 
 ---
-
-**上一篇：[GitHub Models AI/ML](W11-github-models.md) | 下一篇：[供应链安全](W13-supply-chain-security.md)**
+<!-- side-nav -->
+**上一篇**：[GitHub Models AI/ML 平台](W11-github-models.md) · **下一篇**：[供应链安全](W13-supply-chain-security.md) · [返回主线目录](../README.md)

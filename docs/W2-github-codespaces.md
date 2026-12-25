@@ -1,5 +1,9 @@
 # GitHub Codespaces 完全指南
 
+> **层次**：进阶支线（选读） · 读完主线相关章节再查
+>
+> **怎么读**：这一篇是查阅型内容，遇到问题按标题定位，不必从头读到尾。
+
 ## 1. GitHub Codespaces 概述与定价
 
 ### 1.1 什么是 GitHub Codespaces
@@ -1670,7 +1674,7 @@ GitHub Codespaces 正在快速发展，未来可能会增加以下功能：
 
 ---
 
-## 总结
+## 这一篇要记住的
 
 GitHub Codespaces 是一个功能强大的云端开发工具，它通过将开发环境代码化，彻底解决了环境配置的痛点，大幅提升了团队协作效率。对于中国开发者来说，虽然存在一定的网络延迟问题，但通过合理的配置和优化策略，仍然可以充分利用其优势。
 
@@ -1698,5 +1702,10 @@ GitHub Codespaces 是一个功能强大的云端开发工具，它通过将开�
 通过持续的实践和探索，你将能够充分利用 Codespaces 的强大功能，提升开发效率，享受云端开发的便利。
 
 ---
+<!-- side-nav -->
+**下一篇**：[Issue 和 PR 模板完全指南](W3-issue-pr-templates.md) · [返回主线目录](../README.md)
 
-**上一篇：[GitHub Packages 介绍](J-github-packages.md) | 下一篇：[GitHub Mobile 介绍](K-github-mobile.md)**
+---
+
+<!-- nav-extra -->
+**上一篇**：[W 系列总览：进阶专题从哪看起](W1-advanced-topics-overview.md)

@@ -1,5 +1,7 @@
 # 练习 19：GitHub Actions 复用工作流
 
+> **对应章节**：[GitHub Actions 高级用法](../docs/W9-actions-advanced.md) · **建议时机**：读完这一章再做
+
 ## 学习目标
 
 - 创建复用工作流
@@ -130,3 +132,8 @@ jobs:
 ## 下一步
 
 继续 [练习 20：GitHub Projects 看板管理](exercise-20-project-board.md)
+
+---
+
+<!-- ex-nav -->
+**上一个练习**：[练习 18：GitHub 企业配置实战](exercise-18-enterprise-setup.md) · **下一个练习**：[练习 20：GitHub Projects 看板管理](exercise-20-project-board.md)

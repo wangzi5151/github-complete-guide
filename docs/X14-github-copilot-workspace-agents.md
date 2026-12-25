@@ -1,5 +1,9 @@
 # GitHub Copilot Workspace 与 AI Agent 开发
 
+> **层次**：进阶支线（选读） · 读完主线相关章节再查
+>
+> **怎么读**：这一篇是查阅型内容，遇到问题按标题定位，不必从头读到尾。
+
 > **目标读者**：希望深入了解 GitHub Copilot 高级功能、AI Agent 开发和自动化工作流的开发者  
 > **预计学习时间**：4-5 小时  
 > **前置知识**：Git/GitHub 基础、至少一种编程语言、基本的 AI 概念
@@ -2522,7 +2526,7 @@ print(result)
 
 ---
 
-## 总结
+## 这一篇要记住的
 
 ### 核心要点回顾
 
@@ -2576,3 +2580,8 @@ print(result)
 > - 最后更新：2024 年
 > - 版本：v1.0
 > - 作者：GitHub 新手指南编写组
+
+---
+
+<!-- side-nav -->
+**上一篇**：[大型开源项目 GitHub 管理案例分析](X13-real-world-project-case-studies.md) · **下一篇**：[GitHub MCP：让 AI 直接操作你的仓库](X15-mcp-github.md) · [返回主线目录](../README.md)

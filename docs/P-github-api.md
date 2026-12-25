@@ -1,5 +1,9 @@
 # GitHub API 使用指南
 
+> **层次**：工具参考（查阅） · 不属于 00–29 主线，按需查阅
+>
+> **怎么读**：这一篇是查阅型内容，遇到问题按标题定位，不必从头读到尾。
+
 ## 什么是 GitHub API？
 
 GitHub API 允许你通过编程方式与 GitHub 交互，可以用来自动化操作、获取数据、集成到其他系统中。
@@ -245,3 +249,8 @@ const github = require('@octokit/rest');
 - [GitHub REST API 文档](https://docs.github.com/en/rest)
 - [GitHub GraphQL API 文档](https://docs.github.com/en/graphql)
 - [GitHub API 探索工具](https://docs.github.com/en/rest/overview/api-versions)
+
+---
+
+<!-- side-nav -->
+**上一篇**：[GitHub 安全最佳实践](O-security-best-practices.md) · **下一篇**：[GitHub 国内直连完全指南](Q2-china-direct-access.md) · [返回主线目录](../README.md)

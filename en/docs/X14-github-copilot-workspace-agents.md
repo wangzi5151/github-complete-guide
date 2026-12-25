@@ -1,5 +1,9 @@
 # GitHub Copilot Workspace and AI Agent Development
 
+> **Layer**: Advanced branch (optional) · read after the related main-line chapter
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 > **Target Audience**: Developers who want to gain in-depth knowledge of GitHub Copilot advanced features, AI Agent development, and automated workflows  
 > **Estimated Learning Time**: 4-5 hours  
 > **Prerequisites**: Git/GitHub basics, at least one programming language, basic AI concepts
@@ -2524,7 +2528,7 @@ print(result)
 
 ---
 
-## Summary
+## What to remember
 
 ### Key Takeaways Review
 
@@ -2578,3 +2582,8 @@ After completing this tutorial, it is recommended to continue learning:
 > - Last Updated: 2024
 > - Version: v1.0
 > - Author: GitHub Beginners Guide Writing Team
+
+---
+
+<!-- side-nav -->
+**Previous**: [Large-Scale Open Source Project GitHub Management Case Studies](X13-real-world-project-case-studies.md) · **Next**: [GitHub MCP: Let AI Operate Your Repositories](X15-mcp-github.md) · [Back to main README](../README.md)

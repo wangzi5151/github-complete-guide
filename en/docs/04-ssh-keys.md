@@ -1,236 +1,213 @@
-# Configure SSH Keys
+# Setting Up SSH: Stop Typing a Password on Every `git push`
 
-SSH keys allow you to push code without entering password every time, more secure and convenient.
+> **Layer**: Core main line (required) · Chapter 04 / 30 · Project: `my-site`
+>
+> **What this solves**: Generate an SSH key pair, give the public key to GitHub, and confirm passwordless access from your terminal.
+>
+> **Continues from**: You have an account. Now connect this computer to it; otherwise every push of `my-site` in Chapter 14 asks for a password or token.
+>
+> **Previous**: [Creating a GitHub Account: Pick a Username You Can Live With](03-signup-github.md)
 
-## Complete Operation Steps
-
-### Step 1: Open Terminal
-
-**Windows Users:**
-1. Press `Win + R` to open Run window
-2. Type `cmd` and press Enter
-3. Open Command Prompt
-
-**macOS Users:**
-1. Press `Command + Space` to open Spotlight
-2. Type `Terminal` and press Enter
-3. Open Terminal
-
-**Linux Users:**
-1. Press `Ctrl + Alt + T` to open Terminal
-
-### Step 2: Check for Existing Keys
-
-Enter the following command in terminal and press Enter:
+Check whether this machine already has a key:
 
 ```bash
-ls -al ~/.ssh
+ls -la ~/.ssh
 ```
 
-**Possible Results:**
-- If it shows file list (like `id_rsa.pub`), you already have keys, can skip to Step 4
-- If it shows `No such file or directory`, you don't have keys, continue to next step
+If you see `id_ed25519` and `id_ed25519.pub`, a key exists and you can skip to "Add the public key to GitHub". If there is nothing, or only an old `id_rsa`, generate a new ed25519 key; the RSA one can stay for legacy systems.
 
-### Step 3: Generate SSH Key
+## Generate the key
 
-Enter the following command in terminal and press Enter:
+Run (replace the email with the one from Chapter 03, or your GitHub noreply address):
 
 ```bash
-ssh-keygen -t ed25519 -C "your-email@example.com"
+ssh-keygen -t ed25519 -C "123456+username@users.noreply.github.com"
 ```
 
-**Operation Instructions:**
-1. Replace `your-email@example.com` with your GitHub email
-2. After pressing Enter, it will prompt for save location, just press Enter to use default location
-3. When prompted for password, can press Enter (no password) or enter a password
-4. Press Enter again to confirm
+It asks three questions:
 
-**Successful Output:**
 ```
-Your identification has been saved in /c/Users/YourUsername/.ssh/id_ed25519
-Your public key has been saved in /c/Users/YourUsername/.ssh/id_ed25519.pub
-The key fingerprint is:
-SHA256:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx your-email@example.com
+Generating public/private ed25519 key pair.
+Enter file in which to save the key (/Users/you/.ssh/id_ed25519):
+Enter passphrase (empty for no passphrase):
+Enter same passphrase again:
 ```
 
-### Step 4: Copy Public Key Content
+Press Enter to keep the default path `~/.ssh/id_ed25519`. Set a passphrase if you can; it locks the private key. If you leave it empty, anything running as your user can use the key. Either way, protect the file: `chmod 600 ~/.ssh/id_ed25519`.
 
-Enter the corresponding command based on your operating system:
+You end up with two files:
 
-**Windows (Git Bash):**
+- `id_ed25519`: the **private key**. It never leaves this machine, never goes into a chat, never gets committed.
+- `id_ed25519.pub`: the **public key**, the line you paste into GitHub.
+
+## Add the public key to GitHub
+
+Print it:
+
 ```bash
-cat ~/.ssh/id_ed25519.pub | clip
+cat ~/.ssh/id_ed25519.pub
 ```
 
-**macOS:**
+The output is one line starting with `ssh-ed25519`, a long middle section, and a comment (your email). Copy the whole line. Shortcuts:
+
 ```bash
-cat ~/.ssh/id_ed25519.pub | pbcopy
+# macOS
+pbcopy < ~/.ssh/id_ed25519.pub
+# Windows Git Bash
+clip < ~/.ssh/id_ed25519.pub
+# Linux (Wayland)
+wl-copy < ~/.ssh/id_ed25519.pub
 ```
 
-**Linux:**
+On GitHub: **Avatar → Settings → SSH and GPG keys → New SSH key**.
+
+- **Title**: a device name you recognize later, such as `macbook-air-2026` or `windows-desktop`, so you can revoke a lost laptop.
+- **Key type**: `Authentication Key`.
+- **Key**: paste the full public key line and click Add.
+
+GitHub may ask for a password or 2FA again. That is expected.
+
+## Let ssh-agent remember the key
+
+macOS and most desktop Linux sessions run ssh-agent. Git Bash on Windows can start it too. Start and add the key:
+
 ```bash
-cat ~/.ssh/id_ed25519.pub | xclip -selection clipboard
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_ed25519
 ```
 
-After execution, public key content is copied to clipboard.
+Success prints `Identity added: ...`. On macOS, store the passphrase in the keychain:
 
-### Step 5: Add Public Key to GitHub
-
-**Operation Steps (with screenshots):**
-
-1. Open browser, visit **github.com**
-2. Click your avatar in top right corner
-3. Select **Settings**
-4. Click **SSH and GPG keys** in left menu
-5. Click **New SSH key** button
-6. In **Title** field, enter a descriptive name (e.g., "My Laptop")
-7. In **Key** field, paste the public key content you copied
-8. Click **Add SSH key** button
-
-```
-┌─────────────────────────────────────────────┐
-│  Add new SSH key                            │
-│                                             │
-│  Title:                                     │
-│  ┌─────────────────────────────────────┐    │
-│  │ My Laptop                           │    │
-│  └─────────────────────────────────────┘    │
-│                                             │
-│  Key:                                       │
-│  ┌─────────────────────────────────────┐    │
-│  │ ssh-ed25519 AAAA... your@email.com  │    │
-│  └─────────────────────────────────────┘    │
-│                                             │
-│              [Add SSH key]                  │
-└─────────────────────────────────────────────┘
+```bash
+ssh-add --apple-use-keychain ~/.ssh/id_ed25519
 ```
 
-### Step 6: Test SSH Connection
+and add to `~/.ssh/config`:
 
-Enter the following command in terminal:
+```
+Host github.com
+  AddKeysToAgent yes
+  UseKeychain yes
+  IdentityFile ~/.ssh/id_ed25519
+```
+
+On Linux, if every new terminal asks again, add the start command to your shell profile or use `keychain`. On Windows, you can run the `eval` line in Git Bash each session or enable the OpenSSH Authentication Agent service and set it to automatic.
+
+## Test the connection
+
+The first connection asks about the host key fingerprint:
+
+```
+The authenticity of host 'github.com (140.82.112.3)' can't be established.
+ED25519 key fingerprint is SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU.
+Are you sure you want to continue connecting (yes/no/[fingerprint])?
+```
+
+That is normal. GitHub's published fingerprints are in its docs. Type `yes` to remember it. Then:
 
 ```bash
 ssh -T git@github.com
 ```
 
-**Possible Outputs:**
+If you see:
 
-**Success:**
 ```
-Hi username! You've successfully authenticated, but GitHub does not provide shell access.
-```
-
-**First Connection:**
-```
-The authenticity of host 'github.com (140.82.121.4)' can't be established.
-ECDSA key fingerprint is SHA256:+DiYibw...
-Are you sure you want to continue connecting (yes/no)?
+Hi YOUR_USERNAME! You've successfully authenticated, but GitHub does not provide shell access.
 ```
 
-Type `yes` and press Enter.
+it works. "Does not provide shell access" is not an error; it is exactly the success message.
 
-## Common Issues
+## When it fails
 
-### Q: Permission denied (publickey)?
+**`Permission denied (publickey)`** is the most common failure. Check in order:
 
-**Solution:**
-1. Check if SSH key is added to ssh-agent:
-   ```bash
-   eval "$(ssh-agent -s)"
-   ssh-add ~/.ssh/id_ed25519
-   ```
+1. Is the key loaded? `ssh-add -l` should list it.
+2. Did you paste the right public key? Compare fingerprints: `ssh-keygen -lf ~/.ssh/id_ed25519.pub`.
+3. Is port 22 blocked by your network? Try `ssh -T -p 443 git@ssh.github.com`, and configure `~/.ssh/config` with `Port 443` and `Hostname ssh.github.com` for `github.com`. This is common on networks in mainland China.
+4. Multiple keys? `ssh -vT git@github.com` prints which file it tried.
+5. Is the remote HTTPS? `git remote -v`; SSH remotes look like `git@github.com:user/repo.git`, not `https://...`. Chapter 14 sets this.
 
-2. Check if public key is correctly added to GitHub:
-   ```bash
-   ssh-add -l
-   ```
+**`Could not open a connection to your authentication agent`**: the agent is not running. Re-run `eval "$(ssh-agent -s)"`, or check the shell profile.
 
-3. Verify SSH configuration:
-   ```bash
-   ssh -vT git@github.com
-   ```
+**`Bad permissions` / `UNPROTECTED PRIVATE KEY FILE`**: the key is too readable. `chmod 600 ~/.ssh/id_ed25519` and `chmod 700 ~/.ssh`.
 
-### Q: Host key verification failed?
+## Multiple accounts and deploy keys
 
-**Solution:**
-```bash
-ssh-keyscan github.com >> ~/.ssh/known_hosts
+Do not share one key between work and personal accounts. Generate separate files and use `Host` aliases:
+
+```
+Host github-work
+  HostName github.com
+  User git
+  IdentityFile ~/.ssh/id_ed25519_work
 ```
 
-### Q: How to use multiple SSH keys?
+Then clone with `git@github-work:company/repo.git`. A deploy key is a key scoped to a single repository, useful for servers; do not treat it as your personal account.
 
-**Solution:**
-Create or edit `~/.ssh/config` file:
+## Where beginners get burned
 
-```bash
-# Personal GitHub
+- **Sharing the private key**: public key is public, private key is not. If you see `-----BEGIN OPENSSH PRIVATE KEY-----`, stop.
+- **Forgetting the passphrase and not using an agent**: every push asks again, which looks like SSH is broken.
+- **Expecting SSH to set your commit identity**: it does not. Chapter 05 still needs `user.name` / `user.email`.
+- **Treating a network failure as a key failure**: run `ssh -vT` and see whether authentication failed or the connection never started.
+
+## A usable `~/.ssh/config`
+
+Write common settings once:
+
+```
 Host github.com
-    HostName github.com
-    User git
-    IdentityFile ~/.ssh/id_ed25519_personal
-
-# Work GitHub
-Host github-work.com
-    HostName github.com
-    User git
-    IdentityFile ~/.ssh/id_ed25519_work
+  HostName github.com
+  User git
+  IdentityFile ~/.ssh/id_ed25519
+  AddKeysToAgent yes
+  # If port 22 is blocked, uncomment:
+  # HostName ssh.github.com
+  # Port 443
 ```
 
-Then use different hosts:
-```bash
-# Personal
-git clone git@github.com:username/repo.git
+`Host` is an alias; `HostName` is the real address. With this, `ssh -T git@github.com` uses the specified key. For a second account add:
 
-# Work
-git clone git@github-work.com:company/repo.git
+```
+Host github-work
+  HostName github.com
+  User git
+  IdentityFile ~/.ssh/id_ed25519_work
 ```
 
-### Q: How to change SSH key password?
+Then use `git@github-work:company/repo.git` as the remote. `ssh -G github.com | grep -E 'identityfile|port|hostname'` shows the effective config instead of guessing.
 
-**Solution:**
-```bash
-ssh-keygen -p -f ~/.ssh/id_ed25519
-```
+The first connection writes GitHub's host fingerprint into `~/.ssh/known_hosts`. If it later says "REMOTE HOST IDENTIFICATION HAS CHANGED", check for a real MITM before deleting known_hosts; GitHub publishes current fingerprints for comparison.
 
-## SSH Agent Management
+## Lost key or lost device
 
-### Start SSH Agent
+A lost private key cannot be recovered. Generate a new pair, add the public key to GitHub, delete the old one. A lost device is more urgent: remove that key under Settings → SSH and GPG keys immediately. If a private key leaked (committed or pasted), delete the key and audit usage; changing your password does not help because SSH does not use it.
 
-```bash
-eval "$(ssh-agent -s)"
-```
+## SSH or HTTPS + token
 
-### Add Key to Agent
+SSH is set once and forgets passwords, good for daily pushes. HTTPS + a Personal Access Token suits temporary environments, CI, or networks where only port 443 passes. They can coexist: `git remote -v` shows which a repo uses; `git remote set-url` switches. Never hand-write `https://user:token@github.com/...` into the URL; the token stays in `.git/config` and shell history. Let `gh auth login` or a credential manager store it.
 
-```bash
-ssh-add ~/.ssh/id_ed25519
-```
+## Three-minute self-check
 
-### List Keys in Agent
+- Private key `id_ed25519` is never shared or committed; only `.pub` goes to GitHub.
+- `ssh -T git@github.com` success prints `Hi username!`; that is not an error.
+- On failure check `ssh-add -l` and `ssh -vT` to separate auth failure from blocked port.
+- When port 22 is blocked, use `ssh.github.com:443` in `~/.ssh/config`.
+- One key per GitHub account, not one key for everything.
 
-```bash
-ssh-add -l
-```
+## Two common questions
 
-### Remove All Keys from Agent
+**Key is added on GitHub but still permission denied?** Usually ssh-agent loaded a different old key, or `IdentityFile` in `~/.ssh/config` has the wrong path. `ssh -vT git@github.com` prints which files it tried.
 
-```bash
-ssh-add -D
-```
+**Do I have to type `yes` on first connection?** The host-key prompt appears once; compare GitHub's published fingerprint and accept. It is stored in `known_hosts` afterwards. Do not blindly type yes if the fingerprint suddenly changes.
 
-## Best Practices
+## Two things to remember
 
-1. **Use Ed25519**: More secure and faster than RSA
-2. **Set Password**: Add password to SSH key for security
-3. **Use SSH Agent**: Avoid entering password repeatedly
-4. **Backup Keys**: Backup SSH keys to secure location
-5. **Different Keys for Different Purposes**: Use separate keys for personal and work
+1. Private key stays in `~/.ssh`; public key goes to GitHub. Success looks like `Hi username!`.
+2. When it fails, separate auth failure (`publickey`) from a blocked port (try 443).
 
-## Related Resources
+## Next chapter
 
-- [GitHub SSH Documentation](https://docs.github.com/en/authentication/connecting-to-github-with-ssh)
-- [SSH Key Generation](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent)
+[Chapter 05: Git configuration — name, editor, and line endings in one pass →](05-git-config.md)
 
----
-
-**Next: [Git Basic Configuration →](05-git-config.md)**
+**Exercise**: [Exercise 1: Create your first repository](../exercises/exercise-1-create-repo.md) (First SSH push happens in Chapter 14; check `ssh -T` again then.)

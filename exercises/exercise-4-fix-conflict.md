@@ -1,5 +1,7 @@
 # 练习 4：修复 Merge Conflict
 
+> **对应章节**：[冲突不是灾难：两个人改了同一行，怎么收场](../docs/12-resolve-conflicts.md) · **建议时机**：读完这一章再做
+
 ## 目标
 
 学会识别和解决 Git 合并冲突。
@@ -176,3 +178,8 @@ git rebase --abort
 ## 下一步
 
 [练习 5：使用 GitHub Pages 部署网站 →](exercise-5-github-pages.md)
+
+---
+
+<!-- ex-nav -->
+**上一个练习**：[练习 3：Pull Request 工作流](exercise-3-pull-request.md) · **下一个练习**：[练习 5：使用 GitHub Pages 部署网站](exercise-5-github-pages.md)

@@ -1,5 +1,9 @@
 # GitHub Management for Microservices Architecture
 
+> **Layer**: Advanced branch (optional) · read after the related main-line chapter
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 > Complete guide to repository organization, CI/CD practices, service governance, and observability for microservice projects
 
 ---
@@ -2048,7 +2052,7 @@ Commonly used microservice gateways in China include:
 
 ---
 
-## Summary
+## What to remember
 
 This guide covers the complete lifecycle of managing microservices architecture on GitHub:
 
@@ -2097,3 +2101,8 @@ The success of a microservices architecture depends not only on technology selec
 ---
 
 *Last updated: September 2026*
+
+---
+
+<!-- side-nav -->
+**Previous**: [GitHub Guide for Mobile Developers](X9-mobile-app-github.md) · **Next**: [Git Internals Deep Dive](X11-git-internals-deep-dive.md) · [Back to main README](../README.md)

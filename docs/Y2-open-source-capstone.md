@@ -1,5 +1,9 @@
 # 开源项目毕业设计：从零发布一个可维护的 RepoPulse
 
+> **层次**：进阶支线（选读） · 读完主线相关章节再查
+>
+> **怎么读**：这一篇是查阅型内容，遇到问题按标题定位，不必从头读到尾。
+
 > 学完 100 多篇教程后，真正拉开差距的不是“知道多少命令”，而是能否独立把一个想法做成别人愿意使用、愿意贡献、也敢放心依赖的开源项目。本篇是一条 7 天毕业设计路线：你将用 GitHub 完成需求收敛、代码实现、测试、CI、安全、文档、发布和运营，最终交付一个真正可安装、可验证、可持续维护的 v1.0.0。
 
 ## 为什么需要一个毕业项目
@@ -222,7 +226,6 @@ CHECKS = (
     ("tests", "dir", 10, "自动化测试"),
 )
 
-
 def evaluate(root: Path) -> dict:
     """Return a deterministic repository health report."""
     if not root.exists() or not root.is_dir():
@@ -257,7 +260,6 @@ import json
 from pathlib import Path
 
 from .checks import evaluate
-
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
@@ -317,7 +319,6 @@ import unittest
 from pathlib import Path
 
 from repo_pulse.checks import evaluate
-
 
 class RepoPulseTest(unittest.TestCase):
     def test_empty_repository_scores_zero(self):
@@ -768,3 +769,13 @@ Release Notes 至少包含：
 - 深入项目管理：[GitHub 开源项目管理完全指南](Y1-open-source-project-management.md)
 - 检查发布流程：[标签与发布](25-tags-releases.md)
 - 加固供应链：[供应链安全（SLSA/SBOM）](W13-supply-chain-security.md)
+
+---
+
+<!-- side-nav -->
+**上一篇**：[GitHub 开源项目管理完全指南](Y1-open-source-project-management.md) · [返回主线目录](../README.md)
+
+---
+
+<!-- nav-extra -->
+**下一篇**：[返回主线目录](../README.md)

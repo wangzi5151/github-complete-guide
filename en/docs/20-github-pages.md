@@ -1,356 +1,136 @@
-# GitHub Pages Static Website
+# GitHub Pages: Turn `my-site` into a URL You Can Send Friends
 
-## What is GitHub Pages?
+> **Layer**: Core main line (required) · Chapter 20 / 30 · Project: `my-site`
+>
+> **What this solves**: Publish a static site with GitHub Pages, and know where to look when it 404s.
+>
+> **Continues from**: CI checks links on every push. Now publish the site that passed.
+>
+> **Previous**: [GitHub Actions: Let a Machine Check `my-site` Every Time](19-github-actions.md)
 
-GitHub Pages is free static website hosting service, can deploy website directly from repository.
+GitHub Pages hosts static files from your repo as a website. For a plain HTML/CSS project like `my-site`, no server or build step is required. URL rules:
 
-**Applicable Scenarios:**
-- Personal blog
-- Project documentation
-- Portfolio showcase
-- Learning notes
+- Repo named `my-site` is a project site: `https://YOUR_USERNAME.github.io/my-site/`.
+- A repo named exactly `YOUR_USERNAME.github.io` is a user site: `https://YOUR_USERNAME.github.io/`.
 
-## Create Website (Detailed with Screenshots)
+This project uses the first form. The URL ends in `/my-site/`, so use relative asset paths (`style.css`), not `/style.css`; an absolute path looks at the domain root and the stylesheet 404s. Chapter 15's README used relative paths, which pays off now.
 
-### Method 1: Directly on main Branch (Simplest)
+## Two publishing modes
 
-**Step 1: Create index.html File**
+**Option A: deploy from a branch** — good for static sites with no build step:
 
-Create an `index.html` file in repository:
+1. Open **Settings → Pages**.
+2. **Build and deployment → Source**: choose **Deploy from a branch**.
+3. Pick branch `main`, folder `/ (root)`, click Save.
+4. Wait 1–2 minutes; the page shows `Your site is live at https://YOUR_USERNAME.github.io/my-site/`.
 
-```html
-<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="UTF-8">
-    <title>My Website</title>
-</head>
-<body>
-    <h1>Welcome to My Website!</h1>
-    <p>This is my first GitHub Pages website.</p>
-</body>
-</html>
-```
-
-**Step 2: Commit and Push**
-
-```bash
-git add index.html
-git commit -m "Add homepage"
-git push
-```
-
-**Step 3: Enable GitHub Pages**
-
-1. Open repository page
-2. Click **Settings** tab
-3. Find **Pages** in left menu
-4. Source select **main** branch
-5. Click **Save**
-
-```
-┌─────────────────────────────────────────────┐
-│  GitHub Pages                                │
-│                                             │
-│  Build and deployment                        │
-│                                             │
-│  Source: [Deploy from a branch ▼]            │
-│                                             │
-│  Branch:                                     │
-│  [main ▼]  [/ (root) ▼]                     │
-│                                             │
-│  ☑ Save  ← Click to save                    │
-│                                             │
-│  Your site is live at                        │
-│  https://username.github.io/repo-name/      │
-└─────────────────────────────────────────────┘
-```
-
-**Step 4: Visit Website**
-
-After deployment complete (usually takes 1-2 minutes), visit:
-```
-https://your-username.github.io/repo-name/
-```
-
-### Method 2: Using docs Directory
-
-**Step 1: Create docs Directory**
-
-```bash
-mkdir docs
-```
-
-**Step 2: Create index.html**
-
-```bash
-echo "<h1>Hello World</h1>" > docs/index.html
-```
-
-**Step 3: Commit and Push**
-
-```bash
-git add docs/
-git commit -m "Add documentation site"
-git push
-```
-
-**Step 4: Configure Pages**
-
-1. Open repository **Settings** → **Pages**
-2. Source select **main** branch's **/docs** directory
-3. Click **Save**
-
-### Method 3: Using GitHub Actions
-
-**Step 1: Configure Pages**
-
-1. Open repository **Settings** → **Pages**
-2. Source select **GitHub Actions**
-
-```
-┌─────────────────────────────────────────────┐
-│  GitHub Pages                                │
-│                                             │
-│  Build and deployment                        │
-│                                             │
-│  Source: [GitHub Actions ▼]                  │
-│                                             │
-└─────────────────────────────────────────────┘
-```
-
-**Step 2: Create Workflow File**
+**Option B: deploy with GitHub Actions** — more flexible; run checks or a build before deploying:
 
 Create `.github/workflows/pages.yml`:
 
 ```yaml
-name: Deploy to Pages
+name: Deploy Pages
 
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
   pages: write
   id-token: write
 
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-    - uses: actions/checkout@v7
-    - run: npm ci && npm run build
-    - uses: actions/upload-pages-artifact@v5
-      with:
-        path: ./dist
-        
   deploy:
-    needs: build
-    runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
     steps:
-    - id: deployment
-      uses: actions/deploy-pages@v5
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
 ```
 
-## Custom Domain
+Then set **Settings → Pages → Source** to **GitHub Actions**. In this mode `pages: write` and `id-token: write` are required; without them you get `Get Pages site failed` or `Resource not accessible by integration`. If you need `.nojekyll` (files starting with underscores, bypassing Jekyll), add an empty `.nojekyll` at the root.
 
-### Purchase Domain
+Suggest learning with Option A first: a URL in two minutes. Switch to Option B when you add a build or want “deploy only if CI passes”. Do not enable both; Source accepts one.
 
-Recommended domain providers:
-- Alibaba Cloud
-- Tencent Cloud
-- GoDaddy
-- Namecheap
+## Verify the deployment
 
-### Setup Steps
+Open the URL and check:
 
-**Step 1: Add CNAME File**
+- title, dark mode button, and footer are present;
+- dark mode persists after refresh (Chapter 17 fix);
+- no horizontal scroll on a phone-width viewport;
+- `style.css` returns 200 in Network, not 404.
 
-Create `CNAME` file in repository root:
+With Actions, the Actions tab shows `Deploy Pages` runs on every push to main; `gh run watch` follows the log. Deployments take a moment; if it just turned green, wait 30 seconds before changing code.
 
-```bash
-echo "yourdomain.com" > CNAME
-git add CNAME
-git commit -m "Add custom domain"
-git push
-```
+## Five places to check when it 404s
 
-**Step 2: Configure DNS**
+1. **URL**: project sites require `/my-site/`; missing segment is 404.
+2. **File location**: `index.html` must be at the published root. If the site lives in `docs/`, set Source to `/docs` or upload `path: ./docs`.
+3. **Asset paths**: `/style.css` looks at the domain root; use `style.css` or `./style.css` for project sites.
+4. **Did deployment succeed?** Open the red Actions log, or check the error banner in Settings → Pages.
+5. **Case**: Linux servers are case-sensitive; `Style.css` and `style.css` differ.
 
-Add in domain provider console:
+## Do not publish what should stay private
 
-| Record Type | Host Record | Record Value |
-|-------------|-------------|--------------|
-| CNAME | @ | username.github.io |
-| CNAME | www | username.github.io |
+A Pages site is publicly reachable. Even with a private repo, Pages visibility depends on plan and settings; never place `.env`, internal docs, or unpublished drafts in the published folder. Chapter 28 covers secret scanning, but the basic habit: **only publish files meant for everyone**.
 
-**Step 3: Enable HTTPS**
+Custom domains go in Pages settings, with a CNAME record at your DNS provider; enable **Enforce HTTPS**. While learning, keep the default `github.io` URL. Chapter Q discusses access speed from mainland China; Pages latency varies by network, which is not a broken site.
 
-1. Open **Settings** → **Pages**
-2. Check **Enforce HTTPS**
+## Where beginners get burned
 
-```
-┌─────────────────────────────────────────────┐
-│  GitHub Pages                                │
-│                                             │
-│  Custom domain: [yourdomain.com]            │
-│                                             │
-│  ☑ Enforce HTTPS  ← Check to enable        │
-│                                             │
-└─────────────────────────────────────────────┘
-```
+- **Confusing repo and URL**: project sites always include the repo path.
+- **Wrong publish root**: `/` selected while `index.html` lives in `docs/` — 404.
+- **Absolute asset paths**: works when double-clicking locally, loses styles under a subpath.
+- **Forgetting Save in Pages settings**: selecting a dropdown is not saving.
+- **Putting an API key in the site**: all frontend code is public. A key hidden in JavaScript is public.
+- **Expecting instant updates**: CDN caching and deploy time mean waiting a bit.
 
-## Using Jekyll (Built-in Tool)
+## Custom domains and timing
 
-Jekyll is GitHub Pages' built-in static site generator, can use Markdown for writing.
+Set a custom domain in Settings → Pages → Custom domain, then add DNS records: an A/ALIAS for the apex to GitHub Pages, or a CNAME for `www` to `USERNAME.github.io`. Wait for DNS propagation (sometimes tens of minutes), then enable **Enforce HTTPS**. Filling DNS without setting Custom domain leaves GitHub unable to issue the certificate.
 
-### Basic Configuration
+Pages caches content; a fresh deployment may still serve the old page. Bust cache with a query string like `https://USERNAME.github.io/my-site/?v=2`. Confirm it is not caching by reading Actions logs and the deployment status in Settings. Each publish replaces the deployment; Pages has no one-click rollback. To roll back, `git revert` and push again.
 
-Create `_config.yml` file:
+Private repos on Pages depend on plan. Free personal private repos can publish, but the site is public; keep sensitive content out of the publish folder. Organization projects may have org-level Pages policies blocking public sites. Finally, Pages serves static files only: frontend code, JSON, and images are public. Never put API keys or private endpoints in `index.html` or scripts.
 
-```yaml
-title: My Blog
-description: A simple blog
-theme: minima
-```
+## Two common questions
 
-### Create Articles
+**Deployment succeeded but the page is old?** Force refresh/clear cache, then confirm which commit was deployed in Actions. Pages has deployment latency and CDN caching, usually seconds to minutes. If the commit is right and it still lags, check Settings → Pages Source matches your workflow.
 
-Create Markdown files in `_posts` directory:
+**Can I publish only `docs/`?** Yes. Option A selects `/docs` as the branch folder in Settings → Pages; Option B sets `upload-pages-artifact` `path: ./docs`. Relative links and asset paths inside `docs/` must be arranged for the site root.
 
-```markdown
----
-layout: post
-title: "Hello World"
-date: 2024-01-01
-categories: blog
----
+## One last piece of advice
 
-This is my first article.
+Pages is static hosting, not a server: no backend routes, no environment variables, no private API proxy. Projects needing auth, databases, or server rendering can only host the frontend on Pages; the API lives elsewhere. Check phone width and slow networks before announcing; absolute paths, case, and caching problems usually surface only after deploy.
 
-## Title
+## Two things to remember
 
-Body content...
-```
+1. Project sites live at `https://username.github.io/repo/`; use relative asset paths.
+2. Pages publishes static files publicly; secrets never enter the published folder.
 
-### Theme Selection
+## Next chapter
 
-```yaml
-# _config.yml
-remote_theme: pages-themes/cayman@v0.2.0
-plugins:
-  - jekyll-remote-theme
-```
+[Chapter 21: Plan v1.0 on a GitHub Projects board →](21-github-projects.md)
 
-## View Deployment Status
-
-### View Pages Deployment History
-
-1. Open repository **Actions** tab
-2. Click **pages build and deployment** workflow
-3. View deployment status
-
-```
-┌─────────────────────────────────────────────┐
-│  Actions                                     │
-│                                             │
-│  workflows / pages build and deployment      │
-│                                             │
-│  ✓ Deploy to GitHub Pages                    │
-│    ✓ build                                   │
-│    ✓ deploy                                  │
-│                                             │
-│  Deployment time: 2 minutes ago              │
-│  Status: Success ✓                           │
-└─────────────────────────────────────────────┘
-```
-
-### View Pages Settings
-
-```
-┌─────────────────────────────────────────────┐
-│  GitHub Pages                                │
-│                                             │
-│  Your site is published at                   │
-│  https://username.github.io/repo-name/      │
-│                                             │
-│  Last deployment: 2 minutes ago              │
-│  Deployment status: ✓ Success               │
-│                                             │
-│  [Visit site]  ← Click to visit website     │
-└─────────────────────────────────────────────┘
-```
-
-## Limitations
-
-| Limitation | Description |
-|------------|-------------|
-| Repository size | 1GB |
-| Published site size | 1GB |
-| Bandwidth | 100GB/month |
-| Build count | Max 10 per hour |
-
-## Common Framework Deployment
-
-### React (Create React App)
-
-```yaml
-- name: Build
-  run: npm run build
-  
-- name: Deploy
-  uses: peaceiris/actions-gh-pages@v4
-  with:
-    github_token: ${{ secrets.GITHUB_TOKEN }}
-    publish_dir: ./build
-```
-
-### Vue
-
-```yaml
-- name: Build
-  run: npm run build
-  
-- name: Deploy
-  uses: peaceiris/actions-gh-pages@v4
-  with:
-    github_token: ${{ secrets.GITHUB_TOKEN }}
-    publish_dir: ./dist
-```
-
----
-
-## Practice Exercise
-
-### Exercise: Create Your First GitHub Pages Website
-
-**Task 1: Create Repository**
-1. Create new repository `my-first-website` on GitHub
-2. Clone to local
-
-**Task 2: Create Website File**
-1. Create `index.html` file
-2. Enter simple HTML code
-3. Commit and push
-
-**Task 3: Enable GitHub Pages**
-1. Open repository **Settings** → **Pages**
-2. Source select **main** branch
-3. Click **Save**
-
-**Task 4: Visit Website**
-1. Wait 1-2 minutes
-2. Visit `https://your-username.github.io/my-first-website/`
-3. Seeing website content means success
-
-**Verification Method:**
-- Website can be accessed normally
-- Shows content you created
-
-## Next Step
-
-[GitHub Projects Management →](21-github-projects.md)
+**Exercise**: [Exercise 5: Deploy a site with GitHub Pages](../exercises/exercise-5-github-pages.md) (Ready now; Exercise 36 adds a detail page and Actions deployment acceptance.)

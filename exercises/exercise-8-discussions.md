@@ -1,5 +1,7 @@
 # 练习 8：设置 GitHub Discussions
 
+> **对应章节**：[GitHub Discussions 介绍](../docs/I-github-discussions.md) · **建议时机**：读完这一章再做
+
 ## 目标
 
 学习如何设置和管理 GitHub Discussions。
@@ -209,3 +211,8 @@ git push -u origin main
 
 - [GitHub Discussions 官方文档](https://docs.github.com/en/discussions)
 - [使用讨论进行社区管理](https://docs.github.com/en/discussions/collaborating-with-your-community-using-discussions)
+
+---
+
+<!-- ex-nav -->
+**上一个练习**：[练习 7：使用 GitHub Actions](exercise-7-github-actions.md) · **下一个练习**：[练习 9：Git Stash 实战](exercise-9-stash.md)

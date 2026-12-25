@@ -1,5 +1,9 @@
 # GitHub Certification Exam Guide
 
+> **Layer**: Advanced branch (optional) · read after the related main-line chapter
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 ## Certification Types
 
 | Certification | Description | Target Audience |
@@ -242,3 +246,8 @@
 ---
 
 **Previous: [Open Source Guide](W29-open-source-guide.md) | Next: [Appendix](A-common-commands.md)**
+
+---
+
+<!-- side-nav -->
+**Previous**: [GitHub Open Source Guide](W29-open-source-guide.md) · **Next**: [GitHub Education Resources](W-education.md) · [Back to main README](../README.md)

@@ -1,5 +1,9 @@
 # Domestic Git Hosting Platforms
 
+> **Layer**: Reference (lookup) · outside the 00–29 main line
+>
+> **How to read**: lookup material — jump by heading when you need it; no need to read end to end.
+
 ## Platform Comparison
 
 | Platform | URL | Features | Free Private Repos |
@@ -202,3 +206,8 @@ jobs:
 
 - [Gitee Official Website](https://gitee.com)
 - [GitCode Official Website](https://gitcode.com)
+
+---
+
+<!-- side-nav -->
+**Previous**: [GitHub Domestic Acceleration Guide](Q-china-acceleration.md) · **Next**: [Chinese Developer FAQ](S-china-faq.md) · [Back to main README](../README.md)

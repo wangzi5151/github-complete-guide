@@ -1,5 +1,7 @@
 # Exercise 2: Branch and Merge Practice
 
+> **Related chapter**: [Branching: Add Dark Mode to `my-site` Without Touching Main](../docs/10-branching.md) · **When to do it**: after that chapter
+
 ## Goal
 
 Master Git branch creation, switching, merging, and deletion operations.
@@ -118,3 +120,8 @@ git push -u origin main
 ## Next Step
 
 [Exercise 3: Pull Request Workflow →](exercise-3-pull-request.md)
+
+---
+
+<!-- ex-nav -->
+**Previous exercise**: [Exercise 1: Create Your First Repository](exercise-1-create-repo.md) · **Next exercise**: [Exercise 3: Pull Request Workflow](exercise-3-pull-request.md)
