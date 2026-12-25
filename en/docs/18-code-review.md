@@ -1,291 +1,125 @@
-# Code Review
+# Code Review: Beyond "LGTM", Without Turning It into Nitpicking
 
-## What is Code Review?
+> **Layer**: Core main line (required) · Chapter 18 / 30 · Project: `my-site`
+>
+> **What this solves**: What to look for when reviewing a PR, how to comment, and when to Approve or Request changes.
+>
+> **Continues from**: You just merged your first PR. Now switch to the reviewer's chair.
+>
+> **Previous**: [Pull Requests: Fix #1 and Land the Change Safely](17-pull-requests.md)
 
-Code Review is an important part of team collaboration development, letting others check your code.
+Suppose a friend (or your second account) opens PR #2 on `my-site`: add an About section and wrap the heading in `<h1>`. Open **Files changed** and resist clicking Approve immediately.
 
-**Benefits:**
-- Improve code quality
-- Share knowledge
-- Discover potential problems
-- Unify code style
-- Team collaboration
+## Three things before reading code
 
-## Review Process
+1. **PR description and linked Issue**: what problem is being solved? If it says "update page", ask before guessing.
+2. **Scope**: any file that should not be there — `.env`, `node_modules`, unrelated lockfile churn? Larger scope means more suspicion.
+3. **CI status**: are checks green? If red, read the failure log before hunting in the diff.
 
-### 1. Pre-review Preparation
+Then run it locally:
 
-1. Read PR description and associated Issue
-2. Understand change context
-3. Test code locally (optional)
-
-### 2. Review Key Points
-
-| Category | Check Items |
-|----------|-------------|
-| **Functionality** | Logic correctness, edge cases |
-| **Design** | Architecture reasonableness |
-| **Readability** | Naming, comments, structure |
-| **Performance** | Performance issues |
-| **Security** | Security vulnerabilities |
-| **Testing** | Test adequacy |
-| **Documentation** | Documentation update needed |
-
-## Review Code on GitHub Web (Detailed with Screenshots)
-
-### Request Review
-
-**Step 1: Add Reviewer in PR**
-
-1. Open PR page
-2. Find **Reviewers** on right side
-3. Click gear icon
-4. Select reviewer
-
-```
-┌─────────────────────────────────────────────┐
-│  Reviewers                                   │
-│                                             │
-│  👤 @reviewer1  ← Reviewer                   │
-│                                             │
-│  [Request reviews from...]  ← Click to add  │
-└─────────────────────────────────────────────┘
+```bash
+gh pr checkout 2
+# or git fetch origin pull/2/head:pr-2 && git switch pr-2
 ```
 
-### Review Code
+Open the page, including a phone-width viewport. Review is not only reading characters; run it when you can.
 
-**Step 1: View Code Differences**
+## What to look at, in order
 
-1. Click **Files changed** tab on PR page
-2. View code changes
+| Priority | Look for | Typical issues |
+|---|---|---|
+| 1 | Correctness | logic errors, edge cases, async races, state lost on refresh |
+| 2 | Security | user input into HTML, secrets committed, over-broad permissions |
+| 3 | Maintainability | duplication, unclear names, one function doing three jobs |
+| 4 | Tests | coverage for new behavior; manual verification steps |
+| 5 | Accessibility / performance | semantic tags, keyboard access, huge images |
+| 6 | Style | indentation, quotes, naming — usually automated |
 
-```
-┌─────────────────────────────────────────────┐
-│  #1 feat: Add new button                     │
-│                                             │
-│  [Conversation] [Commits] [Checks] [Files]  │
-│                                     ↑       │
-│                              Click here to view │
-├─────────────────────────────────────────────┤
-│                                             │
-│  Files changed (3)                           │
-│                                             │
-│  ─ src/button.ts (+5 -2)                    │
-│                                             │
-│     1  │ const button = () => {             │
-│  -   2  │   return <button>Click</button>;  │
-│  +   2  │   return <button className="new"> ││
-│  +   3  │     Click                         │
-│  +   4  │   </button>;                      │
-│     5  │ };                                 │
-│                                             │
-└─────────────────────────────────────────────┘
-```
+Style is last because tools fix it. Reviewer time belongs in the earlier rows. If the repo has Prettier/ESLint, let CI handle it instead of hand-checking spaces.
 
-**Step 2: Add Inline Comment**
+## Comments that actually help
 
-1. Hover mouse next to code line number
-2. Click **+** button that appears
+**Bad**:
 
-```
-     1  │ const button = () => {        [+]  ← Click this
-     2  │   return <button>Click</button>;
-     3  │ };
-```
+- "This is bad."
+- "Rewrite it."
+- "Why did you write it this way?"
+- "LGTM" on a PR with a security hole.
 
-3. Enter comment in popup
+**Good** — conclusion, reason, and a direction:
 
-```
-┌─────────────────────────────────────┐
-│  💬 Leave a comment                  │
-│                                     │
-│  Suggest using more specific class name here │
-│  instead of simple "new"             │
-│                                     │
-│  ┌─────────────────────────────┐    │
-│  │ 💡 Suggestion  ← Click to add │    │
-│  └─────────────────────────────┘    │
-│                                     │
-│  ☐ Add to review                    │
-│                                     │
-│     [Start review]                  │
-└─────────────────────────────────────┘
+- `blocker:` "`innerHTML` with user input is an XSS risk. Use `textContent`, or escape before inserting."
+- `question:` "State is lost on refresh — shouldn't the localStorage read happen during initialization? Right now it only writes on click."
+- `nit:` "`d` is not obvious; `isDark` reads better. Not blocking."
+- `suggestion:` GitHub lets you propose a code block the author applies in one click.
+
+Prefixes are optional but useful: `blocker` means must fix, `nit` means preference, `question` means genuine confusion rather than accusation. Teams can document conventions in CONTRIBUTING.
+
+## A real review of PR #2
+
+Say PR #2 adds:
+
+```html
+<section id="about">
+  <h2>About</h2>
+  <p>The first site I built.</p>
+</section>
 ```
 
-**Step 3: Use Code Suggestion**
+and replaces the dark-mode `<button>` with a styled `<div onclick=...>`. Three comments:
 
-After clicking **Suggestion** button, can provide modification suggestion:
+1. `blocker:` A `div` is not keyboard-focusable and does not respond to Enter. Keep `<button type="button">` and style it with CSS; do not trade semantics for looks.
+2. `nit:` Wrapping the About section in `<main>` would give the primary content one container, useful when navigation arrives later.
+3. `question:` "The first site I built" will age poorly; maybe "This site is my Git and GitHub practice project" is more stable?
 
-```
-┌─────────────────────────────────────┐
-│  💬 Leave a comment                  │
-│                                     │
-│  Suggest modifying class name:       │
-│                                     │
-│  ```suggestion                      │
-│  return <button className="primary">││
-│  ```                                │
-│                                     │
-│  ☑ Add to review                    │
-│                                     │
-│     [Start review]                  │
-└─────────────────────────────────────┘
-```
+After the author pushes fixes, click **Resolve conversation**, then **Review changes → Approve**. For larger problems choose **Request changes**; the author re-requests review when ready.
 
-This way the reviewee can directly accept your modification suggestion!
+## Approve, Request changes, or Comment
 
-**Step 4: Submit Review**
+- **Approve**: you stand behind the merged result. A few `nit`s do not block.
+- **Request changes**: correctness, security, or design direction must change first.
+- **Comment**: questions or extra info, not blocking. If the question could overturn the approach, Request changes is clearer.
 
-After review complete, click **Review changes** in top right corner of page:
+Review is not a vote; one careful reader beats five LGTMs. Teams can require one approval through branch protection (Chapters 23 and 28).
 
-```
-┌─────────────────────────────────────┐
-│  Review changes                      │
-│                                     │
-│  Leave a comment:                   │
-│  ┌─────────────────────────────┐    │
-│  │ Code looks good, but suggest modifying │    │
-│  │ class naming method          │    │
-│  └─────────────────────────────┘    │
-│                                     │
-│  ○ Comment  ← Comment only, doesn't block merge │
-│  ○ Approve  ← Approve PR           │
-│  ○ Request changes ← Request changes │
-│                                     │
-│     [Submit review]                 │
-└─────────────────────────────────────┘
-```
+## How authors respond
 
-**Three Review Results:**
+- **Do not get defensive**: comments target code, not you. Restate the concern to confirm you understood it.
+- **Answer each point**: "fixed in abc1234" or explain why not. Resolve conversations only after responding.
+- **Do not add ten unrelated files**: the reviewer just finished reading; a pile of formatting makes comments lose their anchors.
+- **Be careful force-pushing after review**: it detaches comment positions. Explain in the thread if you must.
 
-| Option | Description | When to Use |
-|--------|-------------|-------------|
-| **Comment** | Comment only | Don't oppose merge, just give suggestions |
-| **Approve** | Approve | Code quality good, can merge |
-| **Request changes** | Request changes | Problems need fixing |
+## Where beginners get burned
 
-### View Review Status
+- **Approving without reading the diff**: that is not review.
+- **Treating nits as blockers**: personal preference stalls the PR and makes people afraid to open one.
+- **"This is bad" with no fix**: the author has to guess. Give reason and direction.
+- **Raising major issues after merge**: review before, or open a follow-up Issue. Do not retroactively reject the work.
+- **Reviewing code you never ran**: for deployment, config, and data changes, run it locally.
+- **Using review to haze newcomers**: how you raise an issue matters more than how many you find.
 
-On PR page can see review status:
+## A copyable review checklist
 
-```
-┌─────────────────────────────────────────────┐
-│  #1 feat: Add new button                     │
-│                                             │
-│  Reviewers                                   │
-│  ✅ @reviewer1 approved  ← Review passed    │
-│                                             │
-│  Checks                                     │
-│  ✅ CI / test  ← Test passed                │
-│  ✅ CI / lint  ← Code check passed          │
-│                                             │
-│  Ready to merge  ← Can merge                │
-└─────────────────────────────────────────────┘
-```
+Scan a PR in this order and you rarely miss the big issues:
 
-## Provide Good Feedback
+- [ ] Does the description match the linked Issue? Is the scope larger than described?
+- [ ] Error handling, edge cases, nulls, async ordering covered?
+- [ ] User input into HTML / SQL / shell? Permissions widened?
+- [ ] Tests or reproducible manual verification for new behavior?
+- [ ] Naming, duplication, single responsibility? Style via formatter.
+- [ ] Accessibility: semantic tags, keyboard use, contrast, alt text.
+- [ ] Any `.env`, large files, unrelated formatting, or lockfile churn?
 
-### Good Feedback Examples
+To verify locally, run `gh pr checkout NUMBER` and execute the project. Include command, error, and browser/OS version in comments so the author can reproduce.
 
-```
-✅ Specifically point out problem location
-✅ Explain why there's a problem
-✅ Provide improvement suggestion
-✅ Use code suggestion
-```
+## Two things to remember
 
-**Example:**
-```
-The class name "new" here is not descriptive enough, suggest changing to "primary"
-to indicate this is a primary button.
+1. Review in order: correctness, security, maintainability, tests, accessibility, style. Comments give conclusion, reason, and fix.
+2. Approve means you stand behind the result; Request changes for blockers. LGTM is not a courtesy.
 
-```suggestion
-className="primary"
-```
-```
+## Next chapter
 
-### Bad Feedback Examples
+[Chapter 19: Let GitHub Actions check `my-site` for you →](19-github-actions.md)
 
-```
-❌ "Code is bad"
-❌ "This has problems"
-❌ Non-constructive criticism
-❌ Tone too strong
-```
-
-## Automated Review
-
-### Linter Integration
-
-```yaml
-# .github/workflows/lint.yml
-name: Lint
-on: pull_request
-jobs:
-  lint:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - run: npm run lint
-```
-
-### Test Check
-
-```yaml
-name: Test
-on: pull_request
-jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - run: npm test
-```
-
-## Code Review Best Practices
-
-### As Reviewer
-
-1. **Review promptly**: Don't delay
-2. **Stay friendly**: Constructive criticism
-3. **Distinguish priority**: Must fix vs suggested fix
-4. **Point out strengths**: Don't just pick faults
-
-### As Reviewee
-
-1. **Don't personalize**: Review is about code, not about people
-2. **Consider seriously**: Every feedback has value
-3. **Respond promptly**: Don't let PR sit too long
-4. **Can discuss**: Can discuss if you disagree
-
----
-
-## Practice Exercise
-
-### Exercise: Conduct Code Review
-
-**Task 1: Create Test PR**
-1. Create a repository
-2. Create feature branch and modify code
-3. Push to remote
-4. Create PR
-
-**Task 2: Review Code**
-1. Open PR's **Files changed** page
-2. Find code line to comment on
-3. Click **+** button to add comment
-4. Use **Suggestion** feature
-5. Click **Start review**
-
-**Task 3: Submit Review**
-1. Click **Review changes**
-2. Select **Approve** or **Comment**
-3. Click **Submit review**
-
-**Verification Method:**
-- PR page shows your review comment
-- Review status shows your decision
-
-## Next Step
-
-[GitHub Actions Automation →](19-github-actions.md)
+**Exercise**: [Exercise 3: Pull Request workflow](../exercises/exercise-3-pull-request.md) (Includes a review step; run it with this checklist.)

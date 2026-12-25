@@ -1,546 +1,219 @@
-# GitHub Actions Automation
+# GitHub Actions: Let a Machine Check `my-site` Every Time
 
-> GitHub Actions is GitHub's built-in CI/CD platform. Learn it once, and you gain "push code, build/test/deploy automatically" superpowers. This guide covers workflow authoring from scratch with copy-paste templates.
+> **Layer**: Core main line (required) · Chapter 19 / 30 · Project: `my-site`
+>
+> **What this solves**: Write your first workflow that checks local links on every push and PR.
+>
+> **Continues from**: Human review misses things. Hand mechanical checks to Actions so people spend attention on judgment calls.
+>
+> **Previous**: [Code Review: Beyond "LGTM", Without Turning It into Nitpicking](18-code-review.md)
 
-## What is GitHub Actions?
+First write a zero-dependency checker. It scans relative `href` / `src` in `index.html` and verifies the target exists:
 
-GitHub Actions is GitHub's CI/CD platform. You define automation flows in YAML files under `.github/workflows/`, and GitHub's servers (runners) execute them. Use it for:
+```javascript
+// scripts/check-links.mjs
+import { readFileSync, existsSync } from "node:fs";
+import { resolve, dirname } from "node:path";
 
-| Scenario | Example |
-|----------|---------|
-| **Continuous Integration (CI)** | Run tests, lint, type checks on every push |
-| **Continuous Deployment (CD)** | Deploy to servers / clouds / Pages after tests pass |
-| **Scheduled tasks** | Daily data updates, dependency security checks |
-| **Collaboration automation** | Auto-label, close stale issues, generate release notes |
-| **AI / Security** | Code scanning, dependency audits, Copilot code review |
+const file = "index.html";
+const html = readFileSync(file, "utf8");
+const pattern = /(?:href|src)="([^"]+)"/g;
+let match;
+let failures = 0;
 
-**Why it matters:** free for public repos (private repos get monthly free minutes), deeply integrated with GitHub, and a huge ecosystem (thousands of ready-made Actions on [Marketplace](https://github.com/marketplace?type=actions)).
+while ((match = pattern.exec(html)) !== null) {
+  const target = match[1];
+  if (/^(https?:|mailto:|#|data:)/.test(target)) continue;
+  const path = resolve(dirname(file), target.split("#")[0]);
+  if (!existsSync(path)) {
+    console.error(`Broken local link: ${target}`);
+    failures += 1;
+  }
+}
 
-## Core Concepts
-
-| Concept | Description | Analogy |
-|---------|-------------|---------|
-| **Workflow** | One automation flow, one YAML file | A pipeline |
-| **Event** | What triggers the flow (push, PR, schedule...) | The on-switch |
-| **Job** | A group of steps on an isolated runner | A workstation |
-| **Step** | A single task (run a command or call an Action) | One action |
-| **Action** | A reusable unit (community or your own) | A standard part |
-| **Runner** | The machine executing jobs (GitHub-hosted or self-hosted) | The worker |
-
-```
-Event (push) ──▶ Workflow ──▶ Job 1 ──▶ Step 1 → Step 2 → Step 3
-                              └──▶ Job 2 (parallel) ──▶ Step 1 → Step 2
-```
-
-## Quick Start: Your First Workflow
-
-### File Structure
-
-```
-your-repo/
-└── .github/
-    └── workflows/
-        └── ci.yml      # any filename works; GitHub auto-discovers it
+if (failures > 0) {
+  console.error(`${failures} broken link(s) in ${file}`);
+  process.exit(1);
+}
+console.log(`All local links OK in ${file}`);
 ```
 
-### Minimal Template
+Run it locally:
 
-```yaml
-name: CI                          # workflow name (optional)
-
-on:                               # trigger events
-  push:
-    branches: [ main ]
-  pull_request:
-    branches: [ main ]
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7     # fetch code (needed in almost every workflow)
-      - run: echo "Hello Actions!"
+```bash
+node scripts/check-links.mjs
+# All local links OK in index.html
 ```
 
-Push it, then open the **Actions** tab to see the run.
-
-### Anatomy
+Commit the script. The workflow goes at the repository root under `.github/workflows/ci.yml` (note the plural `workflows`):
 
 ```yaml
 name: CI
 
-on: [push, pull_request]          # shorthand: both push and PR trigger
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
-  build:
-    runs-on: ubuntu-latest        # also windows-latest / macos-latest
+  links:
+    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7   # Step 1: use an Action
+      - name: Checkout
+        uses: actions/checkout@v7
 
-      - name: Setup Node.js
+      - name: Set up Node
         uses: actions/setup-node@v7
         with:
-          node-version: '22'
-          cache: 'npm'               # auto-cache dependencies
+          node-version: 22
 
-      - name: Install and test
-        run: |                       # Step 2: run shell commands
-          npm ci
-          npm test
+      - name: Check local links
+        run: node scripts/check-links.mjs
 ```
 
-> **`uses` vs `run`**: `uses` calls an Action (someone else's reusable code), `run` executes shell commands directly. A step uses one or the other.
+Line by line:
 
-## Trigger Events
+- `on`: events. Pushes to `main`, PRs opened or updated, and manual runs via `workflow_dispatch`.
+- `permissions: contents: read`: read-only token. Least privilege; Chapter 28 expands this.
+- `jobs.links`: one job named `links`, running on GitHub's Ubuntu runner.
+- `steps`: sequential. Checkout code, install Node 22, run the script.
+- `uses: actions/checkout@v7`: pulls in a marketplace action. Pin a version, never `@main`.
+- `run:`: shell on the runner.
+- A failed step stops the job and marks it red.
 
-### Common Events
+## Commit and watch it in a PR
 
-```yaml
-on:
-  push:
-    branches: [main]
-    tags: ['v*']                  # also trigger on v-prefixed tags
-  pull_request:
-    branches: [main]
-  schedule:                       # cron (UTC time)
-    - cron: '0 0 * * *'           # daily at midnight
-  workflow_dispatch:              # manual trigger button
-    inputs:
-      environment:
-        description: 'Deploy environment'
-        required: true
-        default: 'staging'
-        type: choice
-        options: [staging, production]
-  workflow_call:                  # reusable by other workflows
+Try it on a branch:
+
+```bash
+git switch -c ci/link-check
+git add scripts/check-links.mjs .github/workflows/ci.yml
+git commit -m "ci: add local link checker workflow"
+git push -u origin ci/link-check
 ```
 
-### Path Filters
+Open a PR and look at **Checks** near the bottom. `CI / links` usually runs in 15–30 seconds. Logs show:
 
-```yaml
-on:
-  push:
-    branches: [main]
-    paths-ignore:                 # skip CI for docs-only changes
-      - 'docs/**'
-      - '*.md'
-  pull_request:
-    paths:
-      - 'src/**'
+```
+Run node scripts/check-links.mjs
+All local links OK in index.html
 ```
 
-### Cron Cheat Sheet
+Break a link in `index.html`, push again, and the check turns red with exit code 1; the PR says `Some checks were unsuccessful`. Fix, push, and the same branch turns green. After merge, the check also runs on every push to `main`.
 
-| Expression | Meaning |
-|------------|---------|
-| `'0 0 * * *'` | Daily at midnight |
-| `'0 */6 * * *'` | Every 6 hours |
-| `'0 9 * * 1'` | Mondays at 09:00 |
-| `'0 0 1 * *'` | First day of month |
+## Workflow concepts you will keep using
 
-## Jobs
+- **Events**: `push`, `pull_request`, `schedule` (cron), `workflow_dispatch`, `release`.
+- **Contexts**: `${{ github.ref }}`, `${{ github.event_name }}`, `${{ github.repository }}`. For example `echo "ref=${{ github.ref }}"`.
+- **Env**: `env:` at workflow/job/step level; sensitive values come from `secrets`, never inline YAML.
+- **Dependencies**: `needs: build` orders jobs; otherwise jobs run in parallel.
+- **Matrix**: `strategy.matrix.node: [20, 22]` runs once per version; W9 expands this.
+- **Cache**: `actions/setup-node` with `cache: npm` or `pnpm` saves install time.
 
-### Multiple Jobs and Dependencies
+## Common errors and traps
 
-```yaml
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - run: npm ci && npm run build
+**`Invalid workflow file: .github/workflows/ci.yml`**: YAML indentation. Spaces, not tabs; `-` items in `steps` align. The reported line usually points at the problem.
 
-  test:
-    needs: build                   # waits for build to succeed
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - run: npm test
+**The workflow never runs**: file placed in `.github/workflow/` (missing s), not committed to the triggering branch, or Actions disabled under Settings. Try `workflow_dispatch` from the Actions tab.
 
-  deploy:
-    needs: test
-    if: github.ref == 'refs/heads/main'   # only on main
-    runs-on: ubuntu-latest
-    steps:
-      - run: ./deploy.sh
+**`Error: Cannot find file 'scripts/check-links.mjs'`**: forgot `actions/checkout`, or the script was not committed to that branch. Check `git ls-files scripts/`.
+
+**`node: command not found`**: `setup-node` missing or wrong order. Confirm `node --version` prints.
+
+**Secrets empty on fork PRs**: GitHub withholds repository secrets from fork PRs by design. Do not require secrets for fork PR checks, and be very careful with `pull_request_target` (never check out untrusted code and execute it with repo permissions).
+
+**`Resource not accessible by integration`**: `GITHUB_TOKEN` lacks permission. Declare `permissions` explicitly, or check repo settings.
+
+**A secret appears in logs**: revoke it immediately and delete the secret. GitHub tries to mask values; never rely on it.
+
+## Security notes
+
+Actions run arbitrary commands, so draw the boundary:
+
+- **Pin action versions**: `@v7` beats `@main`; sensitive repos can pin to a commit SHA.
+- **Least privilege**: default to `contents: read`; add `issues: write` or `pull-requests: write` only where needed.
+- **Do not run PR code under `pull_request_target`**: that event grants repo permissions. Checking out untrusted branches there invites injection.
+- **Never echo secrets**: `echo ${{ secrets.TOKEN }}` is a mistake. `::add-mask::` is a fallback, not a license.
+- **Read the source of third-party actions**: especially steps that receive secrets.
+
+## Where beginners get burned
+
+- **Workflow at repo root**: must be `.github/workflows/*.yml`.
+- **Only `push`, no `pull_request`**: checks appear after merge, too late.
+- **Every PR triggers a full deployment**: gate deploy workflows by branch or tag; checks belong on every PR.
+- **Works locally, fails in CI**: environment differences (Node version, path case, missing deps). Pin versions and install explicitly.
+- **Committing `node_modules`**: CI should `npm ci`, not use committed dependencies.
+- **Red checks still merge**: branch protection must require status checks (Chapter 28).
+
+## Local reproduction, caching, and concurrency
+
+Debugging does not require pushing every time:
+
+```bash
+# requires Docker and the act tool
+act pull_request
 ```
 
-- Jobs without `needs` run in **parallel**; with `needs` they run **sequentially**.
-- If an upstream job fails, downstream jobs are skipped by default.
+More often, run the command from `run:` locally first: `node scripts/check-links.mjs`. If the script works, suspect YAML.
 
-### Matrix Strategy
-
-```yaml
-jobs:
-  test:
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        node-version: [18, 20, 22]
-        os: [ubuntu-latest, windows-latest]
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: ${{ matrix.node-version }}
-      - run: npm test
-```
-
-This expands to `3 × 2 = 6` parallel jobs. Use `fail-fast: false` to keep others running when one fails.
-
-### Environment Variables
-
-```yaml
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    env:                          # job-level
-      NODE_ENV: test
-    steps:
-      - name: Step-level env
-        env:
-          MY_VAR: hello           # step-level
-        run: echo $MY_VAR $NODE_ENV
-```
-
-### Conditional Steps
-
-```yaml
-steps:
-  - name: Only on main
-    if: github.ref == 'refs/heads/main'
-    run: ./deploy.sh
-
-  - name: On failure
-    if: failure()
-    run: echo "Build failed, send notification"
-```
-
-Built-in functions: `success()` (default), `failure()`, `always()`, `cancelled()`.
-
-## Secrets and Variables
-
-### Add a Secret
-
-Repo **Settings → Secrets and variables → Actions → New repository secret**, then reference it:
-
-```yaml
-- name: Deploy
-  env:
-    API_KEY: ${{ secrets.API_KEY }}     # masked in logs
-  run: ./deploy.sh
-```
-
-### Variables (non-sensitive)
-
-```yaml
-env:
-  REGION: ${{ vars.REGION }}
-```
-
-### Environment Secrets
-
-```yaml
-jobs:
-  deploy-prod:
-    runs-on: ubuntu-latest
-    environment: production             # Settings → Environments
-    env:
-      API_KEY: ${{ secrets.API_KEY }}   # only the production secret
-```
-
-> **Security note**: secrets are not passed to workflows triggered by `pull_request` from forks, preventing malicious PRs from stealing them.
-
-## Caching Dependencies
-
-```yaml
-- name: Cache dependencies
-  uses: actions/cache@v6
-  with:
-    path: ~/.npm
-    key: ${{ runner.os }}-npm-${{ hashFiles('**/package-lock.json') }}
-    restore-keys: |
-      ${{ runner.os }}-npm-
-```
-
-**Simpler**: official setup actions support a `cache` parameter:
+Caching dependencies cuts time. Node:
 
 ```yaml
 - uses: actions/setup-node@v7
   with:
-    node-version: '22'
-    cache: 'npm'
+    node-version: 22
+    cache: npm
 ```
 
-## Artifacts (Pass Files Between Jobs)
+`cache` expects a lockfile such as `package-lock.json`; without one it fails looking for the cache path. For pnpm use `cache: pnpm` and install pnpm first.
 
-```yaml
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - run: npm run build
-      - uses: actions/upload-artifact@v7
-        with:
-          name: dist
-          path: dist/
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/download-artifact@v8
-        with:
-          name: dist
-      - run: ls -la dist/
-```
-
-## Permissions (Least Privilege)
-
-```yaml
-permissions:
-  contents: read
-  issues: write
-  pull-requests: write
-```
-
-Restrict the default `GITHUB_TOKEN` to only what you need, reducing security risk.
-
-## Concurrency Control
+Repeated pushes to the same branch make old runs pointless. Cancel them:
 
 ```yaml
 concurrency:
-  group: deploy-${{ github.ref }}
+  group: ci-${{ github.ref }}
   cancel-in-progress: true
 ```
 
-Recommended for deploy workflows to avoid overlapping deployments.
+Do not blindly set `cancel-in-progress: true` on deployment workflows; cancelling mid-deploy leaves half-published state. Chapter 20 sets Pages to `false`.
 
-## Reusable Workflows
-
-**Called workflow (`.github/workflows/reusable.yml`):**
+Matrix for multiple versions:
 
 ```yaml
-name: Reusable CI
-
-on:
-  workflow_call:
-    inputs:
-      node-version:
-        type: string
-        required: true
-    secrets:
-      NPM_TOKEN:
-        required: true
-
-jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: ${{ inputs.node-version }}
-      - run: npm ci && npm test
-        env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-```
-
-**Caller:**
-
-```yaml
-jobs:
-  call-ci:
-    uses: your-org/shared-workflows/.github/workflows/reusable.yml@main
+strategy:
+  matrix:
+    node: [20, 22]
+steps:
+  - uses: actions/setup-node@v7
     with:
-      node-version: '22'
-    secrets:
-      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+      node-version: ${{ matrix.node }}
 ```
 
-## Common Templates
+Matrices multiply job count. Public repos are free but still have total-time and concurrency limits; private repos consume Actions minutes.
 
-### Node.js
+## Two common questions
 
-```yaml
-name: Node.js CI
+**Workflow is green but the script actually failed?** Check exit codes. A script that catches exceptions and exits 0 is a success to Actions. On failure call `process.exit(1)` or let the error throw.
 
-on: [push, pull_request]
+**Why are Secrets missing in a fork PR?** GitHub withholds repository Secrets from fork PRs by default. Do not require them on fork PR checks; if `pull_request_target` is unavoidable, restrict permissions and never execute untrusted code.
 
-jobs:
-  test:
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        node-version: [18, 20, 22]
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: ${{ matrix.node-version }}
-          cache: 'npm'
-      - run: npm ci
-      - run: npm run build --if-present
-      - run: npm test
-```
+## One last piece of advice
 
-### Python
+Workflow files are code: change them through branches and PRs, not directly on main. Start minimal — one event, one job, one check command — then add matrices, caching, and concurrency. Every addition should answer: if it fails, can it actually block the problem? Otherwise it is reassurance, not a check.
 
-```yaml
-name: Python CI
+Actions logs are the first crime scene: do not stop at red or green. Open the failed job, expand the failed step, and read the last 20 lines. Dependency download failures often succeed on rerun; then check network and version pinning.
 
-on: [push, pull_request]
+## Two things to remember
 
-jobs:
-  test:
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        python-version: ['3.11', '3.12', '3.13']
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: ${{ matrix.python-version }}
-          cache: 'pip'
-      - run: pip install -r requirements.txt
-      - run: pytest
-```
+1. Workflows live in `.github/workflows/*.yml` with `on`, `jobs`, `steps`; checkout first, then run commands.
+2. Read-only permissions, pinned action versions, no secrets in logs; check workflows listen to both push and pull_request.
 
-### Deploy to GitHub Pages
+## Next chapter
 
-```yaml
-name: Deploy to GitHub Pages
+[Chapter 20: Publish `my-site` to GitHub Pages →](20-github-pages.md)
 
-on:
-  push:
-    branches: [main]
-
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: false
-
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/configure-pages@v6
-      - name: Build
-        run: npm run build
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: './dist'
-      - name: Deploy
-        id: deployment
-        uses: actions/deploy-pages@v5
-```
-
-### Docker Build and Push
-
-```yaml
-name: Build and push Docker image
-
-on:
-  push:
-    tags: ['v*']
-
-jobs:
-  docker:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      packages: write
-    steps:
-      - uses: actions/checkout@v7
-      - uses: docker/setup-buildx-action@v4
-      - uses: docker/login-action@v4
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - uses: docker/metadata-action@v6
-        id: meta
-        with:
-          images: ghcr.io/${{ github.repository }}
-          tags: type=semver,pattern={{version}}
-      - uses: docker/build-push-action@v7
-        with:
-          push: true
-          tags: ${{ steps.meta.outputs.tags }}
-```
-
-## OIDC: Keyless Cloud Deployments
-
-Traditionally you stored cloud AccessKeys as GitHub secrets — a leak risk. **OIDC (OpenID Connect)** lets Actions obtain short-lived tokens directly from the cloud provider, with no long-term keys:
-
-```yaml
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    permissions:
-      id-token: write
-      contents: read
-    steps:
-      - uses: aws-actions/configure-aws-credentials@v6
-        with:
-          role-to-assume: arn:aws:iam::123456789012:role/github-actions
-          aws-region: us-east-1
-      - run: aws s3 sync ./dist s3://my-bucket
-```
-
-> See [GitHub Actions Advanced](W9-actions-advanced.md) and [DevOps in Practice](W15-devops.md) for details.
-
-## Self-Hosted Runners
-
-GitHub-hosted machines (`ubuntu-latest`, etc.) are the default. For specific hardware, intranet access or longer free minutes, self-host:
-
-```bash
-mkdir actions-runner && cd actions-runner
-curl -o actions-runner.tar.gz -L https://github.com/actions/runner/releases/download/vX.Y.Z/actions-runner-linux-x64-X.Y.Z.tar.gz
-tar xzf actions-runner.tar.gz
-./config.sh --url https://github.com/USER/REPO --token TOKEN
-./run.sh
-```
-
-Then target it with a label:
-
-```yaml
-runs-on: [self-hosted, linux, x64]
-```
-
-## Local Debugging
-
-- **Logs**: repo Actions tab → run → expand a step.
-- **Re-run**: **Re-run jobs** button.
-- **Local simulation**: install [act](https://github.com/nektos/act) (`brew install act` / `choco install act-cli`):
-
-```bash
-act                 # simulate push
-act pull_request    # simulate PR
-act -l              # list jobs
-```
-
-## Security Best Practices
-
-1. **Pin versions**: use `@v7` not `@main`; pin critical Actions to full SHAs (`@a1b2c3d...`).
-2. **Least privilege**: grant only necessary `permissions`.
-3. **Vet third-party Actions**: prefer official `actions/*` and trusted vendors.
-4. **Keep secrets out of logs**: `${{ secrets.X }}` is auto-masked, but `echo $API_KEY` still leaks — never print secrets.
-5. **PR triggers have no secrets by default**: use `workflow_run` or `pull_request_target` (carefully — it has security risks) for tasks needing secrets.
-
-## Next Steps
-
-- [GitHub Actions Advanced →](W9-actions-advanced.md)
-- [Docker + GitHub Actions →](W17-docker-actions.md)
-- [Exercise 7: Use GitHub Actions →](../exercises/exercise-7-github-actions.md)
-- [GitHub Pages →](20-github-pages.md)
+**Exercise**: [Exercise 7: Using GitHub Actions](../exercises/exercise-7-github-actions.md) (Ready now; Exercise 12 builds a fuller CI/CD pipeline.)

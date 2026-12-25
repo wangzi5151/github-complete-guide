@@ -1,558 +1,248 @@
-# Chapter 12: Resolving Git Merge Conflicts
+# Conflicts Are Not Disasters: Two People Edited the Same Line
 
-> This chapter will deeply explain the causes, types, resolution methods, and prevention strategies of Git merge conflicts, helping developers confidently handle conflicts in version control.
+> **Layer**: Core main line (required) · Chapter 12 / 30 · Project: `my-site`
+>
+> **What this solves**: Read conflict markers, keep what both sides actually wanted, and finish the merge safely.
+>
+> **Continues from**: The merges in the previous chapter were easy because they touched different files. This chapter deliberately edits the same line on two branches.
+>
+> **Previous**: [Merge and Rebase: Bring Dark Mode Back into `my-site`](11-merge-rebase.md)
 
----
-
-## Table of Contents
-
-1. [What is Merge Conflict](#what-is-merge-conflict)
-2. [Types of Conflicts](#types-of-conflicts)
-3. [Manual Conflict Resolution](#manual-conflict-resolution)
-4. [Using VS Code to Resolve Conflicts](#using-vs-code-to-resolve-conflicts)
-5. [Using Command Line Tools](#using-command-line-tools)
-6. [Using git rerere](#using-git-rerere)
-7. [Merge Conflict vs Rebase Conflict](#merge-conflict-vs-rebase-conflict)
-8. [Complex Conflict Scenarios](#complex-conflict-scenarios)
-9. [Conflict Prevention Strategies](#conflict-prevention-strategies)
-10. [Abort Merge/Rebase Operations](#abort-mergerebase-operations)
-11. [Git Conflict Resolution Tools Comparison](#git-conflict-resolution-tools-comparison)
-12. [Team Conflict Resolution Workflow](#team-conflict-resolution-workflow)
-13. [Common Conflict Issues](#common-conflict-issues)
-
----
-
-## What is Merge Conflict
-
-### Root Cause of Conflicts
-
-Git Merge Conflict occurs when Git cannot automatically determine how to merge certain changes when merging two branches, requiring developer manual intervention.
-
-Core conditions for conflicts:
-
-```
-Timeline:
-
-Branch A (main):     a --- b --- c --- f (you modified file.txt)
-                                    \
-Branch B (feature):   x --- y --- z --- e (others also modified same area of file.txt)
-```
-
-When the following conditions are met, Git cannot automatically merge:
-
-1. **Two branches modified the same area of the same file**
-2. **One branch deleted a file, another branch modified that file**
-3. **Two branches added files with same name but different content**
-
-### Git Merge Underlying Principle
-
-Git uses Three-way Merge algorithm to merge branches. Three-way merge requires three versions:
-
-```
-           ┌─────────────┐
-           │  Common Ancestor (Base)  │
-           │  merge-base  │
-           └───────┬─────┘
-                   │
-          ┌────────┴────────┐
-          │                 │
-   ┌──────▼──────┐   ┌─────▼───────┐
-   │  Current Branch (Ours) │   │  Target Branch (Theirs) │
-   │    HEAD      │   │   branch    │
-   └─────────────┘   └─────────────┘
-```
-
-Git decides how to merge by comparing the three versions:
-
-- If only Ours modified a line → Use Ours' modification
-- If only Theirs modified a line → Use Theirs' modification
-- If both modified the same line → **Conflict occurs, manual resolution needed**
-
-### Conflict Markers Details
-
-When conflicts occur, Git inserts special conflict markers in the conflict file to identify conflict areas:
-
-```plaintext
-This is a normal line, no conflict.
-
-<<<<<<< HEAD
-This is the current branch (your) modification.
-You can see changes made by HEAD pointing branch.
-=======
-This is the incoming branch (their) modification.
-You can see changes made by incoming branch.
->>>>>>> feature
-
-This is another normal line.
-```
-
-**Conflict Marker Explanation:**
-
-| Marker | Meaning |
-|--------|---------|
-| `<<<<<<< HEAD` | Start of current branch content |
-| `=======` | Separator between two versions |
-| `>>>>>>> feature` | End of incoming branch content |
-
----
-
-## Types of Conflicts
-
-### Content Conflict
-
-The most common type, two branches modified the same line.
-
-```plaintext
-<<<<<<< HEAD
-console.log("Hello World");
-=======
-console.log("Hello Git");
->>>>>>> feature
-```
-
-### Delete Conflict
-
-One branch deleted a file, another branch modified that file.
+Create a real conflict. From the current `main`:
 
 ```bash
-# Conflict message
-CONFLICT (modify/delete): file.txt deleted in feature and modified in HEAD.
+git switch -c docs/footer-copy
 ```
 
-### Add Conflict
+Add a footer to `index.html`:
 
-Two branches added files with same name but different content.
-
-```bash
-# Conflict message
-CONFLICT (add/add): Merge conflict in file.txt
+```html
+<footer>
+  <p>© 2026 my-site · keep it simple</p>
+</footer>
 ```
 
-### Rename Conflict
-
-One branch renamed a file, another branch modified the original file.
+Commit:
 
 ```bash
-# Conflict message
-CONFLICT (rename/delete): file.txt renamed in feature but deleted in HEAD
+git add index.html
+git commit -m "docs: add footer copyright"
 ```
 
----
-
-## Manual Conflict Resolution
-
-### Step 1: View Conflict Status
+Switch back and write a different version in the same place:
 
 ```bash
-# View conflicted files
+git switch main
+```
+
+```html
+<footer>
+  <p>© 2026 my-site · built with GitHub</p>
+</footer>
+```
+
+Commit:
+
+```bash
+git add index.html
+git commit -m "docs: add footer and credit GitHub"
+```
+
+Merge:
+
+```bash
+git merge docs/footer-copy
+```
+
+Output:
+
+```
+Auto-merging index.html
+CONFLICT (content): Merge conflict in index.html
+Automatic merge failed; fix conflicts and then commit the result.
+```
+
+Git will not guess which copy is better. It hands the decision to you and pauses in a merging state.
+
+## Read the state before editing
+
+```bash
 git status
-
-# Output example:
-# Unmerged paths:
-#   (use "git add <file>..." to mark resolution)
-#         both modified:   file.txt
 ```
 
-### Step 2: Edit Conflict File
+```
+On branch main
+You have unmerged paths.
+  (fix conflicts and run "git commit")
+  (use "git merge --abort" to abort the merge)
 
-Open the conflicted file and look for conflict markers:
+Unmerged paths:
+  (use "git add <file>..." to mark resolution)
+        both modified:   index.html
+```
 
-```plaintext
-Normal content...
+`both modified` means both sides changed the same spot. Open `index.html`:
 
+```
 <<<<<<< HEAD
-Current branch content
+  <p>© 2026 my-site · built with GitHub</p>
 =======
-Incoming branch content
->>>>>>> feature
-
-More normal content...
+  <p>© 2026 my-site · keep it simple</p>
+>>>>>>> docs/footer-copy
 ```
 
-### Step 3: Resolve Conflict
+What the markers mean:
 
-Choose which content to keep, or combine both:
+- `<<<<<<< HEAD` to `=======`: the **current branch** (the one you are merging into), here main's version.
+- `=======` to `>>>>>>> docs/footer-copy`: the **incoming branch**.
+- The three marker lines were inserted by Git; they were not in the file.
 
-**Option A: Keep current branch (HEAD)**
-```plaintext
-Current branch content
+Before deleting anything, run `git log --merge` to see which commits touched this, and `git show` to read why. Most conflicts are not choose-one; they are combine-both. Here:
+
+```html
+<footer>
+  <p>© 2026 my-site · built with GitHub, keep it simple</p>
+</footer>
 ```
 
-**Option B: Keep incoming branch (feature)**
-```plaintext
-Incoming branch content
-```
-
-**Option C: Combine both**
-```plaintext
-Combined content from both branches
-```
-
-### Step 4: Remove Conflict Markers
-
-Delete all conflict markers (`<<<<<<<`, `=======`, `>>>>>>>`).
-
-### Step 5: Stage Resolved File
+Remove all three marker lines and keep the final text. Then:
 
 ```bash
-git add file.txt
-```
+git add index.html
+git status
+# All conflicts fixed but you are still merging.
+#   (use "git commit" to conclude merge)
 
-### Step 6: Continue Operation
-
-```bash
-# If merging
 git commit
+```
 
-# If rebasing
+`git commit` opens the editor with `Merge branch 'docs/footer-copy'` prefilled. Save and exit, or use `git commit --no-edit`.
+
+## ours and theirs during a merge
+
+You can pick a whole side:
+
+```bash
+git checkout --ours index.html     # keep the current branch version
+git checkout --theirs index.html   # keep the incoming version
+```
+
+That discards the other side; only use it when you are sure. More often you edit by hand or run `git mergetool` (VS Code has a three-way merge view; set `git config --global merge.tool vscode`).
+
+Careful: **during rebase, ours and theirs swap meaning**. Rebase replays your commits onto the target branch, so `ours` is the target and `theirs` is your commit. If unsure, skip `--ours/--theirs` and read the branch names in the markers.
+
+## Types of conflict
+
+`git status` names them:
+
+| Status | Situation | What to do |
+|---|---|---|
+| `both modified` | both edited the same region | edit and combine |
+| `both added` | both created the same filename | keep one or merge contents |
+| `deleted by us` / `deleted by them` | one side deleted, the other edited | decide delete or keep |
+| `renamed` | rename collides with edits | inspect the diff, keep the new name if appropriate |
+
+If it gets messy, exit:
+
+```bash
+git merge --abort
+```
+
+That restores the pre-merge state. During a rebase:
+
+```bash
+git rebase --abort
+```
+
+Or, after resolving one conflict:
+
+```bash
+git add <resolved files>
 git rebase --continue
 ```
 
----
-
-## Using VS Code to Resolve Conflicts
-
-VS Code provides a visual conflict resolution interface.
-
-### Step 1: Open Conflicted File
-
-VS Code will highlight conflict areas.
-
-### Step 2: Use Conflict Resolution Buttons
-
-```
-┌─────────────────────────────────────────────┐
-│  <<<<<<< HEAD                               │
-│  Current branch content                     │
-│  =======                                    │
-│  Incoming branch content                    │
-│  >>>>>>> feature                            │
-│                                             │
-│  [Accept Current] [Accept Incoming] [Accept Both] │
-└─────────────────────────────────────────────┘
-```
-
-### Step 3: Click Resolution Button
-
-- **Accept Current**: Keep current branch content
-- **Accept Incoming**: Keep incoming branch content
-- **Accept Both**: Keep both contents
-
-### Step 4: Stage and Continue
+## Check for leftover markers
 
 ```bash
-git add file.txt
-git commit
+git diff --check
 ```
 
----
-
-## Using Command Line Tools
-
-### Using git mergetool
+It reports leftover conflict markers and trailing whitespace. You can also search:
 
 ```bash
-# Configure merge tool
-git config --global merge.tool vscode
-git config --global mergetool.vscode.cmd 'code --wait $MERGED'
-
-# Launch merge tool
-git mergetool
+grep -rn '<<<<<<<\|=======\|>>>>>>>' --include='*.html' .
 ```
 
-### Using git checkout
+Confirm there are none before `git add` and commit. Committing `<<<<<<<` is the classic cause of "we resolved the conflict but the page shows angle brackets".
+
+## How to have fewer conflicts
+
+Conflicts are not failures; Git is saying "two intentions meet here, a human must decide". Still, you can reduce them:
+
+- **Short-lived branches**: small, frequent merges mean small conflicts.
+- **Start from current main**: if a branch is old, rebase it onto main or merge main in first.
+- **One concern per file**: two people restructuring the same section collide most.
+- **Read your staged diff**: `git diff --staged`, and do not mix formatting with logic.
+- **Agree on formatting**: shared indentation, line endings, and auto-formatters eliminate many fake conflicts.
+- **Fetch before merging**: `git fetch origin`, then `git log --graph --all`, so you know what others changed.
+
+## Where beginners get burned
+
+- **Deleting one side wholesale**: looks clean, loses features. Read both commit messages first.
+- **Deleting markers without `git add`**: Git still sees unresolved paths and refuses to commit.
+- **Committing `<<<<<<<`**: code or page breaks immediately. Run `git diff --check`.
+- **Switching branches mid-merge**: Git stops you ("you need to resolve your current index first"). Finish or abort.
+- **Panicking with `reset --hard`**: wipes your resolution and can lose commits. Use `merge --abort`.
+
+## Let Git remember your resolutions
+
+For recurring conflicts, enable rerere (reuse recorded resolution):
 
 ```bash
-# Choose specific version
-git checkout --ours file.txt    # Keep current branch
-git checkout --theirs file.txt  # Keep incoming branch
-```
-
----
-
-## Using git rerere
-
-`git rerere` (Reuse Recorded Resolution) automatically records conflict resolutions.
-
-### Enable git rerere
-
-```bash
-# Enable rerere
 git config --global rerere.enabled true
 ```
 
-### How git rerere Works
+The next identical conflict replays your previous resolution and prints `Resolved 'index.html' using previous resolution.` Still check it. Useful on long-lived branches.
 
-1. First time you resolve a conflict, rerere records the resolution
-2. Next time same conflict occurs, rerere automatically applies the recorded resolution
-
-### View Recorded Resolutions
+For messy conflicts, use a graphical three-way tool:
 
 ```bash
-# View recorded resolutions
-git rerere status
-
-# View resolution details
-git rerere diff
+git mergetool
 ```
 
----
+VS Code can be configured with `git config --global merge.tool vscode`, showing Current / Incoming / Result. Whatever tool you use, after resolving:
 
-## Merge Conflict vs Rebase Conflict
+1. `git diff --check` to confirm no markers remain;
+2. open the page or run tests to confirm both changes survive;
+3. `git add` resolved files, then `git commit` or `git rebase --continue`.
 
-### Merge Conflict
+During rebase, resolve each commit and run `git rebase --continue`; abort with `git rebase --abort`. Do not replace `--continue` with `git commit`, which creates duplicate commits.
 
-```bash
-# During merge
-git checkout main
-git merge feature
-# Conflict occurs
+## Three-minute self-check
 
-# Resolve and continue
-git add resolved-file.txt
-git commit
-```
+- `<<<<<<< HEAD` is the current branch; `>>>>>>> branch` is the incoming one.
+- Resolve = remove markers, keep or combine both intents, `git add`, commit.
+- `git diff --check` catches leftover markers.
+- During merge `--ours` is the current branch; during rebase it swaps. Do not memorize blindly.
+- Stuck? `git merge --abort` / `git rebase --abort`, never gamble with `reset --hard`.
 
-### Rebase Conflict
+## Two common questions
 
-```bash
-# During rebase
-git checkout feature
-git rebase main
-# Conflict occurs
+**Both sides are wanted — how do I keep both?** Delete markers and arrange both blocks as needed, or take one side with `--ours/--theirs` and paste the other back. Read `git log --merge` to understand what each side intended.
 
-# Resolve and continue
-git add resolved-file.txt
-git rebase --continue
-```
+**Conflict resolved but `git commit` still fails?** You probably forgot `git add` on a resolved file. `git status` lists remaining `unmerged` paths; all must be added.
 
-### Key Difference
+## One last piece of advice
 
-| Aspect | Merge | Rebase |
-|--------|-------|--------|
-| Conflict Resolution | Once | Multiple times (once per commit) |
-| History | Non-linear | Linear |
-| Commit Rewriting | No | Yes |
+After resolving, do not commit just because the angle brackets are gone — open the page or run tests at least once. A conflict means two histories made different assumptions about the same spot; a clean merge does not guarantee correct behavior, especially for config, dependency versions, and migrations. Note the verification in the merge commit message.
 
----
+## Two things to remember
 
-## Complex Conflict Scenarios
+1. Left is the current branch, right is the incoming branch. Resolve = remove markers, keep or combine both intents, `git add`, commit.
+2. Stuck? `git merge --abort` / `git rebase --abort`. Do not gamble with `reset --hard`.
 
-### Binary File Conflicts
+## Next chapter
 
-Binary files (images, videos, etc.) cannot be merged automatically.
+[Chapter 13: Wrong commit, deleted file — how Git's undo actually works →](13-undo.md)
 
-```bash
-# Choose which version to keep
-git checkout --ours image.png
-git checkout --theirs image.png
-
-# Stage
-git add image.png
-git commit
-```
-
-### Multiple File Conflicts
-
-```bash
-# View all conflicted files
-git diff --name-only --diff-filter=U
-
-# Resolve each file
-# ...
-
-# Stage all resolved files
-git add .
-
-# Continue
-git commit
-```
-
-### Submodule Conflicts
-
-```bash
-# Update submodules
-git submodule update --init --recursive
-
-# Resolve submodule conflicts
-cd submodule-directory
-# Resolve conflicts in submodule
-git add .
-git commit
-
-# Go back to parent
-cd ..
-git add submodule-directory
-git commit
-```
-
----
-
-## Conflict Prevention Strategies
-
-### 1. Pull Frequently
-
-```bash
-# Pull latest changes regularly
-git pull origin main
-```
-
-### 2. Use Feature Branches
-
-```bash
-# Create feature branch
-git checkout -b feature/new-feature
-
-# Work on feature branch
-# ...
-
-# Merge back to main
-git checkout main
-git merge feature/new-feature
-```
-
-### 3. Communicate with Team
-
-- Coordinate who works on which files
-- Use different files for different features
-- Regular team syncs
-
-### 4. Use Small Commits
-
-```bash
-# Make frequent, small commits
-git add specific-file.txt
-git commit -m "feat: specific change"
-```
-
-### 5. Keep Branches Short-Lived
-
-```bash
-# Merge branches frequently
-git checkout main
-git merge feature/short-lived-branch
-```
-
----
-
-## Abort Merge/Rebase Operations
-
-### Abort Merge
-
-```bash
-# Abort merge
-git merge --abort
-
-# Or
-git reset --hard HEAD
-```
-
-### Abort Rebase
-
-```bash
-# Abort rebase
-git rebase --abort
-
-# Or
-git reset --hard ORIG_HEAD
-```
-
----
-
-## Git Conflict Resolution Tools Comparison
-
-| Tool | Type | Features |
-|------|------|----------|
-| VS Code | IDE Integration | Visual, easy to use |
-| GitKraken | GUI Tool | Graphical interface |
-| Beyond Compare | External Tool | Powerful comparison |
-| Vimdiff | Terminal | Fast, lightweight |
-| Meld | GUI Tool | Simple, intuitive |
-
----
-
-## Team Conflict Resolution Workflow
-
-### Standard Process
-
-1. **Identify Conflict**: Run `git status`
-2. **Analyze Conflict**: Understand what changed
-3. **Resolve Conflict**: Choose appropriate resolution
-4. **Test Code**: Ensure code works
-5. **Commit Resolution**: `git add` and `git commit`
-6. **Communicate**: Inform team about resolution
-
-### Conflict Resolution Checklist
-
-- [ ] Understand both versions of changes
-- [ ] Choose appropriate resolution strategy
-- [ ] Remove all conflict markers
-- [ ] Test code after resolution
-- [ ] Commit with clear message
-- [ ] Communicate with team if needed
-
----
-
-## Common Conflict Issues
-
-### Q: Accidentally committed conflict markers?
-
-**Solution:**
-```bash
-# Undo last commit
-git reset --soft HEAD~1
-
-# Re-resolve conflict
-# ...
-
-# Commit again
-git add .
-git commit -m "Resolve conflict properly"
-```
-
-### Q: How to resolve conflicts in specific lines?
-
-**Solution:**
-```bash
-# Edit file manually
-vim conflicted-file.txt
-
-# Find conflict markers
-# Choose which content to keep
-# Remove markers
-
-# Stage and commit
-git add conflicted-file.txt
-git commit
-```
-
-### Q: How to see what caused the conflict?
-
-**Solution:**
-```bash
-# View merge base
-git merge-base HEAD feature
-
-# View common ancestor
-git show $(git merge-base HEAD feature):file.txt
-
-# View both versions
-git show HEAD:file.txt
-git show feature:file.txt
-```
-
----
-
-## Best Practices
-
-1. **Pull frequently**: Stay up to date with main branch
-2. **Use feature branches**: Isolate changes
-3. **Communicate with team**: Coordinate work
-4. **Test after resolution**: Ensure code works
-5. **Use visual tools**: VS Code, GitKraken, etc.
-6. **Learn rerere**: Automate conflict resolution
-7. **Keep calm**: Conflicts are normal
-
----
-
-**Next: [Undo Operations →](13-undo.md)**
+**Exercise**: [Exercise 4: Fix a merge conflict](../exercises/exercise-4-fix-conflict.md) (Ready after this chapter; the task walks through the full conflict flow again.)

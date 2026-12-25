@@ -1,467 +1,213 @@
-# Branch Operations
+# Branching: Add Dark Mode to `my-site` Without Touching Main
 
-## Basic Concepts
+> **Layer**: Core main line (required) · Chapter 10 / 30 · Project: `my-site`
+>
+> **What this solves**: Create, switch, inspect, and delete branches, and understand that a branch is just a pointer to a commit.
+>
+> **Continues from**: `my-site` main has three commits. If you want to try a risky style change, do it on a side line.
+>
+> **Previous**: [Reading History: Stop Saying "I Don't Know Who Changed This Line"](09-log-diff.md)
 
-Branches are independent lines for parallel development. The main branch is usually `main` (or `master`).
+Suppose someone asks for dark mode. Editing `main` directly is a bad idea: if an urgent fix appears halfway through, your working tree is a mess. Create a feature branch, commit there, and merge when it is done.
 
-```
-main:     A --- B --- C
-                   \
-feature:            D --- E
-```
-
-**Simple Understanding:**
-- **main branch**: Main branch, stable version
-- **feature branch**: Feature branch, develop new features
-- **bugfix branch**: Fix branch, fix bugs
-- **hotfix branch**: Emergency fix branch
-
-## View Branches on GitHub Web
-
-### View All Branches
-
-1. Open repository page
-2. Click branch dropdown (usually shows `main`)
-
-```
-┌─────────────────────────────────────────────┐
-│  Code  Issues  Pull requests                │
-├─────────────────────────────────────────────┤
-│                                             │
-│  [main ▼]  ← Click this dropdown           │
-│                                             │
-│  ┌─────────────────────────────────────┐    │
-│  │ Switch branches/tags                │    │
-│  │                                     │    │
-│  │ Branches                            │    │
-│  │   main                              │    │
-│  │   feature-login                     │    │
-│  │   feature-new-button                │    │
-│  │                                     │    │
-│  │ Tags                                │    │
-│  │   v1.0.0                            │    │
-│  │   v1.0.1                            │    │
-│  └─────────────────────────────────────┘    │
-│                                             │
-└─────────────────────────────────────────────┘
-```
-
-### Create Branch on GitHub
-
-**Method 1: Create on Repository Page**
-
-1. Click branch dropdown
-2. Enter new branch name in search box
-3. Click **Create branch: xxx from main**
-
-```
-┌─────────────────────────────────────┐
-│  Switch branches/tags                │
-│                                     │
-│  Find or create a branch...         │
-│  ┌─────────────────────────────┐    │
-│  │ feature-new-button          │    │
-│  └─────────────────────────────┘    │
-│                                     │
-│  ✓ Create branch:                   │
-│    feature-new-button from main     │
-└─────────────────────────────────────┘
-```
-
-**Method 2: Auto-create after Push**
-
-When you push a new branch to remote, GitHub will show PR creation prompt:
-
-```
-┌─────────────────────────────────────────────┐
-│  feature-new-button had recent pushes       │
-│                                             │
-│  [Compare & pull request]  ← Click to create PR │
-└─────────────────────────────────────────────┘
-```
-
----
-
-## Git Branch Commands
-
-### View Branches
+## Create and switch
 
 ```bash
-# View local branches
+git switch -c feature/dark-mode
+# Switched to a new branch 'feature/dark-mode'
+```
+
+`-c` creates and switches. The older form is `git checkout -b feature/dark-mode`; `switch` exists specifically for branches and reads more clearly. Confirm:
+
+```bash
 git branch
-
-# View all branches (local + remote)
-git branch -a
-
-# View remote branches
-git branch -r
-
-# View current branch
-git branch --show-current
-
-# View last commit of each branch
-git branch -v
+#   main
+# * feature/dark-mode
 ```
 
-### Create Branch
+The asterisk marks the current branch. See where each points:
 
 ```bash
-# Create new branch
-git branch feature-login
-
-# Create and switch to new branch
-git checkout -b feature-login
-
-# Or using switch (Git 2.23+)
-git switch -c feature-login
-
-# Create branch from specific commit
-git branch feature-login abc1234
-
-# Create branch from another branch
-git branch feature-login develop
+git branch -vv
+# * feature/dark-mode 9c1d2e3 chore: ignore system and local environment files
+#   main              9c1d2e3 chore: ignore system and local environment files
 ```
 
-### Switch Branch
+Both point at the same commit. A branch is not a folder copy; it is a tiny reference file. That is why creating one is instant even with a hundred thousand files.
+
+## Implement dark mode on the branch
+
+Add a button and script to `index.html`:
+
+```html
+<button id="theme-toggle" type="button">Toggle dark</button>
+<script>
+  const toggle = document.getElementById("theme-toggle");
+  toggle.addEventListener("click", () => {
+    document.body.classList.toggle("dark");
+  });
+</script>
+```
+
+Append to `style.css`:
+
+```css
+body.dark {
+  background: #0d1117;
+  color: #e6edf3;
+}
+
+body.dark a {
+  color: #58a6ff;
+}
+```
+
+Commit:
 
 ```bash
-# Switch to branch
-git checkout feature-login
-
-# Or using switch (Git 2.23+)
-git switch feature-login
-
-# Switch to previous branch
-git checkout -
-git switch -
+git add index.html style.css
+git commit -m "feat: add dark mode toggle"
 ```
 
-### Delete Branch
+Switch back to main:
 
 ```bash
-# Delete merged branch
-git branch -d feature-login
-
-# Force delete branch
-git branch -D feature-login
-
-# Delete remote branch
-git push origin --delete feature-login
-
-# Or
-git push origin :feature-login
-```
-
-### Rename Branch
-
-```bash
-# Rename current branch
-git branch -m new-name
-
-# Rename specific branch
-git branch -m old-name new-name
-
-# Rename remote branch
-git push origin -u new-name
-git push origin --delete old-name
-```
-
-### View Merge Status
-
-```bash
-# Branches already merged into the current one (safe to delete)
-git branch --merged
-
-# Branches not yet merged
-git branch --no-merged
-```
-
-### Detached HEAD
-
-Checking out a commit directly (instead of a branch) puts you in detached HEAD state:
-
-```bash
-git checkout abc1234
-```
-
-New commits here aren't referenced by any branch. Fine for browsing; for edits, create a branch first:
-
-```bash
-git checkout -b fix-branch
-```
-
-## Remote Branch Management
-
-### Push and Set Upstream
-
-```bash
-# Push a new branch and track it (-u = --set-upstream)
-git push -u origin feature-login
-
-# Afterwards just git push / git pull
-```
-
-### View Remote Branches
-
-```bash
-git branch -r        # remote only
-git branch -a        # local + remote
-git branch -vv       # tracking relationships
-```
-
-```
-* main          abc1234 [origin/main] Latest commit
-  feature-login def5678 [origin/feature-login] Add login
-```
-
-### Pull a Remote Branch
-
-```bash
-# Check out and auto-track a remote branch
-git checkout feature-login
-
-# Or fetch first, then create a tracking branch
-git fetch origin
-git checkout -b feature-login origin/feature-login
-```
-
-### Prune Deleted Remote Branches
-
-```bash
-git fetch --prune
-git remote prune origin
-```
-
----
-
-## Branch Workflow
-
-### Feature Branch Workflow
-
-```
-main:     A --- B --- C --- F --- G
-                   \         \
-feature:            D --- E --- H
-```
-
-```bash
-# Create feature branch
-git checkout -b feature-login main
-
-# Work on feature
-# ...
-
-# Commit changes
-git add .
-git commit -m "feat: add login feature"
-
-# Push to remote
-git push origin feature-login
-
-# Create PR on GitHub
-# After review, merge PR
-```
-
-### Gitflow Workflow
-
-```
-main:     A ------- F ------- H
-           \       /           \
-develop:    B --- C --- D --- E --- G
-               \           /
-feature:        I --- J --- K
-```
-
-**Branches:**
-- `main`: Production code
-- `develop`: Development code
-- `feature/*`: Feature branches
-- `release/*`: Release branches
-- `hotfix/*`: Hotfix branches
-
----
-
-## Branch Strategies
-
-### GitHub Flow
-
-Simple workflow suitable for most projects:
-
-1. Create branch from `main`
-2. Work on branch
-3. Create Pull Request
-4. Review and merge
-5. Deploy from `main`
-
-### Gitflow Workflow
-
-Complex workflow for release-based projects:
-
-1. `main` for production
-2. `develop` for development
-3. `feature/*` for features
-4. `release/*` for releases
-5. `hotfix/*` for hotfixes
-
-### Trunk-Based Development
-
-All developers work on `main`:
-
-1. Short-lived branches
-2. Frequent integration
-3. Feature flags
-
----
-
-## Branch Protection
-
-> 🆕 **Note**: GitHub has largely replaced legacy branch protection rules with more powerful **Rulesets**. New repos should prefer Rulesets — see [GitHub Rulesets](W5-github-rulesets.md). The legacy setup below follows the same idea.
-
-### Configure Branch Protection on GitHub
-
-1. Go to repository Settings
-2. Click Branches
-3. Click Add rule
-4. Configure protection rules
-
-```
-┌─────────────────────────────────────────────┐
-│  Branch protection rule                     │
-│                                             │
-│  Branch name pattern: main                  │
-│                                             │
-│  ☑ Require pull request before merging      │
-│    ☑ Require approvals: 2                   │
-│  ☑ Require status checks to pass            │
-│  ☑ Require branches to be up to date        │
-│  ☑ Include administrators                    │
-│                                             │
-│  [Create]                                   │
-└─────────────────────────────────────────────┘
-```
-
-### Protection Rules
-
-- **Require PR**: Must create PR before merging
-- **Require Reviews**: Must have approvals before merging
-- **Require Status Checks**: CI must pass before merging
-- **Restrict Pushes**: Only specific people can push
-- **Restrict Force Push**: Prevent force push
-
----
-
-## Merge Branches
-
-### Fast-Forward Merge
-
-```bash
-# Fast-forward merge
-git checkout main
-git merge feature-login
-```
-
-```
-Before:
-main:     A --- B
-feature:        C --- D
-
-After:
-main:     A --- B --- C --- D
-```
-
-### Three-Way Merge
-
-```bash
-# Three-way merge
-git checkout main
-git merge feature-login
-```
-
-```
-Before:
-main:     A --- B --- E
-feature:        C --- D
-
-After:
-main:     A --- B --- E --- F
-                \       /
-feature:        C --- D
-```
-
-### Squash Merge
-
-```bash
-# Squash merge
-git checkout main
-git merge --squash feature-login
-git commit -m "feat: add login feature"
-```
-
-### Rebase
-
-```bash
-# Rebase feature branch
-git checkout feature-login
-git rebase main
-
-# Interactive rebase
-git rebase -i HEAD~3
-```
-
----
-
-## Resolve Conflicts
-
-### When Conflicts Occur
-
-Conflicts occur when:
-- Two branches modify the same line
-- One branch deletes a file another modifies
-- Two branches add the same file
-
-### View Conflicts
-
-```bash
-# View conflict status
+git switch main
 git status
+# On branch main
+# nothing to commit, working tree clean
 
-# View conflict content
-git diff
+git log --oneline
+# 9c1d2e3 chore: ignore system and local environment files
+# ...
 ```
 
-### Resolve Conflicts
+In the browser the button is gone and `.dark` is missing from `style.css`. Main still points at the old commit; the branch's commit is not in main's history. Look at all branches:
 
 ```bash
-# Edit conflict file
-# Look for conflict markers:
-# <<<<<<< HEAD
-# Current branch content
-# =======
-# Incoming branch content
-# >>>>>>> feature-login
-
-# After resolving
-git add resolved-file.txt
-git commit -m "Resolve merge conflict"
+git log --oneline --graph --all
 ```
 
-### Abort Merge
+```
+* 4f5e6d7 (feature/dark-mode) feat: add dark mode toggle
+* 9c1d2e3 (HEAD -> main) chore: ignore system and local environment files
+* 7b2c4d5 style: add base typography
+* 3f2a1bc chore: initialize personal homepage
+```
+
+A line leaves `9c1d2e3` and continues separately.
+
+## Naming and lifetime
+
+Prefix names with intent:
+
+- `feature/dark-mode` for a feature
+- `fix/mobile-nav-overlap` for a bug
+- `docs/readme-quickstart` for documentation
+- `refactor/link-checker` for restructuring
+
+Chapter 24 covers team workflows. For now remember two rules: **the name says what it does**, and **the shorter the branch lives, the better**. A branch alive for three days is normal; alive for three weeks it diverges by hundreds of commits and conflicts everywhere.
+
+If you forget where you are, `git status` starts with `On branch ...`, or run `git branch --show-current` (good for shell prompts). Uncommitted changes follow you when switching, unless the target branch has different content for the same file, in which case Git stops you:
+
+```
+error: Your local changes to the following files would be overwritten by checkout:
+        index.html
+Please commit your changes or stash them before you switch branches.
+```
+
+Commit first, or run `git stash`; Chapter 13 and Exercise 9 cover stash. Do not force the switch with `--force` unless losing those changes is acceptable.
+
+## Deleting branches
+
+Before merging, `git branch -d` refuses to delete:
 
 ```bash
-# Abort merge
-git merge --abort
+git branch -d feature/dark-mode
+# error: The branch 'feature/dark-mode' is not fully merged.
 ```
 
----
+After Chapter 11 merges it into main, `-d` succeeds. Use `-D` only when you truly want to discard the branch. Deleting removes the pointer; objects linger in the reflog for a while, but do not treat that as a recycle bin.
 
-## Branch Best Practices
+## Common errors
 
-1. **Use descriptive names**: `feature/user-login`, `bugfix/issue-123`
-2. **Keep branches short-lived**: Merge frequently
-3. **Delete merged branches**: Keep repository clean
-4. **Use branch protection**: Protect important branches
-5. **Follow naming conventions**: Consistent branch naming
+**`fatal: A branch named 'feature/dark-mode' already exists`**: check `git branch`; either switch to it or pick another name.
 
----
+**`fatal: invalid reference: main`**: there is no `main` yet or you mistyped it. `git branch -a` shows what exists; a fresh `init` may still be on `master`.
 
-**Next: [Merge and Rebase →](11-merge-rebase.md)**
+**`error: Your local changes to the following files would be overwritten by checkout`**: commit or stash first.
+
+**`fatal: not a valid object name`**: the branch was never created, or you are in another repository/folder.
+
+## Where beginners get burned
+
+- **Thinking switching loses files**: uncommitted changes travel with you unless they conflict; committed changes stay on their branch.
+- **Editing on main before creating a branch**: recoverable — `git switch -c feature/x` carries the changes — but do not drag confused history around.
+- **Vague branch names**: `test1` and `new` are unrecognizable in two days.
+- **Long-lived branches**: they get harder to merge until you rewrite everything.
+- **Force-pushing a shared remote branch**: Chapter 17 explains why not.
+
+## Rename, remote tracking, and comparing
+
+Rename a mistyped branch:
+
+```bash
+git branch -m feature/darkmode feature/dark-mode
+# omit the old name to rename the current branch
+```
+
+If already pushed, delete the old remote branch and push the new one:
+
+```bash
+git push origin --delete feature/darkmode
+git push -u origin feature/dark-mode
+```
+
+See local/remote tracking:
+
+```bash
+git branch -vv
+git branch -r
+git branch --merged main    # safe to delete
+git branch --no-merged main # not merged yet
+```
+
+Compare branches:
+
+```bash
+git log --oneline main..feature/dark-mode   # commits only on the branch
+git diff main...feature/dark-mode           # diff from merge-base to branch
+```
+
+Careful: `..` and `...` differ between log and diff. `git diff main...feature` compares merge-base to feature, showing a PR's net change; in `git log`, `main..feature` means commits in feature not in main.
+
+## Three-minute self-check
+
+- `git switch -c` creates and switches; `git switch` switches to an existing branch.
+- `git branch -vv` shows each branch's commit and upstream.
+- Uncommitted changes follow you across switches; if the target has different content, Git stops and asks you to commit or stash.
+- `-d` refuses to delete unmerged branches; `-D` forces. Use it only when certain.
+- Keep branches short-lived, one purpose each.
+
+## Two common questions
+
+**Why do files change when switching branches but commits stay?** Switching replaces the working tree with that branch's snapshot. Uncommitted changes try to travel; if the target has different content in the same file, Git blocks the switch.
+
+**Can I work on several branches at once?** Yes, in multiple terminals, or with `git worktree add ../my-site-fix fix/xxx`, which creates another working directory for the same repo.
+
+## One last piece of advice
+
+Local and remote branches are separate: local `main` tracks `origin/main`, and deleting a local branch does not delete the remote. Push new branches with `git push -u origin BRANCH`, then plain `git push` works; delete remote with `git push origin --delete BRANCH`. When confused, inspect `git branch -vv` and `git remote -v` together.
+
+The goal is not "more branches looks professional", but each branch has a one-line purpose and merges within days. Decide when a branch ends before creating it; that beats cleaning up `test2` and `backup` later.
+
+## Two things to remember
+
+1. A branch is a commit pointer; `git switch -c` creates and switches, `git branch -vv` shows where each points.
+2. One purpose per branch, merged soon, never left drifting.
+
+## Next chapter
+
+[Chapter 11: Merge dark mode back, and understand merge vs. rebase →](11-merge-rebase.md)
+
+**Exercise**: [Exercise 2: Branch and merge practice](../exercises/exercise-2-branch-merge.md) (Do it after Chapter 11; it covers both chapters.)
