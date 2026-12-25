@@ -353,10 +353,10 @@ gh issue list --milestone "v1.0"
 # 限制数量
 gh issue list --limit 20
 
-# 按创建时间排序
-gh issue list --sort created
-gh issue list --sort updated
-gh issue list --sort comments
+# 使用搜索限定符排序（当前仓库的未关闭 Issue）
+gh issue list --search "sort:created-desc"
+gh issue list --search "sort:updated-desc"
+gh issue list --search "sort:comments-desc"
 
 # 查看特定 Issue
 gh issue view 123
@@ -666,8 +666,11 @@ gh search prs "login" --state open
 # 按作者搜索
 gh search prs --author username
 
-# 按审阅者搜索
-gh search prs --reviewer username
+# 搜索已由该用户审阅的 PR
+gh search prs --reviewed-by username
+
+# 搜索待该用户审阅的 PR
+gh search prs --review-requested username
 
 # 按标签搜索
 gh search prs --label "needs-review"
@@ -1243,7 +1246,7 @@ gh alias list > aliases.txt
 gh alias set my-prs 'pr list --author=@me --state=open'
 
 # 快速查看需要审阅的 PR
-gh alias set review-prs 'pr list --reviewer=@me --state=open'
+gh alias set review-prs 'pr list --search review-requested:@me --state=open'
 
 # 快速查看分配给自己的 Issue
 gh alias set my-issues 'issue list --assignee=@me --state=open'
@@ -1503,7 +1506,7 @@ gh pr list --author=@me --json number,title,statusCheckRollup --jq '
 
 echo ""
 echo "=== 需要审阅的 PR ==="
-gh pr list --reviewer=@me --json number,title --jq '.[] | "\(.number) \(.title)"'
+gh pr list --search "review-requested:@me" --json number,title --jq '.[] | "\(.number) \(.title)"'
 
 echo ""
 echo "=== 我的 Issue ==="
@@ -1528,7 +1531,7 @@ REPORT="daily-report-$DATE.md"
   gh search issues --created=$(date +%Y-%m-%d) --author=@me --json number,title --jq '.[] | "- #\(.number) \(.title)"'
   echo ""
   echo "## 待处理的 PR"
-  gh pr list --reviewer=@me --state=open --json number,title --jq '.[] | "- #\(.number) \(.title)"'
+  gh pr list --search "review-requested:@me" --state=open --json number,title --jq '.[] | "- #\(.number) \(.title)"'
 } > $REPORT
 
 echo "报告已生成: $REPORT"

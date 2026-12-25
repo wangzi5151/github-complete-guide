@@ -353,10 +353,10 @@ gh issue list --milestone "v1.0"
 # Limit quantity
 gh issue list --limit 20
 
-# Sort by creation time
-gh issue list --sort created
-gh issue list --sort updated
-gh issue list --sort comments
+# Sort using search qualifiers (open issues in the current repository)
+gh issue list --search "sort:created-desc"
+gh issue list --search "sort:updated-desc"
+gh issue list --search "sort:comments-desc"
 
 # View specific Issue
 gh issue view 123
@@ -666,8 +666,11 @@ gh search prs "login" --state open
 # Search by author
 gh search prs --author username
 
-# Search by reviewer
-gh search prs --reviewer username
+# Search PRs reviewed by the user
+gh search prs --reviewed-by username
+
+# Search PRs awaiting the user's review
+gh search prs --review-requested username
 
 # Search by label
 gh search prs --label "needs-review"
@@ -1240,7 +1243,7 @@ gh alias list > aliases.txt
 gh alias set my-prs 'pr list --author=@me --state=open'
 
 # Quick view PRs needing review
-gh alias set review-prs 'pr list --reviewer=@me --state=open'
+gh alias set review-prs 'pr list --search review-requested:@me --state=open'
 
 # Quick view Issues assigned to you
 gh alias set my-issues 'issue list --assignee=@me --state=open'
@@ -1500,7 +1503,7 @@ gh pr list --author=@me --json number,title,statusCheckRollup --jq '
 
 echo ""
 echo "=== PRs Needing Review ==="
-gh pr list --reviewer=@me --json number,title --jq '.[] | "\(.number) \(.title)"'
+gh pr list --search "review-requested:@me" --json number,title --jq '.[] | "\(.number) \(.title)"'
 
 echo ""
 echo "=== My Issues ==="
@@ -1525,7 +1528,7 @@ REPORT="daily-report-$DATE.md"
   gh search issues --created=$(date +%Y-%m-%d) --author=@me --json number,title --jq '.[] | "- #\(.number) \(.title)"'
   echo ""
   echo "## Pending PRs"
-  gh pr list --reviewer=@me --state=open --json number,title --jq '.[] | "- #\(.number) \(.title)"'
+  gh pr list --search "review-requested:@me" --state=open --json number,title --jq '.[] | "- #\(.number) \(.title)"'
 } > $REPORT
 
 echo "Report generated: $REPORT"

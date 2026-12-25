@@ -9,7 +9,7 @@
  ║                                                              ║
  ║     Git 小白 → GitHub 入门 → Actions 自动化 → 开源贡献        ║
  ║                                                              ║
- ║     111 篇教程 · 39 个实战练习 · 273,885 汉字 · 完全免费           ║
+ ║     111 篇教程 · 39 个实战练习 · 273,908 汉字 · 完全免费           ║
  ║                                                              ║
  ╚══════════════════════════════════════════════════════════════╝
 ```
@@ -18,7 +18,7 @@
 
 # 🇨🇳 GitHub 中文完全指南
 
-> 面向中文开发者的 GitHub 完全指南：从 Git/GitHub 入门，到 Actions、AI、DevOps、开源协作，包含 111 篇教程与 39 个实战练习，共 273,885 个汉字。
+> 面向中文开发者的 GitHub 完全指南：从 Git/GitHub 入门，到 Actions、AI、DevOps、开源协作，包含 111 篇教程与 39 个实战练习，共 273,908 个汉字。
 
 ⭐ **如果这个项目帮助了你，欢迎 [Star](https://github.com/wangzi5151/github-complete-guide) 支持！**
 
@@ -244,7 +244,7 @@
 
 | 📚 教程 | 🧪 练习 | 📝 中文字数 | 📁 总文件 |
 |:-------:|:-------:|:-----------:|:---------:|
-| 111 篇 | 39 个 | 273,885 | 319 个 |
+| 111 篇 | 39 个 | 273,908 | 319 个 |
 
 ---
 
@@ -295,7 +295,7 @@ gh repo clone wangzi5151/github-complete-guide
 ║                                                              ║
 ║     Git Beginner → GitHub Basics → Actions Automation → Open Source  ║
 ║                                                              ║
-║     111 Tutorials · 39 Hands-on Exercises · 273,885 Chinese Characters · Free     ║
+║     111 Tutorials · 39 Hands-on Exercises · 273,908 Chinese Characters · Free     ║
 ║                                                              ║
 ╚══════════════════════════════════════════════════════════════╝
 ```
@@ -516,7 +516,7 @@ After the core and advanced lessons, follow a 7-day capstone and independently d
 
 | 📚 Tutorials | 🧪 Exercises | 📝 Word Count | 📁 Total Files |
 |:-------:|:-------:|:-----------:|:---------:|
-| 111 | 39 | 273,885 | 319 |
+| 111 | 39 | 273,908 | 319 |
 
 ---
 
